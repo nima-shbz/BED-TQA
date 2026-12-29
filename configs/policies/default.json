@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "policies": [
+    "offline",
+    "question_only",
+    "online"
+  ],
+  "shared_budget_rule": "number_of_physical_database_columns",
+  "allocation_seed": 42,
+  "oracle_repair": "restore_each_flagged_corrupted_cell_once",
+  "detector_bank": {
+    "model_name": "gpt-5.4-mini-2026-03-17",
+    "max_preview_rows": 25,
+    "max_rows_per_chunk": 200,
+    "misfielded_llm": true,
+    "confidence_threshold": 0.5,
+    "prompt_version": "ported-per-type-detectors-v1+numeric-format-v1+question-anchor-v1"
+  },
+  "online": {
+    "reference_plan": true,
+    "include_literals": true,
+    "plan_scope_version": "v1",
+    "allocation_version": "operator_order",
+    "repair_scope": "operator_input_rows",
+    "evidence": "full_current_column"
+  },
+  "live_provider_calls_enabled_by_default": false
+}

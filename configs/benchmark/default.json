@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "random_seeds": [1701, 2701, 3701],
+  "datasets": {
+    "MMQA-short": {"error_types": "all_seven"},
+    "WikiSQL": {"error_types": "all_seven"},
+    "SQuALL": {"error_types": "all_seven"},
+    "BIRD": {
+      "error_types": [
+        "missing_value",
+        "typographical_corruption",
+        "format_syntax_inconsistency",
+        "misfielded_value"
+      ]
+    }
+  },
+  "excluded_datasets": ["Spider", "MMQA-long", "KaggleDBQA"],
+  "target_density": {
+    "fraction": 0.10,
+    "denominator": "all_materialized_cells",
+    "balance": "equal_affected_cell_mass_across_applicable_types",
+    "misfielded_accounting": "two_affected_cells_per_operation"
+  },
+  "semantic_answer_scope": {
+    "allocation": "coverage_first",
+    "minimum_fraction_of_strictly_eligible_cells_per_type": 0.20,
+    "multiple_placements_per_question": true,
+    "force_ineligible_values": false
+  },
+  "collision_policy": "one_corruption_per_physical_cell",
+  "semantic_variants": {
+    "require_independent_validation": true,
+    "require_replayable_frozen_ledger": true
+  },
+  "provider_calls_enabled_by_default": false
+}

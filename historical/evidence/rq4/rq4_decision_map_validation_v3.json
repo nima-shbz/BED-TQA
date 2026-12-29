@@ -1,0 +1,21 @@
+{
+  "status": "complete_and_validated",
+  "audits": {
+    "atlas_rows": 508,
+    "dataset_regime_cells": 127,
+    "complete_four_policy_cells": 127,
+    "lodo_panels": 159,
+    "guidance_rows": 36,
+    "bootstrap_frequency_bounds_valid": true,
+    "point_pareto_recomputed_exactly": true,
+    "dataset_identity_used_only_for_validation": true,
+    "unweighted_dataset_macro": true,
+    "reuse_common_support": "A=1_to_A=4",
+    "embedded_value_separate": true,
+    "excluded_datasets_absent": true,
+    "forbidden_taxonomy_absent": true,
+    "section7_contract_unchanged": true,
+    "manuscript_edits": 0,
+    "provider_calls": 0
+  }
+}

@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "benchmark_name": "BED-TQA",
+  "included_datasets": [
+    {
+      "name": "MMQA-short",
+      "citation": "Jian Wu et al., MMQA: Evaluating LLMs with Multi-Table Multi-Hop Complex Questions, ICLR 2025",
+      "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/794a425a2e47e05d29d30f79b79a692d-Abstract-Conference.html",
+      "normalized_partition": "entries whose materialized tables have fewer than 100 rows",
+      "normalized_entries": 465,
+      "normalized_bytes": 2663637,
+      "normalized_sha256": "cd9045912c088dda7519f87db0f1dae6c0d134f60f0cb4fa7b58d350e7ee7f53",
+      "provenance_status": "historical normalized snapshot; upstream release identifier and normalization recipe were not preserved",
+      "redistributed": false
+    },
+    {
+      "name": "BIRD",
+      "official_url": "https://bird-bench.github.io/",
+      "normalized_partition": "historical normalized snapshot",
+      "normalized_entries": 400,
+      "normalized_bytes": 8477740,
+      "normalized_sha256": "a06198d87eb3477aca1ad02dcbc5cbf454952f40ee4f927ea49e11e902f1fece",
+      "license": "CC-BY-SA-4.0 at the time of artifact preparation",
+      "provenance_status": "historical normalized snapshot; upstream release identifier and normalization recipe were not preserved",
+      "redistributed": false
+    },
+    {
+      "name": "WikiSQL",
+      "repository_url": "https://github.com/salesforce/WikiSQL.git",
+      "commit": "cffb423077756d04c1bac5bcd45167c86903fbcb",
+      "license": "BSD-3-Clause",
+      "archive_path": "data.tar.bz2",
+      "archive_bytes": 26164664,
+      "archive_sha256": "755c728ab188e364575705c8641f3fafd86fb089cb8b08e8c03f01832aae0881",
+      "redistributed": false
+    },
+    {
+      "name": "SQuALL",
+      "repository_url": "https://github.com/tzshi/squall.git",
+      "commit": "ee6dda91eacafd5ee800eb3fdc5d3a6575dc47e7",
+      "license": {"code": "MIT", "data": "CC-BY-SA-4.0"},
+      "data_path": "data/squall.json",
+      "data_bytes": 48997016,
+      "data_sha256": "ceb244393916dc035a2f71a784c634d6a5fd4595b63e05d3b2fa58883af4f5cd",
+      "redistributed": false
+    }
+  ],
+  "explicitly_excluded": ["Spider", "MMQA-long", "KaggleDBQA"]
+}

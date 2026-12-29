@@ -1,0 +1,40 @@
+{
+  "schema_version": 1,
+  "status": "review_package_complete",
+  "provider_calls": 0,
+  "manuscript_edits": 0,
+  "input_hashes_verified": {
+    "validation_extensions_v1/results/practical_repair/final_test_v5/responses.jsonl": "b00ee4648ec5862b6a95dbcdafcbe80e2792f11c04b6de681e4873db8d1377ee",
+    "validation_extensions_v1/results/practical_repair/final_test_v5/run_summary.json": "4bce1aaad4e3d00d1959781c39de2e54c9e05936c382dfdabfdf0a64eb886e4e",
+    "validation_extensions_v1/results/practical_repair/final_test_v5/condition_scores.jsonl": "4883ddbc98d5742e5e68554d5903d0b691b205cd829faae9c053519508be622d",
+    "validation_extensions_v1/results/practical_repair/final_test_v5/scoring_summary.json": "4ea672ee391475597411f00640b7248c4f16c7def0735a23fbfa50d39c056df1",
+    "validation_extensions_v1/results/practical_repair/final_test_v5/provider_guard.json": "e60d3d51131f4a3d6b08cfebd8b8288f0d35f73c0fff9a645dff8982c0a2a3e2",
+    "validation_extensions_v1/results/analysis/heldout_policy_v1/heldout_test_operating_points_v1.csv": "e67319f4a0ed6839df729091a226c01842dab745d3ae68a555e9f145d00db9ec",
+    "validation_extensions_v1/results/analysis/heldout_policy_v1/heldout_selector_rule_scores_v1.csv": "996f466028b4b24e776aa7bd43639802c14acb44c3d4e4d4c620408264e04ee1",
+    "validation_extensions_v1/results/analysis/heldout_policy_v1/heldout_selector_dataset_rule_scores_v1.csv": "85b522298226b3aedc028ba6830a768946a525d2945b5ba9cc3cba6773e33d17",
+    "validation_extensions_v1/results/analysis/heldout_policy_v1/heldout_selector_test_summary_v1.json": "3aa1857513747f9c4a6b9246abd7ecbe058377b629d8d1beea0385115933bb41",
+    "validation_extensions_v1/scripts/score_heldout_policy_selector_v1.py": "e9a9e92cbbf3d2749ed1edc1e6673929097903995fbf421dd0609fef87edfd0b"
+  },
+  "claims": [
+    {
+      "claim": "heldout_pareto_validity",
+      "assessment": "supported_within_test_grid"
+    },
+    {
+      "claim": "heldout_quality_constraint_transfer",
+      "assessment": "partially_supported_dataset_heterogeneous"
+    },
+    {
+      "claim": "full_oracle_conclusions_survive_practical_repair",
+      "assessment": "not_supported_as_blanket_claim"
+    },
+    {
+      "claim": "query_aware_practical_repair_advantage",
+      "assessment": "partially_supported"
+    },
+    {
+      "claim": "repair_quality_is_a_separate_bottleneck",
+      "assessment": "strongly_supported"
+    }
+  ]
+}

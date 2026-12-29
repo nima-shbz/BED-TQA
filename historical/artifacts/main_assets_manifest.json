@@ -1,0 +1,86 @@
+{
+  "schema_version": 1,
+  "status": "complete_and_validated",
+  "provider_calls": 0,
+  "purpose": "anonymous artifact assets regenerated from frozen result summaries",
+  "inputs": [
+    {
+      "path": "evidence/rq1/rq1_primary_by_dataset_v1.csv",
+      "sha256": "069c42c4aae79df0978a060797e7407cb8e9e8ea1839da6d3e4ae37da2425927"
+    },
+    {
+      "path": "evidence/rq1/rq1_supporting_by_dataset_v1.csv",
+      "sha256": "81996e291d12061b5a681fafdc2f27ac66b23e6f0fb8d0e4a3f72527a2497468"
+    },
+    {
+      "path": "evidence/rq1/rq1_single_error_macro_by_type_v2.csv",
+      "sha256": "00a6dc7e2f15c4111f9c2d37f428fef84c51f77786f2bea7ee9408371db6a330"
+    },
+    {
+      "path": "evidence/rq2/rq2_budget_by_dataset_v1.csv",
+      "sha256": "e7062b99e6d3aca9360215aa0b0b65001249aa5ba2f9692d35c6d4e448512e66"
+    },
+    {
+      "path": "evidence/rq2/rq2_context_by_dataset_v1.csv",
+      "sha256": "cfe363a10ef88b8667d180b9a895e624c95a4735b6d64148c17acb484446a61e"
+    },
+    {
+      "path": "evidence/rq2/rq2_density_summary_v2.csv",
+      "sha256": "60600b7294821b9112e7c8febbc136833905a283c40e38da6dd3e1a74fbcb3bb"
+    },
+    {
+      "path": "evidence/rq2/rq2_distractor_summary_v2.csv",
+      "sha256": "fa21307a0781d2e64c0cc872612192f2ea149e5a5b6e13f6cab34bcadef64dba"
+    },
+    {
+      "path": "evidence/rq2/rq2_footprint_paired_gaps_v2.csv",
+      "sha256": "faa6a066869d027b66facb91194caa715b75c0c19ca5528a3d1d9ac1f1220c13"
+    },
+    {
+      "path": "evidence/rq2/rq2_footprint_strata_summary_v2.csv",
+      "sha256": "1bdc058cf947bcea0936ca2c4037a10d26e35e3586f293a38c42f4f979297b82"
+    },
+    {
+      "path": "evidence/rq3/reuse_operating_points_v1.csv",
+      "sha256": "19393ef11ebb51c590c1bbb649a2d406799c93836dd2dd66dd90e55e86d0d11a"
+    },
+    {
+      "path": "evidence/rq4/heldout_selector_summary_v1.csv",
+      "sha256": "3764e7e39ad83cc7f48783219555a7cc9af165697afb9b28b3d35bc06eff2ba9"
+    }
+  ],
+  "script": {
+    "path": "scripts/regenerate_main_assets.py",
+    "sha256": "6f3c994e2ce072167fd74bde70a71e1060d1ec9e09fa9c9576b747e402eab7d9"
+  },
+  "artifacts": [
+    {
+      "path": "artifacts/figures/rq1_core_evidence_compact_v1.pdf",
+      "sha256": "539e52e4fd510479f9afb719cf043f3a9a2eb75c21b16264dcc0b706f16c5e2c"
+    },
+    {
+      "path": "artifacts/previews/rq1_core_evidence_compact_v1.png",
+      "sha256": "559919dbce0155155449d858f57ef76f9a0c3edc8b9652a7b7c9a86ed482e41f"
+    },
+    {
+      "path": "artifacts/figures/rq2_regime_summary_compact_v1.pdf",
+      "sha256": "e154bed4ae5de4971a471d795dac95c75428cdb8da08d892d45b951e54f4430a"
+    },
+    {
+      "path": "artifacts/previews/rq2_regime_summary_compact_v1.png",
+      "sha256": "6ae74684210a4d99589497b17b56876127eae7ec492768e54f95fefaae18b7ab"
+    },
+    {
+      "path": "artifacts/figures/rq3_reuse_compact_v1.pdf",
+      "sha256": "36cd860f305d80bfbb4a55612cf39d66ede53ade93537acc06f6bacd8e6a57ca"
+    },
+    {
+      "path": "artifacts/previews/rq3_reuse_compact_v1.png",
+      "sha256": "6125185a616a77c29c80c29f3bb67ba2c0ff0dc6b5119b87f5ee8651a087de96"
+    },
+    {
+      "path": "artifacts/tables/rq4_heldout_compact_v2.tex",
+      "sha256": "db9049f4242903d4964846c50962d11217b86c6bfee687dac8244b941fdf859d"
+    }
+  ]
+}

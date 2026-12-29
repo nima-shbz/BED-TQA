@@ -1,0 +1,16 @@
+measurement,value
+batch,67.98395417267726
+random,71.0452623944382
+within,67.46122747113246
+quota,70.92411574369994
+reverse,74.56145666605106
+output_first,73.47967153120148
+detector_only,77.23946026552521
+learned,79.54779848154882
+detector_only_no_embedded,76.60222586550233
+learned_no_embedded,77.32888283118757
+detector_only_skip_embedded,76.60222586550233
+learned_skip_embedded,77.51670188425274
+has_output,971
+batch_output_miss,456
+random_output_miss,28.1

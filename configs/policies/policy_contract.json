@@ -1,0 +1,61 @@
+{
+  "schema_version": 2,
+  "probe_unit": [
+    "physical_source",
+    "table",
+    "target_column",
+    "detector_family"
+  ],
+  "shared_budget_required": true,
+  "applicability_gate_consumes_budget": false,
+  "oracle_repair": "restore_any_flagged_corrupted_cell_irrespective_of_predicted_type",
+  "active_error_types": [
+    "missing_value",
+    "typographical_corruption",
+    "format_syntax_inconsistency",
+    "misfielded_value",
+    "synonymous_representation",
+    "abbreviated_representation",
+    "embedded_value"
+  ],
+  "excluded_legacy_types": [
+    "partially_empty_attribute",
+    "entity_representation_generic"
+  ],
+  "policies": {
+    "offline": {
+      "question": false,
+      "sql_or_plan": false,
+      "plan_literals": false,
+      "reusable_per_database": true
+    },
+    "question_only": {
+      "question": true,
+      "sql_or_plan": false,
+      "plan_literals": false,
+      "reusable_per_database": false
+    },
+    "online": {
+      "question": true,
+      "sql_or_plan": true,
+      "plan_literals": true,
+      "reusable_per_database": false,
+      "schedule": "interleaved",
+      "detector_input": "full_current_column",
+      "repair_scope": "operator_input_rows"
+    }
+  },
+  "archived_variants": {
+    "hybrid": {
+      "question": true,
+      "sql_or_plan": true,
+      "plan_literals": true,
+      "reusable_per_database": "offline_component_only",
+      "budget_split_required": true,
+      "structural_route": "offline",
+      "semantic_route": "online",
+      "embedded_route": "online",
+      "unused_budget_transfer": false
+    }
+  }
+}

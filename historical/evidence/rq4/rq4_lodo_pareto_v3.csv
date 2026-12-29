@@ -1,0 +1,637 @@
+regime_family,regime_level,regime_label,evidence_kind,held_out_dataset,training_datasets,n_training_datasets,policy,macro_exact_answer_accuracy,macro_realized_cost_usd,point_estimate_nondominated,pareto_set
+database_scale,high,High eligible N,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.39583137898686677,0.0016978598550363507,False,question_only;online
+database_scale,high,High eligible N,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.5692270001340123,0.001793763652596768,True,question_only;online
+database_scale,high,High eligible N,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.5569040080854105,0.0014776104623146161,True,question_only;online
+database_scale,high,High eligible N,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.45143462990261773,0.002265478705266405,False,question_only;online
+database_scale,high,High eligible N,observational,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.3798076923076923,0.0013168493189102562,True,offline;question_only;online
+database_scale,high,High eligible N,observational,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.5736034798534798,0.0016299919432997557,True,offline;question_only;online
+database_scale,high,High eligible N,observational,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.5587988400488401,0.0013739700473137974,True,offline;question_only;online
+database_scale,high,High eligible N,observational,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.45394536019536025,0.0018946464037698412,False,offline;question_only;online
+database_scale,high,High eligible N,observational,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.3958307275380446,0.001922357410881801,False,question_only;online
+database_scale,high,High eligible N,observational,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.5818860001786831,0.0019139149048512463,True,question_only;online
+database_scale,high,High eligible N,observational,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.5793442330027696,0.0016136090886417105,True,question_only;online
+database_scale,high,High eligible N,observational,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.4526072843146014,0.0024718075445218737,False,question_only;online
+database_scale,high,High eligible N,observational,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.4465785907859079,0.0015837389947493223,False,question_only;online
+database_scale,high,High eligible N,observational,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.5965761711188541,0.001675760511154665,True,question_only;online
+database_scale,high,High eligible N,observational,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.5929660278745644,0.0014036291206929927,True,question_only;online
+database_scale,high,High eligible N,observational,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.5036222415795587,0.0021303910514663183,False,question_only;online
+database_scale,high,High eligible N,observational,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.36110850531582234,0.001968493695604023,False,question_only;online
+database_scale,high,High eligible N,observational,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.5248423493850324,0.001955387251081405,True,question_only;online
+database_scale,high,High eligible N,observational,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.496506931415468,0.0015192335926099646,True,question_only;online
+database_scale,high,High eligible N,observational,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.39556363352095064,0.002565069821307588,False,question_only;online
+database_scale,low,Low eligible N,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.6008261255267243,0.000809423296399625,True,offline;question_only;online
+database_scale,low,Low eligible N,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.7267976672916793,0.0009344417062970019,True,offline;question_only;online
+database_scale,low,Low eligible N,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.7192697937458417,0.0008736986421727252,True,offline;question_only;online
+database_scale,low,Low eligible N,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.6299144135970483,0.0011910147431147804,False,offline;question_only;online
+database_scale,low,Low eligible N,observational,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.6234567901234568,0.0003378318602693603,True,offline;question_only;online
+database_scale,low,Low eligible N,observational,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.7455106621773289,0.0007466101992143658,True,offline;question_only;online
+database_scale,low,Low eligible N,observational,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.7314814814814815,0.0006875333193041526,True,offline;question_only;online
+database_scale,low,Low eligible N,observational,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.6582491582491582,0.0007367001964085296,False,offline;question_only;online
+database_scale,low,Low eligible N,observational,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.5912249574924225,0.0009986122347056727,False,online
+database_scale,low,Low eligible N,observational,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.7406684946605105,0.0009977911022231631,False,online
+database_scale,low,Low eligible N,observational,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.7645819472166777,0.0009454546710451151,True,online
+database_scale,low,Low eligible N,observational,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.6423550205985336,0.0013553815402024235,False,online
+database_scale,low,Low eligible N,observational,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.5418422414430398,0.0009208691090042137,True,offline;question_only;online
+database_scale,low,Low eligible N,observational,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.6896022769276261,0.0009993776622680564,True,offline;question_only;online
+database_scale,low,Low eligible N,observational,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.662730095364826,0.0009596520616175056,True,offline;question_only;online
+database_scale,low,Low eligible N,observational,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.570525615435795,0.0013220154487321653,False,offline;question_only;online
+database_scale,low,Low eligible N,observational,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.6467805130479781,0.000980379981619253,False,question_only;online
+database_scale,low,Low eligible N,observational,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.7314092354012512,0.0009939878614824225,True,question_only;online
+database_scale,low,Low eligible N,observational,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.7182856509203814,0.0009021545167241274,True,question_only;online
+database_scale,low,Low eligible N,observational,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.6485278601047063,0.0013499617871160037,False,question_only;online
+error_composition,balanced_baseline,Semantic share ≈ 1/3,controlled,none,MMQA;SQuALL;WikiSQL,3,offline,0.5286945999547042,0.001061142932073235,True,offline;question_only;online
+error_composition,balanced_baseline,Semantic share ≈ 1/3,controlled,none,MMQA;SQuALL;WikiSQL,3,question_only,0.6836097227651509,0.0013036710994968022,True,offline;question_only;online
+error_composition,balanced_baseline,Semantic share ≈ 1/3,controlled,none,MMQA;SQuALL;WikiSQL,3,online,0.6685325474054218,0.0011283704328556336,True,offline;question_only;online
+error_composition,balanced_baseline,Semantic share ≈ 1/3,controlled,none,MMQA;SQuALL;WikiSQL,3,hybrid,0.6248276686491316,0.0015160288206660336,False,offline;question_only;online
+error_composition,balanced_baseline,Semantic share ≈ 1/3,controlled,MMQA,SQuALL;WikiSQL,2,offline,0.5282664862204725,0.0011366931215141076,True,offline;online
+error_composition,balanced_baseline,Semantic share ≈ 1/3,controlled,MMQA,SQuALL;WikiSQL,2,question_only,0.6968093832020997,0.0013205054672121063,False,offline;online
+error_composition,balanced_baseline,Semantic share ≈ 1/3,controlled,MMQA,SQuALL;WikiSQL,2,online,0.7061085137795275,0.0011666336634678478,True,offline;online
+error_composition,balanced_baseline,Semantic share ≈ 1/3,controlled,MMQA,SQuALL;WikiSQL,2,hybrid,0.653553559711286,0.0015439731955380577,False,offline;online
+error_composition,balanced_baseline,Semantic share ≈ 1/3,controlled,SQuALL,MMQA;WikiSQL,2,offline,0.5082649970449172,0.0006973031776374113,True,offline;question_only;online
+error_composition,balanced_baseline,Semantic share ≈ 1/3,controlled,SQuALL,MMQA;WikiSQL,2,question_only,0.6671468676122931,0.0010507235127622636,True,offline;question_only;online
+error_composition,balanced_baseline,Semantic share ≈ 1/3,controlled,SQuALL,MMQA;WikiSQL,2,online,0.6209090573286051,0.0009673217253989362,True,offline;question_only;online
+error_composition,balanced_baseline,Semantic share ≈ 1/3,controlled,SQuALL,MMQA;WikiSQL,2,hybrid,0.6157191932624113,0.0011782575354609929,False,offline;question_only;online
+error_composition,balanced_baseline,Semantic share ≈ 1/3,controlled,WikiSQL,MMQA;SQuALL,2,offline,0.5495523165987231,0.0013494324970681855,False,question_only;online
+error_composition,balanced_baseline,Semantic share ≈ 1/3,controlled,WikiSQL,MMQA;SQuALL,2,question_only,0.6868729174810595,0.0015397843185160365,True,question_only;online
+error_composition,balanced_baseline,Semantic share ≈ 1/3,controlled,WikiSQL,MMQA;SQuALL,2,online,0.6785800711081327,0.0012511559097001172,True,question_only;online
+error_composition,balanced_baseline,Semantic share ≈ 1/3,controlled,WikiSQL,MMQA;SQuALL,2,hybrid,0.6052102529736975,0.0018258557309990505,False,question_only;online
+error_composition,semantic_enriched,Semantic share = 1/2,controlled,none,MMQA;SQuALL;WikiSQL,3,offline,0.5121675144108759,0.0010367372186587686,True,offline;question_only;online
+error_composition,semantic_enriched,Semantic share = 1/2,controlled,none,MMQA;SQuALL;WikiSQL,3,question_only,0.6064816753845486,0.0012843291144921988,True,offline;question_only;online
+error_composition,semantic_enriched,Semantic share = 1/2,controlled,none,MMQA;SQuALL;WikiSQL,3,online,0.6064500207088476,0.001117592172210743,True,offline;question_only;online
+error_composition,semantic_enriched,Semantic share = 1/2,controlled,none,MMQA;SQuALL;WikiSQL,3,hybrid,0.5766025700688123,0.0015107503714819198,False,offline;question_only;online
+error_composition,semantic_enriched,Semantic share = 1/2,controlled,MMQA,SQuALL;WikiSQL,2,offline,0.5318446522309711,0.0011147518090756233,True,offline;online
+error_composition,semantic_enriched,Semantic share = 1/2,controlled,MMQA,SQuALL;WikiSQL,2,question_only,0.6142142388451444,0.0013032297828494094,False,offline;online
+error_composition,semantic_enriched,Semantic share = 1/2,controlled,MMQA,SQuALL;WikiSQL,2,online,0.6614480807086613,0.0011578001968503937,True,offline;online
+error_composition,semantic_enriched,Semantic share = 1/2,controlled,MMQA,SQuALL;WikiSQL,2,hybrid,0.6036745406824147,0.0015517857227075132,False,offline;online
+error_composition,semantic_enriched,Semantic share = 1/2,controlled,SQuALL,MMQA;WikiSQL,2,offline,0.5254691193853428,0.0006880659329750296,True,offline;question_only;online
+error_composition,semantic_enriched,Semantic share = 1/2,controlled,SQuALL,MMQA;WikiSQL,2,question_only,0.6236332742316785,0.0010299898003472221,True,offline;question_only;online
+error_composition,semantic_enriched,Semantic share = 1/2,controlled,SQuALL,MMQA;WikiSQL,2,online,0.5776540336879432,0.0009460880614657211,True,offline;question_only;online
+error_composition,semantic_enriched,Semantic share = 1/2,controlled,SQuALL,MMQA;WikiSQL,2,hybrid,0.594562647754137,0.0011512197173278666,False,offline;question_only;online
+error_composition,semantic_enriched,Semantic share = 1/2,controlled,WikiSQL,MMQA;SQuALL,2,offline,0.4791887716163139,0.0013073939139256528,False,question_only;online
+error_composition,semantic_enriched,Semantic share = 1/2,controlled,WikiSQL,MMQA;SQuALL,2,question_only,0.5815975130768228,0.0015197677602799648,True,question_only;online
+error_composition,semantic_enriched,Semantic share = 1/2,controlled,WikiSQL,MMQA;SQuALL,2,online,0.580247947729938,0.0012488882583161147,True,question_only;online
+error_composition,semantic_enriched,Semantic share = 1/2,controlled,WikiSQL,MMQA;SQuALL,2,hybrid,0.5315705217698852,0.0018292456744103797,False,question_only;online
+error_composition,structural_heavy,Semantic share = 0,controlled,none,MMQA;SQuALL;WikiSQL,3,offline,0.7090434548407513,0.0010309969107193688,True,offline;online
+error_composition,structural_heavy,Semantic share = 0,controlled,none,MMQA;SQuALL;WikiSQL,3,question_only,0.7872598801368801,0.0013007345294559118,False,offline;online
+error_composition,structural_heavy,Semantic share = 0,controlled,none,MMQA;SQuALL;WikiSQL,3,online,0.8208655115473155,0.0011265900957027977,True,offline;online
+error_composition,structural_heavy,Semantic share = 0,controlled,none,MMQA;SQuALL;WikiSQL,3,hybrid,0.7316826074378113,0.001521358850690954,False,offline;online
+error_composition,structural_heavy,Semantic share = 0,controlled,MMQA,SQuALL;WikiSQL,2,offline,0.7550545439632546,0.0011027326592232612,True,offline;online
+error_composition,structural_heavy,Semantic share = 0,controlled,MMQA,SQuALL;WikiSQL,2,question_only,0.8180056594488189,0.0013160373733800852,False,offline;online
+error_composition,structural_heavy,Semantic share = 0,controlled,MMQA,SQuALL;WikiSQL,2,online,0.8861446030183727,0.0011593674130577426,True,offline;online
+error_composition,structural_heavy,Semantic share = 0,controlled,MMQA,SQuALL;WikiSQL,2,hybrid,0.7760109087926509,0.0015482102618520341,False,offline;online
+error_composition,structural_heavy,Semantic share = 0,controlled,SQuALL,MMQA;WikiSQL,2,offline,0.7499168882978724,0.0006570983188349586,True,offline;question_only;online
+error_composition,structural_heavy,Semantic share = 0,controlled,SQuALL,MMQA;WikiSQL,2,question_only,0.8094987440898345,0.0010445680015329492,True,offline;question_only;online
+error_composition,structural_heavy,Semantic share = 0,controlled,SQuALL,MMQA;WikiSQL,2,online,0.8047890809692672,0.0009590646054964539,True,offline;question_only;online
+error_composition,structural_heavy,Semantic share = 0,controlled,SQuALL,MMQA;WikiSQL,2,hybrid,0.7681275856973995,0.0011630747589760637,False,offline;question_only;online
+error_composition,structural_heavy,Semantic share = 0,controlled,WikiSQL,MMQA;SQuALL,2,offline,0.622158932261127,0.0013331597540998865,False,online
+error_composition,structural_heavy,Semantic share = 0,controlled,WikiSQL,MMQA;SQuALL,2,question_only,0.7342752368719867,0.0015415982134547009,False,online
+error_composition,structural_heavy,Semantic share = 0,controlled,WikiSQL,MMQA;SQuALL,2,online,0.7716628506543065,0.0012613382685541965,True,online
+error_composition,structural_heavy,Semantic share = 0,controlled,WikiSQL,MMQA;SQuALL,2,hybrid,0.6509093278233837,0.0018527915312447647,False,online
+error_density,d01,Density ≈ 1%,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.9075,0.0019038717500000002,False,online
+error_density,d01,Density ≈ 1%,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.9525,0.001613662625,False,online
+error_density,d01,Density ≈ 1%,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.96,0.0013965821249999999,True,online
+error_density,d01,Density ≈ 1%,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.9275,0.002387176875,False,online
+error_density,d01,Density ≈ 1%,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.9266666666666666,0.0010346861666666667,True,offline;online
+error_density,d01,Density ≈ 1%,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.9566666666666667,0.0012979266666666666,False,offline;online
+error_density,d01,Density ≈ 1%,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.9633333333333333,0.0011167508333333332,True,offline;online
+error_density,d01,Density ≈ 1%,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.9533333333333333,0.001530511,False,offline;online
+error_density,d01,Density ≈ 1%,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.89,0.002207309,False,online
+error_density,d01,Density ≈ 1%,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.9433333333333334,0.0017183568333333334,False,online
+error_density,d01,Density ≈ 1%,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.9533333333333333,0.0014898253333333333,True,online
+error_density,d01,Density ≈ 1%,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.9133333333333334,0.00264708,False,online
+error_density,d01,Density ≈ 1%,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.9199999999999999,0.0019904328333333336,False,online
+error_density,d01,Density ≈ 1%,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.96,0.001580906833333333,False,online
+error_density,d01,Density ≈ 1%,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.96,0.0014260428333333333,True,online
+error_density,d01,Density ≈ 1%,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.93,0.0025025223333333332,False,online
+error_density,d01,Density ≈ 1%,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.8933333333333332,0.0023830590000000003,False,online
+error_density,d01,Density ≈ 1%,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.9500000000000001,0.0018574601666666666,False,online
+error_density,d01,Density ≈ 1%,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.9633333333333333,0.0015537095,True,online
+error_density,d01,Density ≈ 1%,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.9133333333333334,0.0028685941666666665,False,online
+error_density,d03,Density ≈ 3%,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.8075,0.0020052029999999997,False,online
+error_density,d03,Density ≈ 3%,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.885,0.0016429775,False,online
+error_density,d03,Density ≈ 3%,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.91,0.00143855025,True,online
+error_density,d03,Density ≈ 3%,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.8425,0.002473315,False,online
+error_density,d03,Density ≈ 3%,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.8333333333333334,0.0010438496666666667,True,offline;online
+error_density,d03,Density ≈ 3%,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.89,0.0013051353333333332,False,offline;online
+error_density,d03,Density ≈ 3%,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.91,0.0011342768333333331,True,offline;online
+error_density,d03,Density ≈ 3%,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.88,0.001527438333333333,False,offline;online
+error_density,d03,Density ≈ 3%,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.79,0.0023236931666666665,False,online
+error_density,d03,Density ≈ 3%,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.88,0.0017542183333333333,False,online
+error_density,d03,Density ≈ 3%,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.92,0.0015468361666666666,True,online
+error_density,d03,Density ≈ 3%,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.8333333333333334,0.0027643033333333337,False,online
+error_density,d03,Density ≈ 3%,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.82,0.0021420301666666666,False,online
+error_density,d03,Density ≈ 3%,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.8933333333333334,0.001614223,False,online
+error_density,d03,Density ≈ 3%,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.9066666666666667,0.0014647893333333334,True,online
+error_density,d03,Density ≈ 3%,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.8433333333333334,0.0026178241666666665,False,online
+error_density,d03,Density ≈ 3%,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.7866666666666666,0.0025112389999999997,False,online
+error_density,d03,Density ≈ 3%,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.8766666666666666,0.0018983333333333335,False,online
+error_density,d03,Density ≈ 3%,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.9033333333333333,0.0016082986666666665,True,online
+error_density,d03,Density ≈ 3%,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.8133333333333334,0.0029836941666666664,False,online
+error_density,frozen_high,Density ≈ 10%,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.5375,0.0022475951249999997,False,online
+error_density,frozen_high,Density ≈ 10%,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.67,0.001794229375,False,online
+error_density,frozen_high,Density ≈ 10%,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.705,0.00156503225,True,online
+error_density,frozen_high,Density ≈ 10%,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.61,0.00267637325,False,online
+error_density,frozen_high,Density ≈ 10%,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.5433333333333333,0.0011212008333333333,True,offline;online
+error_density,frozen_high,Density ≈ 10%,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.6666666666666666,0.0013464508333333334,False,offline;online
+error_density,frozen_high,Density ≈ 10%,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.6966666666666667,0.0011796649999999999,True,offline;online
+error_density,frozen_high,Density ≈ 10%,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.6366666666666667,0.0015959853333333332,False,offline;online
+error_density,frozen_high,Density ≈ 10%,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.5533333333333333,0.0026413126666666666,False,online
+error_density,frozen_high,Density ≈ 10%,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.6833333333333332,0.0019325125,False,online
+error_density,frozen_high,Density ≈ 10%,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.7466666666666666,0.0017040129999999999,True,online
+error_density,frozen_high,Density ≈ 10%,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.6366666666666667,0.0030246584999999997,False,online
+error_density,frozen_high,Density ≈ 10%,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.5133333333333333,0.0024009751666666666,False,online
+error_density,frozen_high,Density ≈ 10%,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.6566666666666667,0.0018051008333333333,False,online
+error_density,frozen_high,Density ≈ 10%,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.6666666666666666,0.0016058538333333335,True,online
+error_density,frozen_high,Density ≈ 10%,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.5866666666666667,0.0028311915,False,online
+error_density,frozen_high,Density ≈ 10%,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.54,0.002826891833333333,False,online
+error_density,frozen_high,Density ≈ 10%,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.6733333333333333,0.0020928533333333336,False,online
+error_density,frozen_high,Density ≈ 10%,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.71,0.0017705971666666664,True,online
+error_density,frozen_high,Density ≈ 10%,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.5800000000000001,0.0032536576666666664,False,online
+irrelevant_width,added_0,+0 distractor columns,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.6799999999999999,0.003782894625,False,online
+irrelevant_width,added_0,+0 distractor columns,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.7424999999999999,0.002369040625,False,online
+irrelevant_width,added_0,+0 distractor columns,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.7825,0.0019183212499999998,True,online
+irrelevant_width,added_0,+0 distractor columns,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.74,0.0041816475,False,online
+irrelevant_width,added_0,+0 distractor columns,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.69,0.0023515691666666665,False,online;hybrid
+irrelevant_width,added_0,+0 distractor columns,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.7333333333333334,0.0018334574999999999,False,online;hybrid
+irrelevant_width,added_0,+0 distractor columns,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.7633333333333333,0.0014951124999999998,True,online;hybrid
+irrelevant_width,added_0,+0 distractor columns,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.7666666666666666,0.0028017411666666665,True,online;hybrid
+irrelevant_width,added_0,+0 distractor columns,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.68,0.0043589945,False,online
+irrelevant_width,added_0,+0 distractor columns,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.7533333333333333,0.0025658499999999997,False,online
+irrelevant_width,added_0,+0 distractor columns,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.8066666666666666,0.0019942425,True,online
+irrelevant_width,added_0,+0 distractor columns,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.7399999999999999,0.0046935275,False,online
+irrelevant_width,added_0,+0 distractor columns,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.6733333333333333,0.0039883236666666665,False,online
+irrelevant_width,added_0,+0 distractor columns,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.7466666666666667,0.0024259533333333334,False,online
+irrelevant_width,added_0,+0 distractor columns,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.77,0.0020374483333333335,True,online
+irrelevant_width,added_0,+0 distractor columns,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.7399999999999999,0.0043875005,False,online
+irrelevant_width,added_0,+0 distractor columns,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.6766666666666667,0.0044326911666666665,False,online
+irrelevant_width,added_0,+0 distractor columns,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.7366666666666667,0.0026509016666666665,False,online
+irrelevant_width,added_0,+0 distractor columns,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.79,0.0021464816666666663,True,online
+irrelevant_width,added_0,+0 distractor columns,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.7133333333333334,0.004843820833333333,False,online
+irrelevant_width,added_16,+16 distractor columns,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.56,0.0044329109999999994,False,online
+irrelevant_width,added_16,+16 distractor columns,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.7375,0.002482920125,False,online
+irrelevant_width,added_16,+16 distractor columns,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.8025,0.002126236125,True,online
+irrelevant_width,added_16,+16 distractor columns,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.645,0.005226292625,False,online
+irrelevant_width,added_16,+16 distractor columns,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.5633333333333334,0.0027573958333333335,False,online
+irrelevant_width,added_16,+16 distractor columns,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.7366666666666667,0.0020441776666666666,False,online
+irrelevant_width,added_16,+16 distractor columns,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.79,0.001713654,True,online
+irrelevant_width,added_16,+16 distractor columns,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.68,0.0036164726666666667,False,online
+irrelevant_width,added_16,+16 distractor columns,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.5833333333333334,0.005188073833333333,False,online
+irrelevant_width,added_16,+16 distractor columns,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.75,0.0026628506666666663,False,online
+irrelevant_width,added_16,+16 distractor columns,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.8166666666666668,0.0022084036666666666,True,online
+irrelevant_width,added_16,+16 distractor columns,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.66,0.0059394098333333326,False,online
+irrelevant_width,added_16,+16 distractor columns,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.5433333333333333,0.004597301333333333,False,online
+irrelevant_width,added_16,+16 distractor columns,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.7466666666666667,0.0025004953333333333,False,online
+irrelevant_width,added_16,+16 distractor columns,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.8033333333333333,0.0022446086666666667,True,online
+irrelevant_width,added_16,+16 distractor columns,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.6366666666666667,0.005373247833333333,False,online
+irrelevant_width,added_16,+16 distractor columns,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.5499999999999999,0.005188873,False,online
+irrelevant_width,added_16,+16 distractor columns,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.7166666666666667,0.002724156833333333,False,online
+irrelevant_width,added_16,+16 distractor columns,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.7999999999999999,0.0023382781666666666,True,online
+irrelevant_width,added_16,+16 distractor columns,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.6033333333333334,0.005976040166666666,False,online
+irrelevant_width,added_32,+32 distractor columns,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.5325,0.004730443375,False,online
+irrelevant_width,added_32,+32 distractor columns,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.73,0.002706935625,False,online
+irrelevant_width,added_32,+32 distractor columns,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.7775,0.0023260564999999997,True,online
+irrelevant_width,added_32,+32 distractor columns,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.62,0.005739138875,False,online
+irrelevant_width,added_32,+32 distractor columns,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.53,0.0028250096666666666,False,online
+irrelevant_width,added_32,+32 distractor columns,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.7166666666666667,0.0022839514999999995,False,online
+irrelevant_width,added_32,+32 distractor columns,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.75,0.0019236081666666666,True,online
+irrelevant_width,added_32,+32 distractor columns,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.6433333333333333,0.0038723073333333333,False,online
+irrelevant_width,added_32,+32 distractor columns,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.5566666666666666,0.0055971120000000004,False,online
+irrelevant_width,added_32,+32 distractor columns,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.7433333333333333,0.0028887736666666666,False,online
+irrelevant_width,added_32,+32 distractor columns,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.8066666666666666,0.0024077656666666664,True,online
+irrelevant_width,added_32,+32 distractor columns,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.6366666666666667,0.006576231333333332,False,online
+irrelevant_width,added_32,+32 distractor columns,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.5133333333333333,0.004900450666666667,False,online
+irrelevant_width,added_32,+32 distractor columns,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.7366666666666667,0.002708510499999999,False,online
+irrelevant_width,added_32,+32 distractor columns,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.77,0.0024373916666666664,True,online
+irrelevant_width,added_32,+32 distractor columns,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.6066666666666666,0.0059093115,False,online
+irrelevant_width,added_32,+32 distractor columns,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.53,0.005599201166666667,False,online
+irrelevant_width,added_32,+32 distractor columns,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.7233333333333333,0.002946506833333333,False,online
+irrelevant_width,added_32,+32 distractor columns,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.7833333333333333,0.0025354605,True,online
+irrelevant_width,added_32,+32 distractor columns,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.5933333333333334,0.006598705333333333,False,online
+irrelevant_width,added_8,+8 distractor columns,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.61,0.004150921125,False,online
+irrelevant_width,added_8,+8 distractor columns,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.745,0.00238040325,False,online
+irrelevant_width,added_8,+8 distractor columns,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.8075,0.0019861543749999998,True,online
+irrelevant_width,added_8,+8 distractor columns,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.685,0.004799628124999999,False,online
+irrelevant_width,added_8,+8 distractor columns,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.6233333333333334,0.0026451315,False,online
+irrelevant_width,added_8,+8 distractor columns,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.7366666666666667,0.001959609333333333,False,online
+irrelevant_width,added_8,+8 distractor columns,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.79,0.0015958448333333335,True,online
+irrelevant_width,added_8,+8 distractor columns,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.7166666666666667,0.0033253721666666666,False,online
+irrelevant_width,added_8,+8 distractor columns,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.6066666666666666,0.004809355666666667,False,online
+irrelevant_width,added_8,+8 distractor columns,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.7566666666666667,0.0025508591666666665,False,online
+irrelevant_width,added_8,+8 distractor columns,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.8233333333333333,0.0020579931666666663,True,online
+irrelevant_width,added_8,+8 distractor columns,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.6866666666666666,0.005425273166666665,False,online
+irrelevant_width,added_8,+8 distractor columns,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.6,0.004343352500000001,False,online
+irrelevant_width,added_8,+8 distractor columns,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.75,0.0024000143333333334,False,online
+irrelevant_width,added_8,+8 distractor columns,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.8033333333333333,0.0021009311666666665,True,online
+irrelevant_width,added_8,+8 distractor columns,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.6766666666666667,0.0050037705,False,online
+irrelevant_width,added_8,+8 distractor columns,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.61,0.004805844833333334,False,online
+irrelevant_width,added_8,+8 distractor columns,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.7366666666666667,0.0026111301666666663,False,online
+irrelevant_width,added_8,+8 distractor columns,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.8133333333333334,0.002189848333333333,True,online
+irrelevant_width,added_8,+8 distractor columns,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.66,0.005444096666666666,False,online
+isolated_error_type,abbreviated_representation,Abbreviation,controlled,none,MMQA;SQuALL;WikiSQL,3,offline,0.7082401999663518,0.0012978348294257376,False,question_only;online;hybrid
+isolated_error_type,abbreviated_representation,Abbreviation,controlled,none,MMQA;SQuALL;WikiSQL,3,question_only,0.7960519463872265,0.001410726051706043,True,question_only;online;hybrid
+isolated_error_type,abbreviated_representation,Abbreviation,controlled,none,MMQA;SQuALL;WikiSQL,3,online,0.7801682008636367,0.0012343412994908708,True,question_only;online;hybrid
+isolated_error_type,abbreviated_representation,Abbreviation,controlled,none,MMQA;SQuALL;WikiSQL,3,hybrid,0.8059621377813029,0.001741194902250022,True,question_only;online;hybrid
+isolated_error_type,abbreviated_representation,Abbreviation,controlled,MMQA,SQuALL;WikiSQL,2,offline,0.6817632850241546,0.0013003131894122383,False,question_only;online;hybrid
+isolated_error_type,abbreviated_representation,Abbreviation,controlled,MMQA,SQuALL;WikiSQL,2,question_only,0.7761674718196457,0.0013770020128824477,True,question_only;online;hybrid
+isolated_error_type,abbreviated_representation,Abbreviation,controlled,MMQA,SQuALL;WikiSQL,2,online,0.7722423510466989,0.0012261630686392912,True,question_only;online;hybrid
+isolated_error_type,abbreviated_representation,Abbreviation,controlled,MMQA,SQuALL;WikiSQL,2,hybrid,0.8059581320450886,0.001657398696658615,True,question_only;online;hybrid
+isolated_error_type,abbreviated_representation,Abbreviation,controlled,SQuALL,MMQA;WikiSQL,2,offline,0.7000414593698175,0.0008967718093559978,True,offline;question_only;online;hybrid
+isolated_error_type,abbreviated_representation,Abbreviation,controlled,SQuALL,MMQA;WikiSQL,2,question_only,0.7882808181315644,0.0011445963239358763,True,offline;question_only;online;hybrid
+isolated_error_type,abbreviated_representation,Abbreviation,controlled,SQuALL,MMQA;WikiSQL,2,online,0.7753247650635711,0.0010570427463377555,True,offline;question_only;online;hybrid
+isolated_error_type,abbreviated_representation,Abbreviation,controlled,SQuALL,MMQA;WikiSQL,2,hybrid,0.810392482034273,0.0014108305780127142,True,offline;question_only;online;hybrid
+isolated_error_type,abbreviated_representation,Abbreviation,controlled,WikiSQL,MMQA;SQuALL,2,offline,0.7429158555050832,0.0016964194895089768,False,question_only;online
+isolated_error_type,abbreviated_representation,Abbreviation,controlled,WikiSQL,MMQA;SQuALL,2,question_only,0.8237075492104694,0.0017105798182998054,True,question_only;online
+isolated_error_type,abbreviated_representation,Abbreviation,controlled,WikiSQL,MMQA;SQuALL,2,online,0.7929374864806402,0.0014198180834955655,True,question_only;online
+isolated_error_type,abbreviated_representation,Abbreviation,controlled,WikiSQL,MMQA;SQuALL,2,hybrid,0.8015357992645469,0.002155355432078737,False,question_only;online
+isolated_error_type,embedded_value,Embedded value,controlled,none,MMQA;SQuALL;WikiSQL,3,offline,0.8889120587587901,0.0010890921121074154,True,offline;online
+isolated_error_type,embedded_value,Embedded value,controlled,none,MMQA;SQuALL;WikiSQL,3,question_only,0.9168731267573933,0.0013642864481499685,False,offline;online
+isolated_error_type,embedded_value,Embedded value,controlled,none,MMQA;SQuALL;WikiSQL,3,online,0.9242030805997024,0.0011873723443191614,True,offline;online
+isolated_error_type,embedded_value,Embedded value,controlled,none,MMQA;SQuALL;WikiSQL,3,hybrid,0.9236594161523782,0.0016193155931155695,False,offline;online
+isolated_error_type,embedded_value,Embedded value,controlled,MMQA,SQuALL;WikiSQL,2,offline,0.9214975845410628,0.0011102137077294686,True,offline;online
+isolated_error_type,embedded_value,Embedded value,controlled,MMQA,SQuALL;WikiSQL,2,question_only,0.941856452726018,0.0013600303916494133,False,offline;online
+isolated_error_type,embedded_value,Embedded value,controlled,MMQA,SQuALL;WikiSQL,2,online,0.9582470669427191,0.0011989510524499653,True,offline;online
+isolated_error_type,embedded_value,Embedded value,controlled,MMQA,SQuALL;WikiSQL,2,hybrid,0.9520358868184955,0.0015947993788819875,False,offline;online
+isolated_error_type,embedded_value,Embedded value,controlled,SQuALL,MMQA;WikiSQL,2,offline,0.8877159142251416,0.0007634202333785145,True,offline;question_only;online;hybrid
+isolated_error_type,embedded_value,Embedded value,controlled,SQuALL,MMQA;WikiSQL,2,question_only,0.9141295659124875,0.0011305665511069404,True,offline;question_only;online;hybrid
+isolated_error_type,embedded_value,Embedded value,controlled,SQuALL,MMQA;WikiSQL,2,online,0.911149341396448,0.0010492825848017237,True,offline;question_only;online;hybrid
+isolated_error_type,embedded_value,Embedded value,controlled,SQuALL,MMQA;WikiSQL,2,hybrid,0.9165450248496855,0.0013070761847044103,True,offline;question_only;online;hybrid
+isolated_error_type,embedded_value,Embedded value,controlled,WikiSQL,MMQA;SQuALL,2,offline,0.8575226775101658,0.0013936423952142633,False,online
+isolated_error_type,embedded_value,Embedded value,controlled,WikiSQL,MMQA;SQuALL,2,question_only,0.8946333616336745,0.0016022624016935518,False,online
+isolated_error_type,embedded_value,Embedded value,controlled,WikiSQL,MMQA;SQuALL,2,online,0.9032128334599401,0.0013138833957057955,True,online
+isolated_error_type,embedded_value,Embedded value,controlled,WikiSQL,MMQA;SQuALL,2,hybrid,0.902397336788954,0.001956071215760311,False,online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.9678026923763174,0.0015496623036018497,False,online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.9710714730068492,0.001522471926827082,False,online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.97375964504986,0.0013671078515636482,True,online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.9678026923763174,0.002135816204954874,False,online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.980367747541183,0.0010487370589243301,True,offline;online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.9838300643675552,0.0013219389579916649,False,offline;online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.9838300643675552,0.0011482743576404198,True,offline;online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.980367747541183,0.001588914482950585,False,offline;online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.9678229446737996,0.0017304891049219407,False,online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.9709865757176149,0.0015836474556021787,False,online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.974570805108296,0.0014537480434229765,True,online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.9678229446737996,0.0023052653939422216,False,online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.959147099700095,0.0015244430403164849,False,online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.9635054738741374,0.0014526703572647695,False,online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.9670897032648185,0.0013617039786165362,True,online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.959147099700095,0.0021307863521932073,False,online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.9638729775901919,0.0018949800102446431,False,online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.9659637780680891,0.0017316309364497145,False,online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.9695480074587701,0.00150470502657466,True,online
+isolated_error_type,format_syntax_inconsistency,Format/syntax,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.9638729775901919,0.002518298590733483,False,online
+isolated_error_type,misfielded_value,Misfielded,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.8494044359871117,0.002460941515192389,False,online
+isolated_error_type,misfielded_value,Misfielded,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.9152952902236062,0.0018853660509464197,False,online
+isolated_error_type,misfielded_value,Misfielded,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.9348838239222564,0.0016577735346625887,True,online
+isolated_error_type,misfielded_value,Misfielded,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.849588392126197,0.00294994069714021,False,online
+isolated_error_type,misfielded_value,Misfielded,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.8888610870632753,0.0013443808708312312,False,online
+isolated_error_type,misfielded_value,Misfielded,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.9272902720222795,0.0015021666886182148,False,online
+isolated_error_type,misfielded_value,Misfielded,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.9384657882181809,0.0013004726439179342,True,online
+isolated_error_type,misfielded_value,Misfielded,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.8902557872027453,0.001891284780094993,False,online
+isolated_error_type,misfielded_value,Misfielded,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.8558096882343879,0.002813382712080418,False,online
+isolated_error_type,misfielded_value,Misfielded,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.9247962360214119,0.0019903219253709077,False,online
+isolated_error_type,misfielded_value,Misfielded,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.9593000251877465,0.0017665974172859672,True,online
+isolated_error_type,misfielded_value,Misfielded,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.8560549630865015,0.0032544901119102173,False,online
+isolated_error_type,misfielded_value,Misfielded,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.8424416189730527,0.0025844582824601447,False,online
+isolated_error_type,misfielded_value,Misfielded,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.9135596896147385,0.0018312643580261888,False,online
+isolated_error_type,misfielded_value,Misfielded,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.922941332872632,0.001669224336314414,True,online
+isolated_error_type,misfielded_value,Misfielded,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.8412921936856964,0.003051965978334785,False,online
+isolated_error_type,misfielded_value,Misfielded,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.8105053496777308,0.0031015441953977617,False,online
+isolated_error_type,misfielded_value,Misfielded,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.8955349632359947,0.0022177112317703675,False,online
+isolated_error_type,misfielded_value,Misfielded,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.9188281494104662,0.0018947997411320392,True,online
+isolated_error_type,misfielded_value,Misfielded,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.8107506245298445,0.0036020219182208452,False,online
+isolated_error_type,missing_value,Missing value,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.8429180323155655,0.0017855332385195647,False,online
+isolated_error_type,missing_value,Missing value,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.9201981269047208,0.001599630507814746,False,online
+isolated_error_type,missing_value,Missing value,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.9310771375999081,0.0013902211702263383,True,online
+isolated_error_type,missing_value,Missing value,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.8409019032833075,0.002292939068438776,False,online
+isolated_error_type,missing_value,Missing value,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.9007724301841948,0.0010491733054812833,True,offline;online
+isolated_error_type,missing_value,Missing value,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.933920083184789,0.0013380217702762924,False,offline;online
+isolated_error_type,missing_value,Missing value,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.9484254307783719,0.0011344947144236483,True,offline;online
+isolated_error_type,missing_value,Missing value,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.9007724301841948,0.001586463874405823,False,offline;online
+isolated_error_type,missing_value,Missing value,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.844478945048205,0.002031682492045694,False,online
+isolated_error_type,missing_value,Missing value,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.9291367182259024,0.001676026032478485,False,online
+isolated_error_type,missing_value,Missing value,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.9473185364077205,0.0014768025529488433,True,online
+isolated_error_type,missing_value,Missing value,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.8417907730051942,0.0024977101182124856,False,online
+isolated_error_type,missing_value,Missing value,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.8309614168247945,0.0018335351261068945,False,question_only;online
+isolated_error_type,missing_value,Missing value,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.9208702298123551,0.001544856182136833,True,question_only;online
+isolated_error_type,missing_value,Missing value,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.9171937592241197,0.001404320297675522,True,question_only;online
+isolated_error_type,missing_value,Missing value,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.8282732447817837,0.002339842444787055,False,question_only;online
+isolated_error_type,missing_value,Missing value,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.7954593372050677,0.002227742030444387,False,online
+isolated_error_type,missing_value,Missing value,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.8968654763958369,0.0018396180463673738,False,online
+isolated_error_type,missing_value,Missing value,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.9113708239894199,0.00154526711585734,True,online
+isolated_error_type,missing_value,Missing value,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.792771165162057,0.0027477398363497402,False,online
+isolated_error_type,synonymous_representation,Synonym,controlled,none,MMQA;SQuALL;WikiSQL,3,offline,0.664759914675025,0.0009719669877236515,True,offline;question_only;online
+isolated_error_type,synonymous_representation,Synonym,controlled,none,MMQA;SQuALL;WikiSQL,3,question_only,0.8332680336075922,0.0012683969780738031,True,offline;question_only;online
+isolated_error_type,synonymous_representation,Synonym,controlled,none,MMQA;SQuALL;WikiSQL,3,online,0.7726742414348525,0.0010349575939953275,True,offline;question_only;online
+isolated_error_type,synonymous_representation,Synonym,controlled,none,MMQA;SQuALL;WikiSQL,3,hybrid,0.7844296431732763,0.001440404357305588,False,offline;question_only;online
+isolated_error_type,synonymous_representation,Synonym,controlled,MMQA,SQuALL;WikiSQL,2,offline,0.6102977667493796,0.0011260050868486353,False,question_only;online
+isolated_error_type,synonymous_representation,Synonym,controlled,MMQA,SQuALL;WikiSQL,2,question_only,0.7972704714640199,0.0013232000723738626,True,question_only;online
+isolated_error_type,synonymous_representation,Synonym,controlled,MMQA,SQuALL;WikiSQL,2,online,0.7511166253101738,0.001105512706782465,True,question_only;online
+isolated_error_type,synonymous_representation,Synonym,controlled,MMQA,SQuALL;WikiSQL,2,hybrid,0.7713813068651778,0.0015445032464846981,False,question_only;online
+isolated_error_type,synonymous_representation,Synonym,controlled,SQuALL,MMQA;WikiSQL,2,offline,0.6073549257759784,0.0005636069331983805,True,offline;question_only;online
+isolated_error_type,synonymous_representation,Synonym,controlled,SQuALL,MMQA;WikiSQL,2,question_only,0.8090418353576249,0.0010106466767881243,True,offline;question_only;online
+isolated_error_type,synonymous_representation,Synonym,controlled,SQuALL,MMQA;WikiSQL,2,online,0.7181511470985156,0.0008973582995951417,True,offline;question_only;online
+isolated_error_type,synonymous_representation,Synonym,controlled,SQuALL,MMQA;WikiSQL,2,hybrid,0.7411605937921727,0.001063225084345479,False,offline;question_only;online
+isolated_error_type,synonymous_representation,Synonym,controlled,WikiSQL,MMQA;SQuALL,2,offline,0.776627051499717,0.0012262889431239388,False,question_only;online
+isolated_error_type,synonymous_representation,Synonym,controlled,WikiSQL,MMQA;SQuALL,2,question_only,0.8934917940011319,0.0014713441850594227,True,question_only;online
+isolated_error_type,synonymous_representation,Synonym,controlled,WikiSQL,MMQA;SQuALL,2,online,0.8487549518958687,0.0011020017756083757,True,question_only;online
+isolated_error_type,synonymous_representation,Synonym,controlled,WikiSQL,MMQA;SQuALL,2,hybrid,0.8407470288624788,0.0017134847410865874,False,question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.8889070568882226,0.0021502399629937633,False,question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.9382840350658004,0.0018049928802239504,True,question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.9257254185407296,0.0015440078432007952,True,question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.8891086227719474,0.0026156559668199754,False,question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.9088809067688378,0.001185366762252554,True,offline;question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.9495961047254151,0.0014403320045498083,True,offline;question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.9415469348659004,0.0012067364962484036,True,offline;question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.9120482120051085,0.0016929127866778416,False,offline;question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.8914673913043479,0.0024878097335446856,False,question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.9432548309178744,0.0019331246065821255,True,question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.9392814009661836,0.0016682668432971013,True,question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.8930132850241547,0.0029069965892210142,False,question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.8929871869620745,0.0022281305062139068,False,question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.932156491198845,0.0017413464514097119,True,question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.9176338913876396,0.0015597840687121714,True,question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.8888114970292631,0.0026924427335377446,False,question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.8622927425176301,0.002699652849963907,False,question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.9281287134210672,0.0021051684583541564,True,question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.904439446943195,0.0017412439645455048,True,question_only;online
+isolated_error_type,typographical_corruption,Typographical,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.8625614970292631,0.0031702717578433004,False,question_only;online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.46936506161503966,0.0006792637034652465,False,question_only;online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.5272098250734368,0.0009226731192368018,True,question_only;online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.5191781509033632,0.0003063200283965323,True,question_only;online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.48019617026806916,0.0004974579385542831,False,question_only;online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.48245090652614603,0.00035249833401100974,False,question_only;online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.5326955373739014,0.0007407375460791767,True,question_only;online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.5148181796991079,0.0002051051543494983,True,question_only;online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.4986844994255259,0.0003123380488967503,False,question_only;online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.4705797354236778,0.0008173387992617786,False,online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.5327336674738022,0.0009722808650501723,False,online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.5330570774850201,0.00037738178727102657,True,online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.48344516949848143,0.0005891164949045288,False,online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.4487367488200529,0.0007019131497592175,False,question_only;online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.5041617112090269,0.000913667370787958,True,question_only;online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.49605697898226203,0.00029347227744537643,True,question_only;online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.45276156035742554,0.0004816391871695997,False,question_only;online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.4756928556902819,0.00084530453082898,False,question_only;online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.5392483842370167,0.0010640066950299003,True,question_only;online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.5327803674470627,0.000349320894520228,True,question_only;online
+normalized_budget,B_over_C_0.25,B/C = 0.25,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.4858934517908437,0.0006067380232462537,False,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.4809428794185073,0.0011910031366351606,False,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.587064625571151,0.0012473457410190037,True,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.5608904256538002,0.0005555827332499709,True,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.5026741927497652,0.0010237346120362844,False,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.48982348080173727,0.0006015225513558415,False,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.5838281029120723,0.0009570679772726503,True,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.5480331123412677,0.0003621153737239757,True,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.5187985652434146,0.000574693730026874,False,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.4820767155052122,0.0014256271136222946,False,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.597567648909683,0.0013472759998456694,True,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.5839453114312293,0.0006775510123395988,True,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.5078997116884183,0.0012176359050948726,False,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.4624377281135652,0.001237210692596881,False,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.5605306118726459,0.0012210945383725606,True,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.5299719564272892,0.0005372228109999613,True,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.47491975699968697,0.001038076531326157,False,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.4894335932535143,0.0014996521889656257,False,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.6063321385902031,0.001463944448585135,True,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.5816113224154148,0.0006454417359363481,True,question_only;online
+normalized_budget,B_over_C_0.5,B/C = 0.5,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.509078737067541,0.0012645322816972344,False,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.5141823630878366,0.002185448391155658,False,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.6853730405840338,0.0016837145503454415,True,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.6647948319106586,0.0009580414688527316,True,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.562173208580233,0.001929529304225641,False,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.5260782762318108,0.0010599489301430281,False,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.6808558103844465,0.0013030398753709831,True,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.6381852239095519,0.0006545835176100936,True,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.590962127569343,0.0010384337855625033,False,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.5090595416427263,0.002610583670477048,False,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.6947605868149608,0.001821618612438524,True,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.6925396813182303,0.0011193372066972591,True,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.5604389825987032,0.0022749728784474265,False,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.4954723174504488,0.0023203584017492114,False,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.675115443000934,0.0016434125862244775,True,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.6320528314364336,0.0009653073317341977,True,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.5360226114403107,0.0020210060861897434,False,question_only;online
+normalized_budget,B_over_C_1,B/C = 1,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.5261193170263606,0.002750902562253346,False,online
+normalized_budget,B_over_C_1,B/C = 1,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.690760322135794,0.0019667871273477814,False,online
+normalized_budget,B_over_C_1,B/C = 1,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.6964015909784184,0.0010929378193693757,True,online
+normalized_budget,B_over_C_1,B/C = 1,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.5612691127125754,0.0023837044667028903,False,online
+normalized_budget,B_over_C_2,B/C = 2,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.5981532465633428,0.003615530134722093,False,question_only;online
+normalized_budget,B_over_C_2,B/C = 2,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.7518612311863613,0.0020670994984436516,True,question_only;online
+normalized_budget,B_over_C_2,B/C = 2,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.7508073311884425,0.001256297676360569,True,question_only;online
+normalized_budget,B_over_C_2,B/C = 2,controlled,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.6415895257543356,0.003374565912778788,False,question_only;online
+normalized_budget,B_over_C_2,B/C = 2,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.6004050455970019,0.0018267484681599234,False,question_only;online
+normalized_budget,B_over_C_2,B/C = 2,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.7515855842341449,0.001656246643086159,True,question_only;online
+normalized_budget,B_over_C_2,B/C = 2,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.7241947211544825,0.0009203664358642715,True,question_only;online
+normalized_budget,B_over_C_2,B/C = 2,controlled,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.6610082565613363,0.0018002456794039754,False,question_only;online
+normalized_budget,B_over_C_2,B/C = 2,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.5887118149607377,0.004272898532663342,False,online
+normalized_budget,B_over_C_2,B/C = 2,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.7629229339380009,0.002233072577909108,False,online
+normalized_budget,B_over_C_2,B/C = 2,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.765457844263865,0.0013818218427124372,True,online
+normalized_budget,B_over_C_2,B/C = 2,controlled,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.6340185008481765,0.003949766370702687,False,online
+normalized_budget,B_over_C_2,B/C = 2,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.5874682176400127,0.0038496663949072352,False,question_only;online
+normalized_budget,B_over_C_2,B/C = 2,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.7550858082484817,0.002028721553480424,True,question_only;online
+normalized_budget,B_over_C_2,B/C = 2,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.7406597749179232,0.0013246549313279809,True,question_only;online
+normalized_budget,B_over_C_2,B/C = 2,controlled,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.6236818676724475,0.0035914752100939394,False,question_only;online
+normalized_budget,B_over_C_2,B/C = 2,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.6160279080556191,0.004512807143157872,False,online
+normalized_budget,B_over_C_2,B/C = 2,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.7378505983248176,0.0023503572192989145,False,online
+normalized_budget,B_over_C_2,B/C = 2,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.7729169844174991,0.0013983474955375867,True,online
+normalized_budget,B_over_C_2,B/C = 2,controlled,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.6476494779353822,0.004156776390914551,False,online
+query_complexity,high,High query complexity,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.6476834862385321,0.002263620494552752,False,online
+query_complexity,high,High query complexity,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.7716551987767584,0.0018203198464258408,False,online
+query_complexity,high,High query complexity,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.7920718654434251,0.001584006434441896,True,online
+query_complexity,high,High query complexity,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.6958180428134556,0.002671227410263761,False,online
+query_complexity,high,High query complexity,observational,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.7102446483180428,0.0010538173260703362,True,offline;online
+query_complexity,high,High query complexity,observational,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.8288735983690113,0.0012633171285677878,False,offline;online
+query_complexity,high,High query complexity,observational,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.8427624872579002,0.0011216735792558613,True,offline;online
+query_complexity,high,High query complexity,observational,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.7810907237512742,0.0015105595470183487,False,offline;online
+query_complexity,high,High query complexity,observational,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.6621890927624873,0.0026424974649592245,False,online
+query_complexity,high,High query complexity,observational,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.7997069317023445,0.0019594889619011214,False,online
+query_complexity,high,High query complexity,observational,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.8338735983690112,0.0017439599681447501,True,online
+query_complexity,high,High query complexity,observational,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.7055351681957186,0.0029744629359072373,False,online
+query_complexity,high,High query complexity,observational,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.6483002038735984,0.002515047812181447,False,online
+query_complexity,high,High query complexity,observational,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.744151376146789,0.001898351114678899,False,online
+query_complexity,high,High query complexity,observational,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.7505402650356778,0.0016657620514780836,True,online
+query_complexity,high,High query complexity,observational,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.6777573904179408,0.0029543736997961257,False,online
+query_complexity,high,High query complexity,observational,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.57,0.0028431193749999997,False,online
+query_complexity,high,High query complexity,observational,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.7138888888888889,0.0021601221805555553,False,online
+query_complexity,high,High query complexity,observational,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.741111111111111,0.0018046301388888889,True,online
+query_complexity,high,High query complexity,observational,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.6188888888888889,0.003245513458333333,False,online
+query_complexity,low,Low query complexity,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.4766864393864164,0.002246868849262708,False,question_only;online
+query_complexity,low,Low query complexity,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.673104299760569,0.001680497099541007,True,question_only;online
+query_complexity,low,Low query complexity,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.6638363869074219,0.0014690119014366813,True,question_only;online
+query_complexity,low,Low query complexity,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.5578064702600641,0.002526015473674,False,question_only;online
+query_complexity,low,Low query complexity,observational,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.4752215588215282,0.001122726753971899,False,question_only;online
+query_complexity,low,Low query complexity,observational,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.6506255528339117,0.0013386489255141354,True,question_only;online
+query_complexity,low,Low query complexity,observational,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.622052119480166,0.0011196134361498094,True,question_only;online
+query_complexity,low,Low query complexity,observational,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.5833815999863918,0.0015388815324662343,False,question_only;online
+query_complexity,low,Low query complexity,observational,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.4654430302929997,0.0027406983962391662,False,question_only;online
+query_complexity,low,Low query complexity,observational,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.6926112885696475,0.001845059934804676,True,question_only;online
+query_complexity,low,Low query complexity,observational,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.6906707380987847,0.0016260163026100196,True,question_only;online
+query_complexity,low,Low query complexity,observational,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.5649225159023077,0.0029391764475375556,False,question_only;online
+query_complexity,low,Low query complexity,observational,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.4384804699065263,0.002286643248292306,False,question_only;online
+query_complexity,low,Low query complexity,observational,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.6395013851880049,0.0015800788863445311,True,question_only;online
+query_complexity,low,Low query complexity,observational,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.6300427187751132,0.0014618151439445605,True,question_only;online
+query_complexity,low,Low query complexity,observational,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.5234521052742884,0.002551063095333449,False,question_only;online
+query_complexity,low,Low query complexity,observational,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.5276006985246116,0.00283740699854746,False,online
+query_complexity,low,Low query complexity,observational,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.7096789724507117,0.001958200651500685,False,online
+query_complexity,low,Low query complexity,observational,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.7125799712756234,0.0016686027230423358,True,online
+query_complexity,low,Low query complexity,observational,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.5594696598772686,0.003074940819358761,False,online
+query_footprint,high,High footprint,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.5943341636982125,0.0012401576462421225,False,question_only;online
+query_footprint,high,High footprint,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.7003839434710054,0.0013534530413680662,True,question_only;online
+query_footprint,high,High footprint,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.6892099323874394,0.0012288406667031455,True,question_only;online
+query_footprint,high,High footprint,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.6311526477407657,0.0016451131845276596,False,question_only;online
+query_footprint,high,High footprint,observational,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.6310579196217494,0.0006955910396350473,True,offline;question_only;online
+query_footprint,high,High footprint,observational,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.7181589834515366,0.001063649831929669,True,offline;question_only;online
+query_footprint,high,High footprint,observational,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.6957188238770685,0.0009727815224216903,True,offline;question_only;online
+query_footprint,high,High footprint,observational,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.6801492316784871,0.0011180016668513593,False,offline;question_only;online
+query_footprint,high,High footprint,observational,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.6127765208647561,0.001530010431396116,False,online
+query_footprint,high,High footprint,observational,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.7399918300653594,0.0014998357336444192,False,online
+query_footprint,high,High footprint,observational,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.7605541415284062,0.0013995210071408371,True,online
+query_footprint,high,High footprint,observational,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.6665959653092006,0.0018987549316160756,False,online
+query_footprint,high,High footprint,observational,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.56327888493095,0.00134622516894783,False,question_only;online
+query_footprint,high,High footprint,observational,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.6734285912946739,0.0014151183780740882,True,question_only;online
+query_footprint,high,High footprint,observational,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.645509076516586,0.001306699664979194,True,question_only;online
+query_footprint,high,High footprint,observational,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.586328530321021,0.0017694861991618795,False,question_only;online
+query_footprint,high,High footprint,observational,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.5702233293753944,0.0013888039449894967,False,question_only;online
+query_footprint,high,High footprint,observational,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.6699563690724517,0.0014352082218240883,True,question_only;online
+query_footprint,high,High footprint,observational,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.655057687627697,0.0012363604722708608,True,question_only;online
+query_footprint,high,High footprint,observational,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.5915368636543542,0.0017942099404813238,False,question_only;online
+query_footprint,low,Low footprint,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.47927758855357433,0.0034504315579975725,False,online
+query_footprint,low,Low footprint,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.709303526483691,0.0021049017808502744,False,online
+query_footprint,low,Low footprint,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.7350066145830234,0.001887602096059452,True,online
+query_footprint,low,Low footprint,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.5758705234214418,0.0037333101061969485,False,online
+query_footprint,low,Low footprint,observational,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.48230389290586956,0.0014351853444382644,False,online
+query_footprint,low,Low footprint,observational,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.6874598896162238,0.0015705045819725514,False,online
+query_footprint,low,Low footprint,observational,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.6908255964859737,0.0013434234349225364,True,online
+query_footprint,low,Low footprint,observational,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.6110944727296929,0.0019243959252603906,False,online
+query_footprint,low,Low footprint,observational,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.46083971974858134,0.004110264089908713,False,online
+query_footprint,low,Low footprint,observational,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.7004550164436635,0.0022749639048653555,False,online
+query_footprint,low,Low footprint,observational,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.7389186726935071,0.0020406827737815755,True,online
+query_footprint,low,Low footprint,observational,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.5623766308093019,0.004296976368011026,False,online
+query_footprint,low,Low footprint,observational,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.48484177340023066,0.0038297534151985773,False,online
+query_footprint,low,Low footprint,observational,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.725783386785511,0.0020562493132425426,False,online
+query_footprint,low,Low footprint,observational,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.741913581348793,0.0019534592573309697,True,online
+query_footprint,low,Low footprint,observational,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.5773511740857319,0.004052947601913392,False,online
+query_footprint,low,Low footprint,observational,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.4891249681596159,0.004426523382444735,False,online
+query_footprint,low,Low footprint,observational,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.7235158130893659,0.002517889323320648,False,online
+query_footprint,low,Low footprint,observational,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.7683686078038195,0.002212842918202726,True,online
+query_footprint,low,Low footprint,observational,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.5526598160610406,0.004658920529602986,False,online
+representation_balance,high,High representation balance,observational,none,MMQA;SQuALL;WikiSQL,3,offline,0.3838319088319088,0.0013102786146723647,True,offline;question_only;online
+representation_balance,high,High representation balance,observational,none,MMQA;SQuALL;WikiSQL,3,question_only,0.5773504273504274,0.001578024697293447,True,offline;question_only;online
+representation_balance,high,High representation balance,observational,none,MMQA;SQuALL;WikiSQL,3,online,0.5394586894586895,0.0013219774928774927,True,offline;question_only;online
+representation_balance,high,High representation balance,observational,none,MMQA;SQuALL;WikiSQL,3,hybrid,0.487962962962963,0.0018271351495726493,False,offline;question_only;online
+representation_balance,high,High representation balance,observational,MMQA,SQuALL;WikiSQL,2,offline,0.3424145299145299,0.0014636387553418804,False,question_only;online
+representation_balance,high,High representation balance,observational,MMQA,SQuALL;WikiSQL,2,question_only,0.5576923076923077,0.001663689129273504,True,question_only;online
+representation_balance,high,High representation balance,observational,MMQA,SQuALL;WikiSQL,2,online,0.5341880341880342,0.0014053683226495726,True,question_only;online
+representation_balance,high,High representation balance,observational,MMQA,SQuALL;WikiSQL,2,hybrid,0.4652777777777778,0.001961108974358974,False,question_only;online
+representation_balance,high,High representation balance,observational,SQuALL,MMQA;WikiSQL,2,offline,0.39305555555555555,0.0007319684027777777,True,offline;question_only;online
+representation_balance,high,High representation balance,observational,SQuALL,MMQA;WikiSQL,2,question_only,0.5583333333333333,0.0011394086805555554,True,offline;question_only;online
+representation_balance,high,High representation balance,observational,SQuALL,MMQA;WikiSQL,2,online,0.5111111111111111,0.0010196465277777778,True,offline;question_only;online
+representation_balance,high,High representation balance,observational,SQuALL,MMQA;WikiSQL,2,hybrid,0.48194444444444445,0.0012192916666666667,False,offline;question_only;online
+representation_balance,high,High representation balance,observational,WikiSQL,MMQA;SQuALL,2,offline,0.416025641025641,0.0017352286858974358,False,question_only;online
+representation_balance,high,High representation balance,observational,WikiSQL,MMQA;SQuALL,2,question_only,0.6160256410256411,0.001930976282051282,True,question_only;online
+representation_balance,high,High representation balance,observational,WikiSQL,MMQA;SQuALL,2,online,0.573076923076923,0.001540917628205128,True,question_only;online
+representation_balance,high,High representation balance,observational,WikiSQL,MMQA;SQuALL,2,hybrid,0.5166666666666666,0.0023010048076923077,False,question_only;online
+representation_balance,low,Low representation balance,observational,none,MMQA;SQuALL;WikiSQL,3,offline,0.43844444444444447,0.0011172679027777776,True,offline;question_only;online
+representation_balance,low,Low representation balance,observational,none,MMQA;SQuALL;WikiSQL,3,question_only,0.5996666666666667,0.0014210182916666668,True,offline;question_only;online
+representation_balance,low,Low representation balance,observational,none,MMQA;SQuALL;WikiSQL,3,online,0.5927222222222223,0.0012787516666666666,True,offline;question_only;online
+representation_balance,low,Low representation balance,observational,none,MMQA;SQuALL;WikiSQL,3,hybrid,0.5409444444444444,0.001656064722222222,False,offline;question_only;online
+representation_balance,low,Low representation balance,observational,MMQA,SQuALL;WikiSQL,2,offline,0.46166666666666667,0.0010639488541666665,True,offline;online
+representation_balance,low,Low representation balance,observational,MMQA,SQuALL;WikiSQL,2,question_only,0.6075,0.0013970834375,False,offline;online
+representation_balance,low,Low representation balance,observational,MMQA,SQuALL;WikiSQL,2,online,0.6370833333333333,0.0013212725,True,offline;online
+representation_balance,low,Low representation balance,observational,MMQA,SQuALL;WikiSQL,2,hybrid,0.5954166666666667,0.0015754870833333333,False,offline;online
+representation_balance,low,Low representation balance,observational,SQuALL,MMQA;WikiSQL,2,offline,0.47100000000000003,0.0008539951874999999,True,offline;question_only;online
+representation_balance,low,Low representation balance,observational,SQuALL,MMQA;WikiSQL,2,question_only,0.6461666666666667,0.0011396924375,True,offline;question_only;online
+representation_balance,low,Low representation balance,observational,SQuALL,MMQA;WikiSQL,2,online,0.59575,0.0010390174999999999,True,offline;question_only;online
+representation_balance,low,Low representation balance,observational,SQuALL,MMQA;WikiSQL,2,hybrid,0.58475,0.0013630620833333332,False,offline;question_only;online
+representation_balance,low,Low representation balance,observational,WikiSQL,MMQA;SQuALL,2,offline,0.3826666666666667,0.0014338596666666665,True,offline;online
+representation_balance,low,Low representation balance,observational,WikiSQL,MMQA;SQuALL,2,question_only,0.5453333333333333,0.0017262789999999998,False,offline;online
+representation_balance,low,Low representation balance,observational,WikiSQL,MMQA;SQuALL,2,online,0.5453333333333333,0.001475965,True,offline;online
+representation_balance,low,Low representation balance,observational,WikiSQL,MMQA;SQuALL,2,hybrid,0.44266666666666665,0.0020296449999999996,False,offline;online
+role_concentration,high,High role concentration,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.586650682858548,0.002313325862952244,False,online
+role_concentration,high,High role concentration,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.7416821933441784,0.001750116371226308,False,online
+role_concentration,high,High role concentration,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.7653083582390698,0.0016057312177447066,True,online
+role_concentration,high,High role concentration,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.6300367123166748,0.0027682513398064605,False,online
+role_concentration,high,High role concentration,observational,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.6231100013871549,0.0011295003930272343,True,offline;question_only;online
+role_concentration,high,High role concentration,observational,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.7578489850649651,0.0013706494798168955,True,offline;question_only;online
+role_concentration,high,High role concentration,observational,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.7552596291672447,0.0012576009039626393,True,offline;question_only;online
+role_concentration,high,High role concentration,observational,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.6847459194525362,0.001588212960651038,False,offline;question_only;online
+role_concentration,high,High role concentration,observational,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.5846700462805332,0.0027945342781750086,False,online
+role_concentration,high,High role concentration,observational,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.7461112372161062,0.001918815655462238,False,online
+role_concentration,high,High role concentration,observational,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.8064193747714347,0.001746294915840679,True,online
+role_concentration,high,High role concentration,observational,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.6342876328831385,0.0032162991115114946,False,online
+role_concentration,high,High role concentration,observational,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.5911896745230079,0.0025029731855592966,False,online
+role_concentration,high,High role concentration,observational,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.745463898241676,0.001742440867003367,False,online
+role_concentration,high,High role concentration,observational,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.7507482229704451,0.0016734584151702205,True,online
+role_concentration,high,High role concentration,observational,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.6203236064347175,0.002979031624111485,False,online
+role_concentration,high,High role concentration,observational,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.5476330092434961,0.0028262955950474366,False,online
+role_concentration,high,High role concentration,observational,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.7173046528539663,0.0019685594826227316,False,online
+role_concentration,high,High role concentration,observational,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.7488062060471549,0.0017455706360052878,True,online
+role_concentration,high,High role concentration,observational,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.5807896904963071,0.0032894616629518237,False,online
+role_concentration,low,Low role concentration,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,offline,0.5056682888419208,0.002182317222093948,False,question_only;online
+role_concentration,low,Low role concentration,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,question_only,0.674836277719561,0.0016948517036355375,True,question_only;online
+role_concentration,low,Low role concentration,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,online,0.6512550396959309,0.0015151685494975598,True,question_only;online
+role_concentration,low,Low role concentration,observational,none,BIRD;MMQA;SQuALL;WikiSQL,4,hybrid,0.571372726339824,0.002517334829781371,False,question_only;online
+role_concentration,low,Low role concentration,observational,BIRD,MMQA;SQuALL;WikiSQL,3,offline,0.5145999719770212,0.0010870548876745598,True,offline;question_only;online
+role_concentration,low,Low role concentration,observational,BIRD,MMQA;SQuALL;WikiSQL,3,question_only,0.6662136285087105,0.0013243735743309513,True,offline;question_only;online
+role_concentration,low,Low role concentration,observational,BIRD,MMQA;SQuALL;WikiSQL,3,online,0.6230348886086591,0.0011520661645882957,True,offline;question_only;online
+role_concentration,low,Low role concentration,observational,BIRD,MMQA;SQuALL;WikiSQL,3,hybrid,0.6010321797207043,0.001547671028910373,False,offline;question_only;online
+role_concentration,low,Low role concentration,observational,MMQA,BIRD;SQuALL;WikiSQL,3,offline,0.5015748124729884,0.0025999255268944945,False,question_only;online
+role_concentration,low,Low role concentration,observational,MMQA,BIRD;SQuALL;WikiSQL,3,question_only,0.6809782848226625,0.0018326783398901183,True,question_only;online
+role_concentration,low,Low role concentration,observational,MMQA,BIRD;SQuALL;WikiSQL,3,online,0.6751776597655148,0.0016704935360822165,True,question_only;online
+role_concentration,low,Low role concentration,observational,MMQA,BIRD;SQuALL;WikiSQL,3,hybrid,0.578924318880449,0.002864772508084564,False,question_only;online
+role_concentration,low,Low role concentration,observational,SQuALL,BIRD;MMQA;WikiSQL,3,offline,0.486190197088373,0.0022885444727634404,False,question_only;online
+role_concentration,low,Low role concentration,observational,SQuALL,BIRD;MMQA;WikiSQL,3,question_only,0.6718614757058535,0.0016343176561294346,True,question_only;online
+role_concentration,low,Low role concentration,observational,SQuALL,BIRD;MMQA;WikiSQL,3,online,0.6461178307056857,0.0015053515132901936,True,question_only;online
+role_concentration,low,Low role concentration,observational,SQuALL,BIRD;MMQA;WikiSQL,3,hybrid,0.5595510995072298,0.002592390599252655,False,question_only;online
+role_concentration,low,Low role concentration,observational,WikiSQL,BIRD;MMQA;SQuALL,3,offline,0.5203081738293006,0.0027537440010432963,False,question_only;online
+role_concentration,low,Low role concentration,observational,WikiSQL,BIRD;MMQA;SQuALL,3,question_only,0.6802917218410176,0.0019880372441916454,True,question_only;online
+role_concentration,low,Low role concentration,observational,WikiSQL,BIRD;MMQA;SQuALL,3,online,0.6606897797038642,0.001732762984029533,True,question_only;online
+role_concentration,low,Low role concentration,observational,WikiSQL,BIRD;MMQA;SQuALL,3,hybrid,0.5459833072509129,0.003064505182877894,False,question_only;online
+workload_reuse,reuse_1,Reuse A = 1,controlled_cost_transformation,none,BIRD;SQuALL;WikiSQL,3,offline,0.7351851851851853,0.0054062935185185184,False,online
+workload_reuse,reuse_1,Reuse A = 1,controlled_cost_transformation,none,BIRD;SQuALL;WikiSQL,3,question_only,0.9,0.0017791212962962964,False,online
+workload_reuse,reuse_1,Reuse A = 1,controlled_cost_transformation,none,BIRD;SQuALL;WikiSQL,3,online,0.9111111111111111,0.0013294101851851852,True,online
+workload_reuse,reuse_1,Reuse A = 1,controlled_cost_transformation,none,BIRD;SQuALL;WikiSQL,3,hybrid,0.8351851851851851,0.005052150462962962,False,online
+workload_reuse,reuse_1,Reuse A = 1,controlled_cost_transformation,BIRD,SQuALL;WikiSQL,2,offline,0.6583333333333333,0.0005477041666666667,True,offline;online
+workload_reuse,reuse_1,Reuse A = 1,controlled_cost_transformation,BIRD,SQuALL;WikiSQL,2,question_only,0.8500000000000001,0.0008363208333333333,False,offline;online
+workload_reuse,reuse_1,Reuse A = 1,controlled_cost_transformation,BIRD,SQuALL;WikiSQL,2,online,0.8666666666666667,0.0008008791666666667,True,offline;online
+workload_reuse,reuse_1,Reuse A = 1,controlled_cost_transformation,BIRD,SQuALL;WikiSQL,2,hybrid,0.8083333333333333,0.0010190479166666668,False,offline;online
+workload_reuse,reuse_1,Reuse A = 1,controlled_cost_transformation,SQuALL,BIRD;WikiSQL,2,offline,0.8111111111111111,0.007736877777777777,False,question_only;online
+workload_reuse,reuse_1,Reuse A = 1,controlled_cost_transformation,SQuALL,BIRD;WikiSQL,2,question_only,0.9333333333333333,0.002185411111111111,True,question_only;online
+workload_reuse,reuse_1,Reuse A = 1,controlled_cost_transformation,SQuALL,BIRD;WikiSQL,2,online,0.8666666666666667,0.0015474277777777776,True,question_only;online
+workload_reuse,reuse_1,Reuse A = 1,controlled_cost_transformation,SQuALL,BIRD;WikiSQL,2,hybrid,0.8777777777777778,0.006968694444444444,False,question_only;online
+workload_reuse,reuse_1,Reuse A = 1,controlled_cost_transformation,WikiSQL,BIRD;SQuALL,2,offline,0.7361111111111112,0.00793429861111111,False,online
+workload_reuse,reuse_1,Reuse A = 1,controlled_cost_transformation,WikiSQL,BIRD;SQuALL,2,question_only,0.9166666666666667,0.0023156319444444444,False,online
+workload_reuse,reuse_1,Reuse A = 1,controlled_cost_transformation,WikiSQL,BIRD;SQuALL,2,online,1.0,0.001639923611111111,True,online
+workload_reuse,reuse_1,Reuse A = 1,controlled_cost_transformation,WikiSQL,BIRD;SQuALL,2,hybrid,0.8194444444444444,0.007168709027777777,False,online
+workload_reuse,reuse_2,Reuse A = 2,controlled_cost_transformation,none,BIRD;SQuALL;WikiSQL,3,offline,0.8018518518518518,0.0027031467592592592,False,online
+workload_reuse,reuse_2,Reuse A = 2,controlled_cost_transformation,none,BIRD;SQuALL;WikiSQL,3,question_only,0.8861111111111111,0.0019830296296296296,False,online
+workload_reuse,reuse_2,Reuse A = 2,controlled_cost_transformation,none,BIRD;SQuALL;WikiSQL,3,online,0.9055555555555556,0.0017342474537037037,True,online
+workload_reuse,reuse_2,Reuse A = 2,controlled_cost_transformation,none,BIRD;SQuALL;WikiSQL,3,hybrid,0.8768518518518519,0.0028705402777777778,False,online
+workload_reuse,reuse_2,Reuse A = 2,controlled_cost_transformation,BIRD,SQuALL;WikiSQL,2,offline,0.7583333333333333,0.00027385208333333334,True,offline;hybrid
+workload_reuse,reuse_2,Reuse A = 2,controlled_cost_transformation,BIRD,SQuALL;WikiSQL,2,question_only,0.8291666666666666,0.0008842833333333333,False,offline;hybrid
+workload_reuse,reuse_2,Reuse A = 2,controlled_cost_transformation,BIRD,SQuALL;WikiSQL,2,online,0.8583333333333334,0.0008503031249999999,False,offline;hybrid
+workload_reuse,reuse_2,Reuse A = 2,controlled_cost_transformation,BIRD,SQuALL;WikiSQL,2,hybrid,0.8708333333333333,0.0007600270833333333,True,offline;hybrid
+workload_reuse,reuse_2,Reuse A = 2,controlled_cost_transformation,SQuALL,BIRD;WikiSQL,2,offline,0.8277777777777777,0.0038684388888888884,False,question_only;online
+workload_reuse,reuse_2,Reuse A = 2,controlled_cost_transformation,SQuALL,BIRD;WikiSQL,2,question_only,0.9333333333333333,0.0024476694444444443,True,question_only;online
+workload_reuse,reuse_2,Reuse A = 2,controlled_cost_transformation,SQuALL,BIRD;WikiSQL,2,online,0.9,0.002117584722222222,True,question_only;online
+workload_reuse,reuse_2,Reuse A = 2,controlled_cost_transformation,SQuALL,BIRD;WikiSQL,2,hybrid,0.8777777777777778,0.0038592374999999995,False,question_only;online
+workload_reuse,reuse_2,Reuse A = 2,controlled_cost_transformation,WikiSQL,BIRD;SQuALL,2,offline,0.8194444444444444,0.003967149305555555,False,online
+workload_reuse,reuse_2,Reuse A = 2,controlled_cost_transformation,WikiSQL,BIRD;SQuALL,2,question_only,0.8958333333333333,0.002617136111111111,False,online
+workload_reuse,reuse_2,Reuse A = 2,controlled_cost_transformation,WikiSQL,BIRD;SQuALL,2,online,0.9583333333333333,0.002234854513888889,True,online
+workload_reuse,reuse_2,Reuse A = 2,controlled_cost_transformation,WikiSQL,BIRD;SQuALL,2,hybrid,0.8819444444444444,0.00399235625,False,online
+workload_reuse,reuse_4,Reuse A = 4,controlled_cost_transformation,none,BIRD;SQuALL;WikiSQL,3,offline,0.6694444444444444,0.0013515733796296296,True,offline;online;hybrid
+workload_reuse,reuse_4,Reuse A = 4,controlled_cost_transformation,none,BIRD;SQuALL;WikiSQL,3,question_only,0.7754629629629629,0.001998003009259259,False,offline;online;hybrid
+workload_reuse,reuse_4,Reuse A = 4,controlled_cost_transformation,none,BIRD;SQuALL;WikiSQL,3,online,0.8624999999999999,0.0018273288194444444,True,offline;online;hybrid
+workload_reuse,reuse_4,Reuse A = 4,controlled_cost_transformation,none,BIRD;SQuALL;WikiSQL,3,hybrid,0.7333333333333334,0.0018054047453703703,True,offline;online;hybrid
+workload_reuse,reuse_4,Reuse A = 4,controlled_cost_transformation,BIRD,SQuALL;WikiSQL,2,offline,0.7541666666666667,0.00013692604166666667,True,offline;hybrid
+workload_reuse,reuse_4,Reuse A = 4,controlled_cost_transformation,BIRD,SQuALL;WikiSQL,2,question_only,0.8020833333333334,0.0009015697916666668,False,offline;hybrid
+workload_reuse,reuse_4,Reuse A = 4,controlled_cost_transformation,BIRD,SQuALL;WikiSQL,2,online,0.8354166666666667,0.0008668953125,False,offline;hybrid
+workload_reuse,reuse_4,Reuse A = 4,controlled_cost_transformation,BIRD,SQuALL;WikiSQL,2,hybrid,0.8500000000000001,0.0006494932291666667,True,offline;hybrid
+workload_reuse,reuse_4,Reuse A = 4,controlled_cost_transformation,SQuALL,BIRD;WikiSQL,2,offline,0.65,0.0019342194444444442,True,offline;online
+workload_reuse,reuse_4,Reuse A = 4,controlled_cost_transformation,SQuALL,BIRD;WikiSQL,2,question_only,0.7777777777777778,0.002458822222222222,False,offline;online
+workload_reuse,reuse_4,Reuse A = 4,controlled_cost_transformation,SQuALL,BIRD;WikiSQL,2,online,0.8666666666666667,0.002245766666666667,True,offline;online
+workload_reuse,reuse_4,Reuse A = 4,controlled_cost_transformation,SQuALL,BIRD;WikiSQL,2,hybrid,0.6833333333333333,0.0023297763888888885,False,offline;online
+workload_reuse,reuse_4,Reuse A = 4,controlled_cost_transformation,WikiSQL,BIRD;SQuALL,2,offline,0.6041666666666667,0.0019835746527777777,True,offline;online
+workload_reuse,reuse_4,Reuse A = 4,controlled_cost_transformation,WikiSQL,BIRD;SQuALL,2,question_only,0.7465277777777778,0.0026336170138888887,False,offline;online
+workload_reuse,reuse_4,Reuse A = 4,controlled_cost_transformation,WikiSQL,BIRD;SQuALL,2,online,0.8854166666666666,0.0023693244791666668,True,offline;online
+workload_reuse,reuse_4,Reuse A = 4,controlled_cost_transformation,WikiSQL,BIRD;SQuALL,2,hybrid,0.6666666666666667,0.0024369446180555554,False,offline;online

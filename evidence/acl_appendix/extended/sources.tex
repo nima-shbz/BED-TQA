@@ -1,0 +1,387 @@
+% A.6 and A.8. Scope validation and benchmark records
+\subsection{Scope validation}
+\label{app:scope_validation}
+
+\paragraph{Operator-level tests.}
+We test scope computation using small, purpose-built queries over tables with controlled values. For each test, we specify the expected answer-supporting cells and their dependency roles, then automatically check the computed scope against these expectations. \chg{We change selected values and rerun the query to verify the expected effect on the answer.}
+
+\begin{table*}[!tp]
+\centering
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\textwidth}{@{}
+>{\raggedright\arraybackslash}p{1.8cm}
+>{\raggedright\arraybackslash}X
+>{\raggedright\arraybackslash}X@{}}
+\toprule
+Construct & Controlled intervention & Required coverage and result \\
+\midrule
+Selection & Change a predicate value so a passing row fails or an excluded row passes. & Predicate cells from both groups are in scope, and re-execution reflects the change in membership. \\
+\addlinespace
+Join & Alter a matched key to break a join, or an unmatched key to create a match. & Join keys on both inputs are tracked, including unmatched keys; the expected joined rows disappear or appear. \\
+\addlinespace
+Aggregation and grouping & Change an aggregate input, group key, or value controlling group membership or \texttt{HAVING}. & The scope covers both contributing values and membership gates; re-execution reflects the changed aggregate or returned groups. \\
+\addlinespace
+Supported anti-joins & Introduce a matching value on the inner relation or remove an existing match. & Cells controlling the presence and absence of matches are tracked, and outer-row membership changes accordingly. \\
+\addlinespace
+Ordering with a limit & Change ordering values so a row or group crosses the result cutoff. & Ordering dependencies include values capable of changing the selected rows or groups; re-execution returns the expected selection. \\
+\addlinespace
+Nested queries & Change an inner value or membership condition used by an outer predicate or expression. & Dependencies reach the relevant base cells across query levels, and the outer result reflects the intervention. \\
+\bottomrule
+\end{tabularx}
+\caption{Operator-level scope validation. Tests check the expected dependencies and use controlled value changes to exercise membership, value, and ordering effects, including cells absent from the original result.}
+\label{tab:scope_tests}
+\end{table*}
+
+\paragraph{Instance-level sufficiency check.}
+For every corrupted instance whose answer differs from the clean answer, we
+restore all corrupted cells inside the computed scope and leave every
+out-of-scope corruption in place. We then rerun the reference query. The
+instance passes only if this partial restoration recovers the clean answer.
+
+Passing establishes that the recorded in-scope corrections suffice for the
+observed corruption. It does not establish a minimal repair set or coverage of
+every possible future corruption.
+\subsection{Artifacts}
+\label{app:benchmark_artifacts}
+
+The benchmark stores each clean instance once and records \chg{the following information for each corrupted version.}
+\begin{itemize}[leftmargin=*,nosep]
+\item the corresponding clean instance, natural-language question, and executable query
+\item the query answers on the clean and corrupted databases
+\item the location, original value, corrupted value, and error type of each changed cell
+\item the answer-supporting cells and their roles in producing the answer
+\item the intended and realized corruption statistics, together with references to the relevant semantic validation records.
+\end{itemize}
+
+\chg{We keep these records separate from the anonymous supplement because they contain source values.}
+
+
+% B. Hybrid and the budget split from Table 35
+\section{Hybrid Policy}
+\label{app:hybrid_policy}
+
+Hybrid is another baseline policy that \chg{combines database-wide Offline checks for syntactic errors with Online checks for synonyms, abbreviations, and embedded values in columns referenced by the query plan. The branches may share columns but never repeat a detector--column pair. Hybrid repairs flagged cells after both branches finish.}
+
+Hybrid uses the same total \chg{action} budget $B$ as the other policies. \chg{Offline receives $\lfloor\alpha B\rfloor$ actions and Online receives the remainder.} Unless otherwise stated, we use the development-selected setting $\alpha=.75$\chg{.} The split is fixed before test evaluation, \chg{and} unused detection actions are not transferred between branches\chg{.}
+
+\chg{We tested five budget splits with GPT-5-mini detectors.} The highest observed accuracy occurs at a syntactic share of \chg{75\% for the syntactic-heavy mix (73.2\% accuracy) and 50\% for the semantic-enriched mix (61.0\%).}
+
+When $A$ questions share the same database, the Offline branch can be run once and amortized across questions, while the Online branch runs separately for each question.
+
+Hybrid budget split & \chg{Offline receives $\lfloor 0.75B\rfloor$ actions for syntactic checks. Online uses the remainder for synonyms, abbreviations and embedded values in plan-referenced columns.} Unused detection actions are not transferred between branches. \\
+
+% C.3. Execution feedback and Table 12
+\subsection{\chg{Effect of Execution Feedback}}
+\label{app:timing_test}
+
+\chg{We test whether updating action priorities after repairs improves answer accuracy. On 1,348 held-out instances, we compare two variants of \fullRank{} (App.~\ref{sec:learned}) with GPT-5.4-mini detectors and $B=\lceil C/4\rceil$. Recomputing scores after repairs yields 67.76\% accuracy, compared with 67.70\% for the initial order.}
+
+\paragraph{\chg{When can a repair expose another error?}}\label{app:dependent_repairs}
+\chg{We select 283 questions from 165 sources for which a filter error can hide a missing output value. We keep the output errors fixed and move the same number of filter errors between matching and nonmatching rows. We repeat the test on 158 mixed-error instances from 91 of these questions, moving only existing missing values. Each pair uses the same candidate actions, reference plan, GPT-5.4-mini detectors and oracle repair.}
+
+\chg{We prioritize columns involved in empty joins or filters, followed by empty groups and then \texttt{NULL} values in the first 256 result rows. We use SQL role to order the remaining checks. \emph{Once} sets these priorities from the initial execution. \emph{Updated} recomputes them after each repair. Both repair flagged cells after each check.}
+
+\begin{table*}[!tp]
+\centering
+\begingroup\editcolor\footnotesize
+\setlength{\tabcolsep}{4.6pt}
+\begin{tabular}{@{}llrrrrrr@{}}
+\toprule
+& & \multicolumn{3}{c}{Accuracy (\%)} & & \multicolumn{2}{c}{Detection tokens}\\
+\cmidrule(lr){3-5}\cmidrule(l){7-8}
+Missing value & Overlap & Fixed & Once & Updated & $\Delta$ (pp) & Once & Updated \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Missing values only (283 questions)}}\\
+\texttt{NULL} & None & 42.9 & 96.9 & 96.9 & $0.0$ & 2,682 & 2,633 \\
+\texttt{NULL} & Full & 42.9 & 44.8 & 78.0 & $+33.2$ & 2,714 & 2,718 \\
+Text marker & None & 41.5 & 41.1 & 41.1 & $0.0$ & 2,648 & 2,649 \\
+Text marker & Full & 40.4 & 41.4 & 40.4 & $-1.0$ & 2,749 & 2,707 \\
+\midrule
+\multicolumn{8}{@{}l}{\emph{Mixed errors (158 question--seed instances)}}\\
+\texttt{NULL} & None & 48.3 & 87.3 & 91.6 & $+4.3$ & 3,478 & 3,489 \\
+\texttt{NULL} & Full & 48.3 & 49.3 & 79.0 & $+29.7$ & 3,602 & 3,621 \\
+Text marker & None & 45.9 & 47.0 & 47.0 & $0.0$ & 3,519 & 3,504 \\
+Text marker & Full & 45.4 & 46.4 & 45.4 & $-1.0$ & 3,593 & 3,555 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\caption{\chg{Effect of updating priorities at $B=C$. Full and None indicate that filter errors affect all or none of the rows that should match, respectively. Fixed follows SQL role order and repairs at the end. $\Delta$ is Updated minus Once in percentage points. Detection tokens exclude schema linking.}}
+\label{tab:overlap_tests}
+\end{table*}
+
+
+\chg{When errors hide all matching rows and missing values are SQL \texttt{NULL}s, updating priorities improves accuracy over \emph{Once} by 33.2 points for missing values alone and 29.7 points for mixed errors (Table~\ref{tab:overlap_tests}). In every recovered case, \emph{Updated} checks an output column that \emph{Once} skips. Text markers such as \texttt{N/A} do not trigger the same \texttt{NULL} signal, and the advantage disappears. These gains depend on the selected error placement.}
+
+
+% C.4. Single-error results, Tables 13 and 14
+\subsection{Single-error results}
+\label{app:rq1_single_details}
+
+\chg{Of the 9,888 single-error question--seed instances, 6,134 contain at least one injected error. We exclude the 3,754 clean controls and retain corrupted instances even when the answer is unchanged. All five policies use GPT-5.4-mini detectors and oracle repair. Each policy selects checks without knowing which error type was injected. Hybrid defers repair until both branches finish detection (App.~\ref{app:hybrid_policy}).}
+
+\begin{table*}[!tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrcccccc@{}}
+\toprule
+Error type & \shortstack{Dirty\\instances} & No repair & Offline & Question-only & Online & \chg{Batch} & Hybrid \\
+\midrule
+Missing & 1,178 & \chg{81.3} & \chg{84.4} & \chg{91.9} & \chg{92.7} & \chg{93.2} & \chg{84.2} \\
+Typographical & 1,098 & \chg{84.2} & \chg{88.8} & \chg{94.1} & \chg{92.7} & \chg{92.7} & \chg{88.9} \\
+Format/syntax & 1,119 & \chg{96.6} & \chg{96.7} & \chg{97.1} & \chg{97.0} & \chg{97.0} & \chg{96.7} \\
+Misfielded & 806 & \chg{82.1} & \chg{85.0} & \chg{91.7} & \chg{93.0} & \chg{93.5} & \chg{85.2} \\
+Synonym & 571 & \chg{63.5} & \chg{67.0} & \chg{81.6} & \chg{76.1} & \chg{75.5} & \chg{78.6} \\
+Abbreviation & 555 & \chg{65.8} & \chg{72.2} & \chg{80.3} & \chg{78.1} & \chg{78.2} & \chg{80.7} \\
+Embedded & 807 & \chg{87.1} & \chg{89.8} & \chg{92.0} & \chg{92.8} & \chg{92.8} & \chg{93.0} \\
+\midrule
+\chg{Syntactic} & \chg{4,201} & \chg{86.4} & \chg{89.1} & \chg{93.9} & \chg{94.0} & \chg{94.2} & \chg{89.1} \\
+\chg{Semantic} & \chg{1,126} & \chg{64.9} & \chg{70.0} & \chg{81.2} & \chg{77.5} & \chg{77.3} & \chg{80.0} \\
+\midrule
+\chg{All types} & \chg{6,134} & \chg{80.9} & \chg{84.1} & \chg{90.6} & \chg{90.0} & \chg{90.2} & \chg{86.6} \\
+\bottomrule
+\end{tabular*}
+\caption{Single-error answer accuracy \chg{(\%) by error type} at the default budget. \chg{The semantic group includes synonyms and abbreviations. We report embedded values separately. BIRD contributes only syntactic errors.}}
+\label{tab:rq1_single_dataset_accuracy}
+\end{table*}
+
+\chg{Online outperforms Offline by 5.97 percentage points (95\% CI $[4.67,7.37]$, Table~\ref{tab:rq1_single_dataset_accuracy}). The differences between Question-only and Online (0.57 points $[-0.25,1.25]$) and between Batch and Online (0.20 points $[-0.03,0.42]$) are small overall.}
+
+\chg{The largest advantage of Question-only over Online is on synonyms (5.54 points $[1.99,9.40]$), followed by abbreviations (2.18 points $[0.28,4.46]$). Hybrid improves over Offline by 10.02 points on semantic errors, while both achieve 89.1\% accuracy on syntactic errors.}
+
+\begin{table*}[!tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrccccc@{}}
+\toprule
+Error type & \shortstack{Dirty\\instances} & Offline & Question-only & Online & \chg{Batch} & Hybrid \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Table-wide typed (precision / recall / F1)}} \\
+Missing & 1,178 & \chg{0.456/0.278/0.304} & \chg{0.473/0.205/0.258} & \chg{0.449/0.162/0.211} & \chg{0.484/0.200/0.255} & \chg{0.436/0.260/0.286} \\
+Typographical & 1,098 & \chg{0.463/0.314/0.345} & \chg{0.419/0.255/0.290} & \chg{0.265/0.131/0.155} & \chg{0.352/0.191/0.226} & \chg{0.447/0.298/0.329} \\
+Format/syntax & 1,119 & \chg{0.174/0.054/0.074} & \chg{0.348/0.130/0.172} & \chg{0.386/0.151/0.197} & \chg{0.427/0.180/0.232} & \chg{0.168/0.048/0.068} \\
+Misfielded & 806 & \chg{0.354/0.197/0.230} & \chg{0.360/0.152/0.191} & \chg{0.228/0.069/0.094} & \chg{0.325/0.117/0.154} & \chg{0.347/0.194/0.223} \\
+Synonym & 571 & \chg{0.101/0.060/0.062} & \chg{0.348/0.324/0.310} & \chg{0.225/0.201/0.195} & \chg{0.259/0.230/0.224} & \chg{0.270/0.235/0.230} \\
+Abbreviation & 555 & \chg{0.128/0.064/0.073} & \chg{0.381/0.235/0.262} & \chg{0.202/0.153/0.162} & \chg{0.292/0.196/0.211} & \chg{0.325/0.214/0.232} \\
+Embedded & 807 & \chg{0.128/0.061/0.074} & \chg{0.186/0.076/0.097} & \chg{0.138/0.055/0.070} & \chg{0.185/0.076/0.097} & \chg{0.186/0.078/0.099} \\
+\cmidrule{1-7}
+\chg{All types} & \chg{6,134} & \chg{0.305/0.168/0.191} & \chg{0.393/0.191/0.228} & \chg{0.318/0.133/0.163} & \chg{0.378/0.172/0.210} & \chg{0.339/0.193/0.217} \\
+\midrule
+\multicolumn{7}{@{}l}{\textit{Answer-support typed (precision / recall / F1)}} \\
+Missing & 1,178 & \chg{0.224/0.158/0.168} & \chg{0.394/0.320/0.333} & \chg{0.449/0.395/0.399} & \chg{0.459/0.430/0.422} & \chg{0.208/0.146/0.155} \\
+Typographical & 1,098 & \chg{0.172/0.158/0.159} & \chg{0.313/0.298/0.294} & \chg{0.265/0.235/0.238} & \chg{0.286/0.277/0.273} & \chg{0.170/0.157/0.157} \\
+Format/syntax & 1,119 & \chg{0.055/0.029/0.036} & \chg{0.231/0.183/0.198} & \chg{0.386/0.354/0.364} & \chg{0.397/0.372/0.380} & \chg{0.052/0.027/0.034} \\
+Misfielded & 806 & \chg{0.133/0.113/0.111} & \chg{0.286/0.251/0.243} & \chg{0.229/0.205/0.193} & \chg{0.285/0.280/0.260} & \chg{0.128/0.111/0.109} \\
+Synonym & 571 & \chg{0.049/0.053/0.051} & \chg{0.354/0.358/0.349} & \chg{0.225/0.227/0.220} & \chg{0.254/0.257/0.249} & \chg{0.265/0.268/0.259} \\
+Abbreviation & 555 & \chg{0.078/0.073/0.074} & \chg{0.284/0.277/0.278} & \chg{0.202/0.196/0.197} & \chg{0.236/0.229/0.230} & \chg{0.263/0.256/0.257} \\
+Embedded & 807 & \chg{0.030/0.026/0.027} & \chg{0.118/0.097/0.102} & \chg{0.138/0.109/0.116} & \chg{0.169/0.139/0.147} & \chg{0.172/0.142/0.150} \\
+\cmidrule{1-7}
+\chg{All types} & \chg{6,134} & \chg{0.127/0.096/0.101} & \chg{0.312/0.268/0.274} & \chg{0.318/0.281/0.284} & \chg{0.343/0.321/0.319} & \chg{0.177/0.144/0.149} \\
+\bottomrule
+\end{tabular*}
+\caption{Target-type detection on the same corrupted single-error instances. Each entry gives precision, recall, and F1, in that order, averaged over applicable datasets.}
+\label{tab:rq1_single_detection}
+\end{table*}
+
+\chg{Online has lower table-wide typed F1 than Offline (0.163 vs.\ 0.191), but higher typed F1 within the answer-supporting scope (0.284 vs.\ 0.101, Table~\ref{tab:rq1_single_detection}). A policy can recover the correct answer even if it misses errors outside this scope.}
+
+
+% D.1. Context by dataset, Table 16
+\begin{table*}[!tp]
+\centering
+\scriptsize
+\resizebox{0.94\textwidth}{!}{
+\begin{tabular}{llrrrrr}
+\toprule
+Group & Dataset & Instances & Data only & Masked question & Redacted plan & Explicit literals \\
+\midrule
+Syntactic & BIRD & 1,143 & \chg{92.39\%} & \chg{92.74\%} & \chg{92.39\%} & \chg{92.30\%} \\
+ & MMQA & 567 & \chg{91.36\%} & \chg{91.36\%} & \chg{91.01\%} & \chg{91.01\%} \\
+ & SQuALL & 640 & \chg{95.00\%} & \chg{95.00\%} & \chg{95.00\%} & \chg{95.16\%} \\
+ & WikiSQL & 175 & \chg{95.43\%} & \chg{95.43\%} & \chg{95.43\%} & \chg{95.43\%} \\
+\addlinespace[2pt]
+Semantic & MMQA & 273 & \chg{72.53\%} & \chg{72.16\%} & \chg{72.89\%} & \chg{77.66\%} \\
+ & SQuALL & 231 & \chg{64.50\%} & \chg{66.67\%} & \chg{64.07\%} & \chg{71.43\%} \\
+ & WikiSQL & 387 & \chg{64.60\%} & \chg{64.34\%} & \chg{65.37\%} & \chg{68.73\%} \\
+\bottomrule
+\end{tabular}
+}
+\caption{Answer accuracy at each context level by dataset and error family.}
+\label{tab:e2_dataset_accuracy}
+\end{table*}
+
+\chg{For Table~\ref{tab:e2_context_effects}, we use 2,000 paired bootstrap draws of source databases within each dataset. Table~\ref{tab:e2_dataset_accuracy} reports accuracy at each stage.}
+
+Semantic detection benefits most from access to explicit literal values. Revealing these values improves answer accuracy by \chg{5.2} percentage points and answer-supporting scope recall by \chg{8.6} points in instances with answer-relevant semantic corruptions. \chg{For the 553 semantic instances with errors in columns linked to filter literals, the gains are 8.0 and 14.2 points, respectively.} \chg{Question} or plan context alone provides little additional benefit, and syntactic detection remains largely unaffected by added context.
+
+% D.4 and D.5. Figures 5 and 6
+\subsection{Query scope}
+
+A query's column scope is the fraction of database columns referenced by its plan. Figure~\ref{fig:rq2_footprint_detail} groups queries by their scope within each dataset. It reports both answer accuracy and scope coverage, defined as the fraction of reference-plan columns that receive a detection action.
+
+% Keep the two views of the dataset-level sensitivity results together.
+\begin{figure*}[!tp]
+\centering
+\updatedplot{scope}
+\caption{Answer accuracy and coverage of reference-plan columns across query scopes at the default budget. Group boundaries are specific to each dataset. \chg{The horizontal axis shows each group's median scope. Shading gives 95\% intervals.}}
+\label{fig:rq2_footprint_detail}
+\par\medskip\captionsetup{type=figure}
+\updatedplot{width}
+\caption{\chg{Accuracy and mean tokens per question as we add distractor columns at $B=32$. Each dataset contributes 30 matched instances per level. Shading gives 95\% intervals. The token axis is logarithmic.}}
+\label{fig:rq2_width_accuracy_cost}
+\end{figure*}
+
+In the narrowest scope groups, Online exceeds Offline by \chg{13.8--39.7} accuracy points. The gap generally becomes smaller as queries reference a larger fraction of the database. Because these groups come from naturally occurring queries, they may also differ in complexity and other characteristics, so this comparison should be interpreted as observational. \chg{The broadest WikiSQL group contains only 24 instances.}
+
+\subsection{Database Size}
+\label{app:rq2_rows}
+
+\paragraph{\chg{Database width.}}
+We next test the effect of database width directly by adding 0, 8, 16, or 32 distractor columns outside the query scope. The question and original corruptions remain unchanged. \chg{We hold the action budget fixed at 8, 16 or 32 as the database grows (Table~\ref{tab:rq2_density_dataset}).}
+
+\chg{At $B=32$, adding 32 columns reduces Offline's accuracy by 12.5 percentage points more than Online's (95\% CI $[5.0,19.9]$, Fig.~\ref{fig:rq2_width_accuracy_cost}). At $B=8$ and $B=16$, the differences are smaller (1.7 and 3.3 points) and both intervals include zero. Across budgets, Online's accuracy on all 400 instances drops by 0.75--1.50 points, while token use rises by 45--73\%.}
+
+
+% E.1. Action selection, Table 21
+\subsection{\chg{Action selection strategies}}
+\chg{With \fullRank{}, plan-wide selection improves accuracy over within-operator selection on all four datasets (Table~\ref{tab:rank_active}). The gains are largest on MMQA and WikiSQL. With plan-wide selection, adding query and column features to detector identity improves mean accuracy by 2.18 percentage points (95\% CI $[1.33,3.11]$).}
+
+\begin{table*}[!t]
+\centering\begingroup\editcolor\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrr@{}}
+\toprule
+&\multicolumn{3}{c}{Within-operator}&\multicolumn{3}{c}{Plan-wide} \\
+\cmidrule(lr){2-4}\cmidrule(l){5-7}
+Dataset & \shortstack[r]{SQL heuristic\\(default)} & \detectorHead{} & \fullHead{} & Random & \detectorHead{} & \fullHead{} \\
+\midrule
+BIRD & 72.58 & 74.19 & 74.19 & 73.86 & 80.65 & 80.38 \\
+MMQA & 58.87 & 60.05 & 60.76 & 63.28 & 69.74 & 75.65 \\
+SQuALL & 75.52 & 76.56 & 76.56 & 74.96 & 76.04 & 77.86 \\
+WikiSQL & 61.83 & 67.18 & 69.97 & 68.53 & 79.13 & 80.41 \\
+Mean & 67.20 & 69.49 & 70.37 & 70.16 & 76.39 & 78.57 \\
+\bottomrule
+\end{tabular*}\endgroup
+\caption{\chg{Answer accuracy (\%) by dataset for interleaved Online (Table~\ref{tab:order_main}). Random averages 100 draws per instance. Each ranker uses the same scores for both selection strategies.}}
+\label{tab:rank_active}
+\end{table*}
+
+
+% H. Model comparison, Table 28
+\section{Detector-Model Robustness}
+\label{app:model_robustness}
+
+We next test whether the results depend strongly on the detector model. We repeat the default-budget mixed-suite experiment on all \chg{1,572 question--seed} instances using \texttt{gemini-3.8-flash} \chg{in place of GPT-5.4-mini}, while keeping the \chg{reference} plans, \chg{schema links from GPT-5-mini,} prompts, oracle repair, and budget $B=C$ unchanged. \chg{Online repairs after each detection action. Hybrid defers repair until both branches finish detection (App.~\ref{app:hybrid_policy}). We estimate Gemini costs at \$0.75 per million input tokens and \$3.75 per million output tokens.}
+
+\begin{table*}[!tp]
+\centering
+\begingroup\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrr@{}}
+\toprule
+\multicolumn{6}{l}{\textit{(a) \chg{Mean answer accuracy (\%) and estimated cost per 1,000 questions (USD)}}} \\
+Policy & GPT answer acc. & Gemini answer acc. & $\Delta$ answer acc. [95\% CI] & GPT \chg{cost} & Gemini \chg{cost} \\
+\midrule
+Offline & \chg{51.80} & \chg{49.83} & \chg{$-1.96\;[-3.11,-0.99]$} & \chg{5.425} & \chg{7.269} \\
+Question-only & \chg{68.43} & \chg{65.12} & \chg{$-3.32\;[-4.99,-1.81]$} & \chg{3.466} & \chg{4.998} \\
+Online & \chg{67.20} & \chg{64.61} & \chg{$-2.59\;[-4.46,-0.97]$} & \chg{2.898} & \chg{4.066} \\
+Hybrid & \chg{58.64} & \chg{56.37} & \chg{$-2.26\;[-3.77,-0.89]$} & \chg{5.624} & \chg{7.489} \\
+\midrule
+\multicolumn{6}{l}{\textit{(b) Dataset-level answer accuracy change \chg{(percentage points)}}} \\
+Dataset & \chg{Instances} & Offline & Question-only & Online & Hybrid \\
+\midrule
+BIRD & 372 & \chg{$0.00$} & \chg{$-1.08$} & \chg{$-1.34$} & \chg{$-0.27$} \\
+MMQA & 423 & \chg{$-1.42$} & \chg{$-4.49$} & \chg{$-2.84$} & \chg{$-2.36$} \\
+SQuALL & 384 & \chg{$-3.39$} & \chg{$-3.12$} & \chg{$-2.34$} & \chg{$-2.34$} \\
+WikiSQL & 393 & \chg{$-3.05$} & \chg{$-4.58$} & \chg{$-3.82$} & \chg{$-4.07$} \\
+\bottomrule
+\end{tabular*}
+
+\endgroup
+\caption{Detector-model robustness at $B=C$. \chg{Panel (a) gives each dataset equal weight.} $\Delta$ is Gemini minus \chg{GPT-5.4-mini answer accuracy in percentage points.}}
+\label{tab:a2_model_robustness}
+\end{table*}
+
+\chg{With Gemini, mean accuracy falls by 2.0--3.3 percentage points (Table~\ref{tab:a2_model_robustness}).} Question-only and Online continue to achieve higher accuracy than Hybrid and Offline. \chg{Question-only leads Online by 1.23 points with GPT-5.4-mini (95\% CI $[-0.94,3.23]$) and 0.50 points with Gemini (95\% CI $[-1.51,2.26]$). Both intervals include zero.}
+
+\paragraph{Takeaway.}
+\chg{Without reuse, Online has the lowest mean cost with both models. It improves answer accuracy over Offline by 15.4 percentage points with GPT-5.4-mini and 14.8 with Gemini.}
+
+
+% I. Repair, Tables 29 and 30
+\begin{table*}[!tp]
+\centering\begingroup\editcolor\footnotesize
+\setlength{\tabcolsep}{2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrrrr@{}}
+\toprule
+& \multicolumn{5}{c}{Reference plans} & \multicolumn{5}{c}{Generated plans} \\
+\cmidrule(lr){2-6}\cmidrule(l){7-11}
+Policy & Oracle & LLM-based & Fixed & Lost & Tokens & Oracle & LLM-based & Fixed & Lost & Tokens \\
+\midrule
+Offline & 58.33 & 53.33 & 5 & 1 & 33,573 & 38.33 & 35.00 & 3 & 0 & 34,306 \\
+Question-only & 73.33 & 56.67 & 13 & 5 & 14,373 & 50.00 & 37.50 & 9 & 3 & 15,106 \\
+Online & 74.17 & 53.33 & 16 & 12 & 10,829 & 50.00 & 40.00 & 15 & 6 & 11,921 \\
+Random & 74.17 & 56.83 & 16.2 & 8 & 10,500 & 50.17 & 39.50 & 13.2 & 4.8 & 11,613 \\
+\detectorRank{} & 77.50 & 58.33 & 21 & 11 & 11,669 & 53.33 & 41.67 & 18 & 7 & 12,821 \\
+\fullRank{} & 80.00 & 58.33 & 21 & 11 & 11,452 & 54.17 & 40.83 & 18 & 8 & 12,956 \\
+\bottomrule
+\end{tabular*}\endgroup
+\caption{\chg{Answer accuracy (\%) on 120 questions. Before repair, accuracy is 50.0\% with reference plans and 32.5\% with generated plans. Fixed and Lost count changes from incorrect to correct and from correct to incorrect, respectively, under LLM-based repair. Tokens per question include detection, LLM-based repair and, where applicable, linking and planning. Random and both learned variants use plan-wide selection (App.~\ref{app:ranking_checks}). Random averages the same five selections per question for both repair methods.}}
+\label{tab:matched_repair}
+\end{table*}
+
+\begin{table*}[!tp]
+\centering\begingroup\editcolor\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrrrrrr@{}}
+\toprule
+& \multicolumn{4}{c}{Reference plans} & \multicolumn{4}{c}{Generated plans} \\
+\cmidrule(lr){2-5}\cmidrule(l){6-9}
+Policy & BIRD & MMQA & SQuALL & WikiSQL & BIRD & MMQA & SQuALL & WikiSQL \\
+\midrule
+Offline & 53.3 & 56.7 & 53.3 & 50.0 & 23.3 & 26.7 & 43.3 & 46.7 \\
+Question-only & 53.3 & 53.3 & 53.3 & 66.7 & 20.0 & 26.7 & 40.0 & 63.3 \\
+Online & 46.7 & 53.3 & 53.3 & 60.0 & 20.0 & 30.0 & 50.0 & 60.0 \\
+Random & 48.7 & 58.7 & 53.3 & 66.7 & 19.3 & 32.0 & 47.3 & 59.3 \\
+\detectorRank{} & 50.0 & 60.0 & 50.0 & 73.3 & 20.0 & 30.0 & 50.0 & 66.7 \\
+\fullRank{} & 53.3 & 60.0 & 53.3 & 66.7 & 16.7 & 30.0 & 50.0 & 66.7 \\
+\bottomrule
+\end{tabular*}\endgroup
+\caption{\chg{Answer accuracy (\%) with LLM-based repair on 30 matched questions per dataset.}}
+\label{tab:repair_active_dataset}
+\end{table*}
+\paragraph{\chg{Effect of repair quality.}}
+\chg{With reference plans, Online leads Offline by 15.83 percentage points under oracle repair (Table~\ref{tab:matched_repair}). With LLM-based repair, Online corrects 16 answers and loses 12. Offline corrects five and loses one. Both achieve 53.3\% accuracy (64/120).}
+
+\chg{Online flags fewer cells per question than Offline (10.2 vs.\ 58.0). It uses fewer tokens for repair (7,310 vs.\ 27,306 per question). This accounts for 88\% of the total token savings.}
+
+\chg{With generated plans, Online leads Offline by 11.67 points with oracle repair and 5.00 points with LLM-based repair. With LLM-based repair, the paired 95\% confidence intervals for the accuracy gap include zero for both reference plans ($[-7.44,7.43]$) and generated plans ($[-1.70,11.63]$). Table~\ref{tab:repair_active_dataset} reports accuracy by dataset.}
+
+\chg{With LLM-based repair, both learned policies answer six more questions correctly than Online with reference plans. Neither shows a clear gain with generated plans.}
+
+
+% J. Detector stages and Table 32
+\paragraph{\chg{Effect of LLM-Based Detection.}}
+\chg{We fix each policy's candidate actions and schema links (Table~\ref{tab:stages}). Earlier repairs can change which checks Online executes. \emph{Deterministic only} uses the screens in Table~\ref{tab:detectors} and treats typo hints as flags. Synonym and abbreviation checks each cost one action but return no flags. \emph{Without confirmation} accepts candidate embedded values and unresolved format violations without the final LLM check. \emph{Alternative rules} uses heuristics such as acronym matching and omits synonym detection because no dictionary is supplied.}
+
+\chg{Online achieves 56.0\% answer accuracy with deterministic screening alone and 67.2\% with the full detectors. Even with alternative rules, Online outperforms Offline (56.7\% vs.\ 47.5\%). Across policies, final confirmation raises precision for embedded values from 31.8\% to 37.8\% but has little effect on answer accuracy under oracle repair, which leaves clean cells unchanged.}
+
+\begin{table*}[!tp]
+\centering
+\begingroup\editcolor\small
+\setlength{\tabcolsep}{7pt}
+\begin{tabular}{@{}lrrrr@{}}
+\toprule
+Policy & Deterministic only & Without confirmation & Full detectors & Alternative rules \\
+\midrule
+Offline & 47.4 & 51.8 & 51.8 & 47.5 \\
+Question-only & 55.1 & 68.4 & 68.4 & 55.7 \\
+Online & 56.0 & 67.3 & 67.2 & 56.7 \\
+Hybrid & 48.5 & 58.6 & 58.6 & 49.1 \\
+\bottomrule
+\end{tabular}
+\endgroup
+\caption{\chg{Answer accuracy (\%) on 1,572 question--seed instances with reference plans, oracle repair and $B=C$. LLM-based checks use GPT-5.4-mini.}}
+\label{tab:stages}
+\end{table*}

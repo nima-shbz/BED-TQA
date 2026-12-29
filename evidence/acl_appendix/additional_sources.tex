@@ -1,0 +1,53 @@
+% Manuscript excerpts from the subsequent appendix revision. Uses manuscript macros.
+
+% A.7
+\paragraph{\chg{Answer comparison.}}\label{app:scoring}
+\chg{We trim strings, ignore case and normalize numeric representations before comparing rows. Duplicate rows count and column order matters. We ignore result row order, even if the question asks for sorted output. An execution failure counts as incorrect.}
+
+\chg{For the 18 question--seed instances with an outer \texttt{ORDER BY} and multiple reference rows, enforcing row order changed none of the 108 correctness judgments for Batch and both learned variants under both plan settings in the GPT-5-mini replay.}
+
+% B, Table 8
+Hybrid is another baseline policy that \chg{combines database-wide Offline checks for syntactic errors with Online checks for synonyms, abbreviations, and embedded values in columns referenced by the query plan. The branches can examine the same column but never repeat a detector--column pair.}
+
+\chg{With deferred repair, both branches finish detection before any cells are repaired. With interleaved repair, Offline detects and repairs errors first. Online then checks the repaired data, correcting flagged cells after each action.}
+
+Hybrid uses the same total \chg{action} budget $B$ as the other policies. \chg{Offline receives $\lfloor\alpha B\rfloor$ actions and Online receives the remainder.} Unless otherwise stated, we use the development-selected setting $\alpha=.75$\chg{.} The split is fixed before test evaluation, \chg{and} unused detection actions are not transferred between branches\chg{.}
+
+\paragraph{\chg{Repair Timing and Detection Cost.}}
+\chg{With full columns, repair timing has little effect on answer accuracy (Table~\ref{tab:hybrid_timing}). Restricting interleaved checks and repairs to rows entering each operator lowers accuracy from 39.0\% to 35.4\%. Filtering can leave too few values for detection. Online (Sec.~\ref{sec:policy_selection}) checks the full current column and restricts only repairs to these rows.}
+
+\begin{table}[!ht]
+\centering
+\begingroup\editcolor\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+\toprule
+Repair timing & \multicolumn{1}{c}{Deferred} & \multicolumn{2}{c}{Interleaved} \\
+\cmidrule(lr){2-2}\cmidrule(l){3-4}
+Online scope & Full column & Input rows & Full column \\
+\midrule
+Answer accuracy & 38.9\% & 35.4\% & 39.0\% \\
+Shared columns & 0.71 & 0.64 & 0.72 \\
+Online actions & 2.68 & 2.44 & 2.68 \\
+Online tokens & 261 & 218 & 267 \\
+Total tokens & 6,939 & 6,896 & 6,945 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+\captionsetup{font+={color=ChangeInk}}
+\caption{\chg{Hybrid on 1,572 question--seed instances with generated plans, GPT-5-mini detectors, and oracle repair ($B=C$). All variants average 8.22 Offline actions and 5,181 Offline tokens.}}
+\label{tab:hybrid_timing}
+\end{table}
+
+\chg{Hybrid uses fewer detection tokens than Offline alone (5,399--5,448 vs.\ 5,773 per question). Both spend 682 tokens on planning. Schema linking adds 815 tokens to Hybrid, raising its total above Offline's 6,455 tokens.}
+
+% C.3
+\chg{We test whether using execution feedback to select the next check improves answer accuracy.}
+
+\chg{We prioritize columns involved in empty joins or filters, followed by empty groups and then \texttt{NULL} values in the first 256 result rows. We use SQL role to order the remaining checks. \emph{Once} sets these priorities from the initial execution. \emph{Updated} recomputes them after each repair. Both repair flagged cells after each check.}
+
+\chg{On the 1,572 mixed-error instances with recorded GPT-5-mini findings and $B=C$, updating priorities improves accuracy by only 0.11 percentage points (95\% CI $[-0.11,0.35]$).}
+
+% D.5
+\paragraph{\chg{Unrelated tables.}}
+\chg{Only nine of the 372 BIRD instances reference four tables. We therefore vary the number of unrelated tables while keeping the query, its joins and the original action budget fixed. We reuse recorded detector outputs for the 370 instances with complete records. Increasing the number of tables from 4 to 32 reduces Offline accuracy from 44.7\% to 40.8\%. Batch remains at 74.9\% because its checks are confined to the original query scope.}

@@ -1,0 +1,1 @@
+{"suite_id":"synthetic-single-typo-seed1701","dataset":"SYNTHETIC","benchmark_seed":1701,"entry_id":"synthetic-example-1","operation_ids":["op-typo-1"],"error_type":"typographical_corruption","clean_control":false}

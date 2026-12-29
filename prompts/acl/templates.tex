@@ -1,0 +1,205 @@
+\begin{center}
+\setlength{\fboxsep}{4pt}
+\fcolorbox{tqaGrid}{tqaGrid!12}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\raggedright
+\fontsize{8.75}{10}\selectfont\rightskip=0pt plus 1.5em\relax
+\textbf{Prompt 1: Semantic corruption generation}\par\smallskip
+\textbf{Inputs:} \texttt{<dataset domain>}, \texttt{<table>},
+\texttt{<column>}, \texttt{<schema>}, \texttt{<clean value>}, and
+\texttt{<existing values>}. The question, SQL, plan, answer, policy output,
+and evaluation metric are not provided.\par\smallskip
+\textbf{Instruction:} For \emph{synonymous representation}, produce a natural,
+lexically distinct word or phrase with exactly the same meaning in the supplied
+column domain. Do not abbreviate, expand an abbreviation, translate, merely
+change case, reorder words, or introduce a related but different concept. For
+\emph{abbreviated representation}, produce a natural shortened form of the
+clean value. It must be meaningfully shorter, must not be a simple leading-prefix
+truncation, and must denote exactly the same value. The clean value must be the
+longer form.\par\smallskip
+\textbf{Return:} structured JSON containing the proposed value, proposed type,
+confidence, relation explanation, and any ambiguity.
+\end{minipage}}
+\end{center}
+
+\begin{center}
+\setlength{\fboxsep}{4pt}
+\fcolorbox{tqaGrid}{tqaGrid!12}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\raggedright
+\fontsize{8.75}{10}\selectfont\rightskip=0pt plus 1.5em\relax
+\textbf{Prompt 2a: Independent semantic validation}\par\smallskip
+Independently judge
+\texttt{<clean value, candidate>} using only the dataset domain, table, column,
+schema, and existing column values. Confirm only exact task-level equivalence.
+Reject related concepts, opposites, hypernyms, unintended translations, typos,
+format changes, simple truncations, and candidates already present in the
+column. For abbreviations, verify that the candidate is the shortened corrupted
+form; for synonyms, reject abbreviation or expansion relations. Return JSON
+with relation validity, direction validity, predicted type, confidence, and a
+concise explanation. This call uses the validation model in
+Table~\ref{tab:model_configuration}.\par\smallskip
+\textbf{Prompt 2b: Difficulty screening (separate call).}
+Given exactly one declared context mode
+(data only; question and schema; plan columns without literals; or plan columns
+and literals), report separately whether the evidence identifies semantic
+equivalence and erroneous direction. Return false rather than using unavailable
+context. Do not use the ground-truth label, clean repair value, policy output,
+or evaluation metric. Include confidence and a short rationale. This call uses
+the screening model in Table~\ref{tab:model_configuration}.
+\end{minipage}}
+\end{center}
+
+\begin{center}
+\setlength{\fboxsep}{4pt}
+\fcolorbox{tqaGrid}{tqaGrid!12}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\raggedright
+\fontsize{8.75}{10}\selectfont\rightskip=0pt plus 1.5em\relax
+\textbf{Prompt 3: Question-only schema linking}\par\smallskip
+\textbf{System:} You perform schema linking without generating or inspecting
+SQL. Return JSON only.\par\smallskip
+\textbf{User:} Link the question to database columns using only the supplied
+schema and sample values. Return JSON with key \texttt{links}; each link has
+\texttt{table}, \texttt{column}, \texttt{score} in $[0,1]$, and
+\texttt{question\_value\_mentions} copied verbatim from the question. Do not
+infer or produce SQL.\par\smallskip
+\textbf{Payload:}
+\texttt{\{"question": <question>, "schema": [<table, column, up to five
+distinct sample values>]\}}.
+\end{minipage}}
+\end{center}
+
+
+\begin{figure*}[!tp]
+\centering
+\setlength{\fboxsep}{4pt}
+\fcolorbox{tqaGrid}{tqaGrid!12}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}
+\fontsize{8.75}{10}\selectfont
+\setlength{\tabcolsep}{3pt}
+\textbf{Prompt 4: Per-type detector interface}\par\smallskip
+\textbf{Common payload fields (normalized summary):}
+\texttt{Column: <name>; inferred type: <type>; values/frequencies or format
+summary: <profile>; detector-specific evidence: <evidence>.}
+The exact profile and evidence fields vary by detector.
+Synonym and abbreviation prompts additionally receive permitted question or
+plan anchors. Offline receives no query context; Question-only uses its schema
+links and question mentions; Online uses the shared question mentions plus plan
+roles, fragments, and literals. Other detectors use query information only
+through policy selection and allocation.\par\smallskip
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X l@{}}
+\toprule
+\textbf{Type} & \textbf{System instruction retained in the prompt} &
+\textbf{JSON output} \\
+\midrule
+Missing & Identify only tokens that encode no value, unknown, or not applicable;
+exclude rare-but-valid categories and omit universal sentinels handled
+deterministically. & \begin{tabular}[t]{@{}l@{}}\texttt{missing\_tokens,}\\\texttt{reasoning}\end{tabular} \\
+\addlinespace[2pt]
+Typographical & Flag only clear misspellings or keypress corruptions; exclude
+synonyms, abbreviations, valid rare entities, identifiers, and codes. &
+\begin{tabular}[t]{@{}l@{}}\texttt{corrupted,}\\\texttt{suspected\_canonical}\end{tabular} \\
+\addlinespace[2pt]
+Format/syntax & Infer the majority character-class format; return a strict
+anchored Python regex, or mark genuinely varied columns as free text. &
+\begin{tabular}[t]{@{}l@{}}\texttt{description, patterns,}\\\texttt{regex, multimodal/free-text,}\\
+\texttt{conformity, examples}\end{tabular} \\
+\addlinespace[2pt]
+Misfielded & Flag a row only when a bidirectional same-row swap is evident; an
+unusual or rare value is insufficient. & \texttt{row, partner} \\
+\addlinespace[2pt]
+Synonym & Confirm only unambiguous same-meaning alternatives; exclude shortened
+forms and abbreviations. & \begin{tabular}[t]{@{}l@{}}\texttt{match/pairs/groups,}\\\texttt{canonical}\end{tabular} \\
+\addlinespace[2pt]
+Abbreviation & Confirm only unambiguous shortened or contracted forms; exclude
+synonyms and numeric word forms. & \begin{tabular}[t]{@{}l@{}}\texttt{match/pairs/groups,}\\\texttt{canonical}\end{tabular} \\
+\addlinespace[2pt]
+Embedded & Identify an atomic value wrapped in free text; exclude genuinely
+descriptive cells. & \texttt{row\_indices} \\
+\bottomrule
+\end{tabularx}
+\end{minipage}}
+\end{figure*}
+
+
+\begin{center}
+\setlength{\fboxsep}{4pt}
+\fcolorbox{tqaGrid}{tqaGrid!12}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\raggedright
+\fontsize{8.75}{10}\selectfont\rightskip=0pt plus 1.5em\relax
+\textbf{Prompt 5: Generated-plan robustness}\par\smallskip
+\textbf{System:} You generate one read-only SQLite query for a
+table-question-answering task. Use only the supplied question and schema. Return
+one JSON object with exactly one field, \texttt{sql}. Do not return markdown,
+explanations, DDL, DML, PRAGMA, or multiple statements.\par\smallskip
+\textbf{User:} Write the SQL query that answers the question. Use only listed
+tables and physical column names. Semantic labels explain opaque physical names.
+Question-matched values preserve exact database spelling and casing; \chg{use them when relevant. Representative} values are unlinked column examples, not rows. Same-name joins
+are candidates, not guaranteed keys. Check projection, joins, filters,
+aggregation, grouping, ordering, and limits before returning the query.\par\smallskip
+\textbf{Payload:} \texttt{\{"question": <question>, "schema": <enriched
+schema>, "dialect": "SQLite"\}}. Reference SQL, answers, and \chg{row associations} are
+excluded. \chg{The schema includes selected values from the corrupted columns as described in App.~\ref{app:plan_robustness}.}
+\end{minipage}}
+\end{center}
+
+\begin{center}
+\setlength{\fboxsep}{4pt}
+\fcolorbox{tqaGrid}{tqaGrid!12}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\raggedright
+\fontsize{8.75}{10}\selectfont\rightskip=0pt plus 1.5em\relax
+\textbf{Prompt 6: Semantic detector adjudication}\par\smallskip
+\textbf{Data-only synonym system instruction:} Given unique column values,
+identify groups that represent the same concept through synonyms only---different
+words or representations with the same meaning. Do not include abbreviations or
+shortened forms. Be strict: group values only when the synonym relationship is
+unambiguous. Return JSON only.\par\smallskip
+\textbf{Data-only abbreviation system instruction:} Given unique column values,
+identify groups that represent the same concept through abbreviations only---
+shortened or contracted forms. Do not include synonyms or numeric word forms.
+Be strict: group values only when the abbreviation relationship is unambiguous.
+Return JSON only.\par\smallskip
+\textbf{Question-anchor system instruction:} A natural-language question mentions
+a concept, but the mention is not an exact SQL filter literal and is not
+automatically the database's canonical representation. Use the mention only as
+semantic evidence. Identify a column value only when it is an anomalous alternate
+representation relative to the column's other values and frequencies. Never flag
+the dominant compatible database form merely because it paraphrases the question.
+Return JSON only.\par\smallskip
+\textbf{Plan-literal instruction:} Given a linked SQL filter literal and the
+other values in its column, identify only an unambiguous synonym or abbreviation
+that the literal would exclude. Reject typos, merely related values, and different
+entities.\par\smallskip
+\textbf{Payload and output by mode:} Data-only receives the column name, inferred
+semantics, and unique values and returns groups with canonical form, variants,
+and confidence. Question-anchor receives a question mention plus column values
+and frequencies and returns a matched anomalous value, canonical alternative,
+and confidence. Plan-literal receives the linked literal plus other column values
+and returns a match, relation type where applicable, and confidence.
+\end{minipage}}
+\end{center}
+
+\begin{center}
+\setlength{\fboxsep}{4pt}
+\fcolorbox{tqaGrid}{tqaGrid!12}{%
+\begin{minipage}{\dimexpr\linewidth-2\fboxsep-2\fboxrule\relax}\raggedright
+\fontsize{8.75}{10}\selectfont\rightskip=0pt plus 1.5em\relax
+\editcolor
+\textbf{Prompt 7: LLM-based repair}\par\smallskip
+\textbf{System:} You are a conservative data-repair agent. You receive one dirty table-column profile and at most 20 detector-flagged cells from that column. A detector flag is evidence, not proof. Decide independently for every cell whether to repair it or abstain.\par\smallskip
+Use only the supplied dirty values, column profile and frequencies, same-row context, detector evidence, and policy-permitted context. The permitted context depends on the cleaning policy and has already been filtered. Do not infer or request hidden clean values, corruption records, reference answers, or oracle repairs. Do not change a value merely because it is rare, and do not invent facts.\par\smallskip
+If the current dirty value should be retained, abstain. Do not return a repair whose proposed value is identical to the current value.\par\smallskip
+The dirty-column object includes \texttt{runtime\_type\_counts} and \texttt{target\_json\_type}, inferred from all non-placeholder values in the observed dirty column. A repair must use the target JSON type: return a JSON number for \texttt{number}, a JSON string for \texttt{string}, and a JSON boolean for \texttt{boolean}. This can differ from the corrupted cell's current type because type inconsistency may be the detected error.\par\smallskip
+For question-aware context, distinguish natural-language mentions from exact reference-plan literals. A plan literal has precedence because it specifies the surface form used for execution. For synonym or abbreviation findings, abstain if the dirty value already equals a supplied plan literal. Otherwise, when a plan literal clearly denotes the same value, prefer that exact literal. A natural-language mention can help interpret a value but may include a category noun that is not stored in the cell; copy it only when the column profile supports the complete form. Abstain when the intended replacement remains uncertain.\par\smallskip
+Return exactly one JSON object with this schema:\par\smallskip
+{\ttfamily\fontsize{7.7}{9.1}\selectfont
+\{"repairs": [\{\par
+\hspace*{1em}"task\_id": "the supplied task\_id",\par
+\hspace*{1em}"decision": "repair" | "abstain",\par
+\hspace*{1em}"proposed\_value": "complete replacement value,\par
+\hspace*{2em}or null when abstaining",\par
+\hspace*{1em}"confidence": 0.0,\par
+\hspace*{1em}"rationale": "brief evidence-based explanation"\par
+\}]\}\par}\smallskip
+Return exactly one item for every supplied \texttt{task\_id}, preferably in the supplied order. Do not add, omit, or duplicate task IDs. If \texttt{decision} is \texttt{abstain}, \texttt{proposed\_value} must be null. If \texttt{decision} is \texttt{repair}, \texttt{proposed\_value} must be a complete replacement value rather than an instruction.\par\smallskip
+\textbf{User:} A JSON object containing \texttt{policy}, \texttt{dirty\_column} and \texttt{cells}. The column object gives the table and column names, profile, observed type counts and target type. Each cell gives its task ID, row index, current value, same-row context, detector findings and policy context (App.~\ref{app:practical_repair}).
+\end{minipage}}
+\end{center}

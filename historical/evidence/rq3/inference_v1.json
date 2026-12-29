@@ -1,0 +1,3476 @@
+{
+  "design": {
+    "benchmark_seeds": [
+      1701,
+      2701,
+      3701
+    ],
+    "bootstrap_replicates": 10000,
+    "bootstrap_seed": 20260906,
+    "budget_rule": "B equals database column count",
+    "datasets": [
+      "BIRD",
+      "SQuALL",
+      "WikiSQL"
+    ],
+    "excluded_dataset": "MMQA",
+    "exclusion_reason": "one selected question per frozen physical source cannot identify A>1",
+    "policies": [
+      "offline",
+      "question_only",
+      "online",
+      "hybrid"
+    ],
+    "primary_cluster": "physical source; corruption seeds retained within cluster",
+    "reuse_values": {
+      "BIRD": [
+        1,
+        2,
+        4,
+        8,
+        14
+      ],
+      "SQuALL": [
+        1,
+        2,
+        4
+      ],
+      "WikiSQL": [
+        1,
+        2,
+        4
+      ]
+    }
+  },
+  "execution": {
+    "aggregate_row_count": 504,
+    "batch_count": 9,
+    "batches": [
+      {
+        "aggregate_rows": 60,
+        "benchmark_seed": 1701,
+        "dataset": "BIRD",
+        "failures": 0,
+        "incremental_provider_calls": 254,
+        "incremental_realized_cost_usd": 0.07917280000000002,
+        "logical_all_policy_calls": 1018.0,
+        "logical_all_policy_cost_usd": 0.43602699999999994,
+        "question_rows": 168,
+        "validated_questions": 42,
+        "validated_sources": 3
+      },
+      {
+        "aggregate_rows": 60,
+        "benchmark_seed": 2701,
+        "dataset": "BIRD",
+        "failures": 0,
+        "incremental_provider_calls": 230,
+        "incremental_realized_cost_usd": 0.07798495000000004,
+        "logical_all_policy_calls": 1001.0,
+        "logical_all_policy_cost_usd": 0.44215174999999995,
+        "question_rows": 168,
+        "validated_questions": 42,
+        "validated_sources": 3
+      },
+      {
+        "aggregate_rows": 60,
+        "benchmark_seed": 3701,
+        "dataset": "BIRD",
+        "failures": 0,
+        "incremental_provider_calls": 232,
+        "incremental_realized_cost_usd": 0.07458980000000001,
+        "logical_all_policy_calls": 1011.0,
+        "logical_all_policy_cost_usd": 0.43619450000000004,
+        "question_rows": 168,
+        "validated_questions": 42,
+        "validated_sources": 3
+      },
+      {
+        "aggregate_rows": 48,
+        "benchmark_seed": 1701,
+        "dataset": "SQuALL",
+        "failures": 0,
+        "incremental_provider_calls": 59,
+        "incremental_realized_cost_usd": 0.009703999999999996,
+        "logical_all_policy_calls": 204.0,
+        "logical_all_policy_cost_usd": 0.04897,
+        "question_rows": 64,
+        "validated_questions": 16,
+        "validated_sources": 4
+      },
+      {
+        "aggregate_rows": 48,
+        "benchmark_seed": 2701,
+        "dataset": "SQuALL",
+        "failures": 0,
+        "incremental_provider_calls": 49,
+        "incremental_realized_cost_usd": 0.009645749999999995,
+        "logical_all_policy_calls": 174.0,
+        "logical_all_policy_cost_usd": 0.04669925,
+        "question_rows": 64,
+        "validated_questions": 16,
+        "validated_sources": 4
+      },
+      {
+        "aggregate_rows": 48,
+        "benchmark_seed": 3701,
+        "dataset": "SQuALL",
+        "failures": 0,
+        "incremental_provider_calls": 43,
+        "incremental_realized_cost_usd": 0.008711250000000002,
+        "logical_all_policy_calls": 184.0,
+        "logical_all_policy_cost_usd": 0.04879925,
+        "question_rows": 64,
+        "validated_questions": 16,
+        "validated_sources": 4
+      },
+      {
+        "aggregate_rows": 60,
+        "benchmark_seed": 1701,
+        "dataset": "WikiSQL",
+        "failures": 0,
+        "incremental_provider_calls": 81,
+        "incremental_realized_cost_usd": 0.011669,
+        "logical_all_policy_calls": 230.0,
+        "logical_all_policy_cost_usd": 0.043088999999999995,
+        "question_rows": 80,
+        "validated_questions": 20,
+        "validated_sources": 5
+      },
+      {
+        "aggregate_rows": 60,
+        "benchmark_seed": 2701,
+        "dataset": "WikiSQL",
+        "failures": 0,
+        "incremental_provider_calls": 87,
+        "incremental_realized_cost_usd": 0.013805999999999995,
+        "logical_all_policy_calls": 227.0,
+        "logical_all_policy_cost_usd": 0.043891,
+        "question_rows": 80,
+        "validated_questions": 20,
+        "validated_sources": 5
+      },
+      {
+        "aggregate_rows": 60,
+        "benchmark_seed": 3701,
+        "dataset": "WikiSQL",
+        "failures": 0,
+        "incremental_provider_calls": 73,
+        "incremental_realized_cost_usd": 0.010687499999999996,
+        "logical_all_policy_calls": 209.0,
+        "logical_all_policy_cost_usd": 0.0390205,
+        "question_rows": 80,
+        "validated_questions": 20,
+        "validated_sources": 5
+      }
+    ],
+    "comparator_preservation": "exact",
+    "experiment": "RQ3_workload_reuse_context_parity",
+    "failure_count": 0,
+    "historical_exact_cache_hits": 820,
+    "hybrid_summary_metadata_mismatch_rows": 234,
+    "hybrid_summary_metadata_note": "metadata-only; executed semantic trace contexts are authoritative",
+    "incremental_provider_calls": 1108,
+    "incremental_realized_cost_usd": 0.29597105,
+    "logical_all_policy_calls": 4258.0,
+    "logical_all_policy_cost_usd": 1.58484225,
+    "new_unique_detector_records": 2660,
+    "question_anchor_trace_validation": "passed_for_all_corrected_executed_semantic_probes",
+    "question_row_count": 936,
+    "question_seed_conditions": 234,
+    "raw_results_modified": false,
+    "schema_version": 1,
+    "source_seed_conditions": 36,
+    "status": "complete_and_validated"
+  },
+  "experiment": "RQ3_workload_reuse_context_parity",
+  "hypothesis": "H4",
+  "observed_cost_crossovers": [
+    {
+      "dataset": "BIRD",
+      "first_observed_reuse_where_offline_cost_is_no_higher": 4,
+      "offline_compared_with": "question_only"
+    },
+    {
+      "dataset": "BIRD",
+      "first_observed_reuse_where_offline_cost_is_no_higher": 8,
+      "offline_compared_with": "online"
+    },
+    {
+      "dataset": "BIRD",
+      "first_observed_reuse_where_offline_cost_is_no_higher": 4,
+      "offline_compared_with": "hybrid"
+    },
+    {
+      "dataset": "SQuALL",
+      "first_observed_reuse_where_offline_cost_is_no_higher": 1,
+      "offline_compared_with": "question_only"
+    },
+    {
+      "dataset": "SQuALL",
+      "first_observed_reuse_where_offline_cost_is_no_higher": 1,
+      "offline_compared_with": "online"
+    },
+    {
+      "dataset": "SQuALL",
+      "first_observed_reuse_where_offline_cost_is_no_higher": 1,
+      "offline_compared_with": "hybrid"
+    },
+    {
+      "dataset": "WikiSQL",
+      "first_observed_reuse_where_offline_cost_is_no_higher": 1,
+      "offline_compared_with": "question_only"
+    },
+    {
+      "dataset": "WikiSQL",
+      "first_observed_reuse_where_offline_cost_is_no_higher": 1,
+      "offline_compared_with": "online"
+    },
+    {
+      "dataset": "WikiSQL",
+      "first_observed_reuse_where_offline_cost_is_no_higher": 1,
+      "offline_compared_with": "hybrid"
+    }
+  ],
+  "offline_amortization_identity_max_absolute_error_usd": 0.0,
+  "paired_cost_differences_comparison_minus_offline": [
+    {
+      "baseline": "offline",
+      "ci_high": -0.005263166666666668,
+      "ci_low": -0.015229266666666665,
+      "comparison": "question_only",
+      "dataset": "BIRD",
+      "estimate": -0.011458749999999998,
+      "n_clusters": 3,
+      "n_pairs": 9,
+      "reuse": 1
+    },
+    {
+      "baseline": "offline",
+      "ci_high": -0.005345583333333334,
+      "ci_low": -0.017030749999999997,
+      "comparison": "online",
+      "dataset": "BIRD",
+      "estimate": -0.012737,
+      "n_clusters": 3,
+      "n_pairs": 9,
+      "reuse": 1
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0009868333333333326,
+      "ci_low": -0.0050852833333333335,
+      "comparison": "hybrid",
+      "dataset": "BIRD",
+      "estimate": -0.0020051166666666667,
+      "n_clusters": 3,
+      "n_pairs": 9,
+      "reuse": 1
+    },
+    {
+      "baseline": "offline",
+      "ci_high": -0.001256416666666667,
+      "ci_low": -0.004564833333333334,
+      "comparison": "question_only",
+      "dataset": "BIRD",
+      "estimate": -0.003381213888888889,
+      "n_clusters": 3,
+      "n_pairs": 9,
+      "reuse": 2
+    },
+    {
+      "baseline": "offline",
+      "ci_high": -0.0008136666666666678,
+      "ci_low": -0.006522333333333333,
+      "comparison": "online",
+      "dataset": "BIRD",
+      "estimate": -0.0040596,
+      "n_clusters": 3,
+      "n_pairs": 9,
+      "reuse": 2
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0009736666666666661,
+      "ci_low": -0.002068391666666667,
+      "comparison": "hybrid",
+      "dataset": "BIRD",
+      "estimate": -0.0004701694444444446,
+      "n_clusters": 3,
+      "n_pairs": 9,
+      "reuse": 2
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0011752708333333333,
+      "ci_low": -0.00013236666666666756,
+      "comparison": "question_only",
+      "dataset": "BIRD",
+      "estimate": 0.00041000138888888844,
+      "n_clusters": 3,
+      "n_pairs": 9,
+      "reuse": 4
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0015045833333333326,
+      "ci_low": -0.0009754416666666661,
+      "comparison": "online",
+      "dataset": "BIRD",
+      "estimate": -3.2672222222222335e-05,
+      "n_clusters": 3,
+      "n_pairs": 9,
+      "reuse": 4
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0009957083333333333,
+      "ci_low": -0.0004986333333333335,
+      "comparison": "hybrid",
+      "dataset": "BIRD",
+      "estimate": 0.0003363597222222223,
+      "n_clusters": 3,
+      "n_pairs": 9,
+      "reuse": 4
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.002588489583333332,
+      "ci_low": 0.0022214479166666663,
+      "comparison": "question_only",
+      "dataset": "BIRD",
+      "estimate": 0.0023881527777777772,
+      "n_clusters": 3,
+      "n_pairs": 9,
+      "reuse": 8
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.002400395833333333,
+      "ci_low": 0.0007357124999999994,
+      "comparison": "online",
+      "dataset": "BIRD",
+      "estimate": 0.0013017041666666665,
+      "n_clusters": 3,
+      "n_pairs": 9,
+      "reuse": 8
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.00102853125,
+      "ci_low": 0.0002541624999999998,
+      "comparison": "hybrid",
+      "dataset": "BIRD",
+      "estimate": 0.0007116833333333333,
+      "n_clusters": 3,
+      "n_pairs": 9,
+      "reuse": 8
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.003909073809523808,
+      "ci_low": 0.002478946428571429,
+      "comparison": "question_only",
+      "dataset": "BIRD",
+      "estimate": 0.003111437301587301,
+      "n_clusters": 3,
+      "n_pairs": 9,
+      "reuse": 14
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.002542196428571429,
+      "ci_low": 0.0015609678571428564,
+      "comparison": "online",
+      "dataset": "BIRD",
+      "estimate": 0.0021281087301587304,
+      "n_clusters": 3,
+      "n_pairs": 9,
+      "reuse": 14
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0010449535714285715,
+      "ci_low": 0.0005460214285714285,
+      "comparison": "hybrid",
+      "dataset": "BIRD",
+      "estimate": 0.0008709956349206348,
+      "n_clusters": 3,
+      "n_pairs": 9,
+      "reuse": 14
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.00036491666666666666,
+      "ci_low": 7.791666666666663e-05,
+      "comparison": "question_only",
+      "dataset": "SQuALL",
+      "estimate": 0.00022141666666666664,
+      "n_clusters": 4,
+      "n_pairs": 12,
+      "reuse": 1
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0003700833333333334,
+      "ci_low": -7.358333333333327e-05,
+      "comparison": "online",
+      "dataset": "SQuALL",
+      "estimate": 0.00014825000000000003,
+      "n_clusters": 4,
+      "n_pairs": 12,
+      "reuse": 1
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0005215416666666668,
+      "ci_low": 0.0004263333333333334,
+      "comparison": "hybrid",
+      "dataset": "SQuALL",
+      "estimate": 0.0004739375,
+      "n_clusters": 4,
+      "n_pairs": 12,
+      "reuse": 1
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0008696458333333333,
+      "ci_low": 0.0005153958333333333,
+      "comparison": "question_only",
+      "dataset": "SQuALL",
+      "estimate": 0.0006811874999999999,
+      "n_clusters": 4,
+      "n_pairs": 12,
+      "reuse": 2
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0007414999999999999,
+      "ci_low": 0.00045052083333333337,
+      "comparison": "online",
+      "dataset": "SQuALL",
+      "estimate": 0.0005950104166666666,
+      "n_clusters": 4,
+      "n_pairs": 12,
+      "reuse": 2
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0006247604166666667,
+      "ci_low": 0.00043830208333333335,
+      "comparison": "hybrid",
+      "dataset": "SQuALL",
+      "estimate": 0.0005205833333333333,
+      "n_clusters": 4,
+      "n_pairs": 12,
+      "reuse": 2
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.001169390625,
+      "ci_low": 0.0005990989583333333,
+      "comparison": "question_only",
+      "dataset": "SQuALL",
+      "estimate": 0.0008900833333333333,
+      "n_clusters": 4,
+      "n_pairs": 12,
+      "reuse": 4
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0009991979166666667,
+      "ci_low": 0.000566234375,
+      "comparison": "online",
+      "dataset": "SQuALL",
+      "estimate": 0.0008041718750000001,
+      "n_clusters": 4,
+      "n_pairs": 12,
+      "reuse": 4
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0006410208333333333,
+      "ci_low": 0.0004997395833333334,
+      "comparison": "hybrid",
+      "dataset": "SQuALL",
+      "estimate": 0.0005703802083333333,
+      "n_clusters": 4,
+      "n_pairs": 12,
+      "reuse": 4
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.00045089999999999996,
+      "ci_low": 0.0002449333333333333,
+      "comparison": "question_only",
+      "dataset": "WikiSQL",
+      "estimate": 0.00035581666666666665,
+      "n_clusters": 5,
+      "n_pairs": 15,
+      "reuse": 1
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.00046635,
+      "ci_low": 0.00024985,
+      "comparison": "online",
+      "dataset": "WikiSQL",
+      "estimate": 0.0003581,
+      "n_clusters": 5,
+      "n_pairs": 15,
+      "reuse": 1
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.00061995,
+      "ci_low": 0.0002965166666666667,
+      "comparison": "hybrid",
+      "dataset": "WikiSQL",
+      "estimate": 0.00046875000000000004,
+      "n_clusters": 5,
+      "n_pairs": 15,
+      "reuse": 1
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0006381249999999999,
+      "ci_low": 0.0004626583333333333,
+      "comparison": "question_only",
+      "dataset": "WikiSQL",
+      "estimate": 0.000539675,
+      "n_clusters": 5,
+      "n_pairs": 15,
+      "reuse": 2
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0006489666666666666,
+      "ci_low": 0.0004819499999999999,
+      "comparison": "online",
+      "dataset": "WikiSQL",
+      "estimate": 0.0005578916666666666,
+      "n_clusters": 5,
+      "n_pairs": 15,
+      "reuse": 2
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0005144083333333333,
+      "ci_low": 0.00038848333333333333,
+      "comparison": "hybrid",
+      "dataset": "WikiSQL",
+      "estimate": 0.0004517666666666666,
+      "n_clusters": 5,
+      "n_pairs": 15,
+      "reuse": 2
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0007867958333333332,
+      "ci_low": 0.0004916125,
+      "comparison": "question_only",
+      "dataset": "WikiSQL",
+      "estimate": 0.0006392041666666667,
+      "n_clusters": 5,
+      "n_pairs": 15,
+      "reuse": 4
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0007988541666666666,
+      "ci_low": 0.0005126791666666666,
+      "comparison": "online",
+      "dataset": "WikiSQL",
+      "estimate": 0.0006557666666666667,
+      "n_clusters": 5,
+      "n_pairs": 15,
+      "reuse": 4
+    },
+    {
+      "baseline": "offline",
+      "ci_high": 0.0005059291666666667,
+      "ci_low": 0.00041181666666666666,
+      "comparison": "hybrid",
+      "dataset": "WikiSQL",
+      "estimate": 0.00045475416666666666,
+      "n_clusters": 5,
+      "n_pairs": 15,
+      "reuse": 4
+    }
+  ],
+  "primary_rq": "RQ3",
+  "protocol_correction": {
+    "allocation_version": "v1_role_hash",
+    "offline_and_question_only_preserved_exactly": true,
+    "online_and_hybrid_share_frozen_question_anchor": true,
+    "plan_scope_version": "v1",
+    "raw_results_modified": false
+  },
+  "quality_cost_pareto": [
+    {
+      "amortized_cost_usd": 0.01512347222222222,
+      "bootstrap_nondominated_frequency": 0.0,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 0.8888888888888888,
+      "point_estimate_nondominated": false,
+      "policy": "offline",
+      "reuse": 1
+    },
+    {
+      "amortized_cost_usd": 0.003664722222222222,
+      "bootstrap_nondominated_frequency": 0.0,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 1.0,
+      "point_estimate_nondominated": false,
+      "policy": "question_only",
+      "reuse": 1
+    },
+    {
+      "amortized_cost_usd": 0.002386472222222222,
+      "bootstrap_nondominated_frequency": 1.0,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 1.0,
+      "point_estimate_nondominated": true,
+      "policy": "online",
+      "reuse": 1
+    },
+    {
+      "amortized_cost_usd": 0.013118355555555555,
+      "bootstrap_nondominated_frequency": 0.0,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 0.8888888888888888,
+      "point_estimate_nondominated": false,
+      "policy": "hybrid",
+      "reuse": 1
+    },
+    {
+      "amortized_cost_usd": 0.00756173611111111,
+      "bootstrap_nondominated_frequency": 0.0,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 0.8888888888888888,
+      "point_estimate_nondominated": false,
+      "policy": "offline",
+      "reuse": 2
+    },
+    {
+      "amortized_cost_usd": 0.004180522222222222,
+      "bootstrap_nondominated_frequency": 0.1543,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 1.0,
+      "point_estimate_nondominated": false,
+      "policy": "question_only",
+      "reuse": 2
+    },
+    {
+      "amortized_cost_usd": 0.003502136111111111,
+      "bootstrap_nondominated_frequency": 0.8457,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 1.0,
+      "point_estimate_nondominated": true,
+      "policy": "online",
+      "reuse": 2
+    },
+    {
+      "amortized_cost_usd": 0.007091566666666666,
+      "bootstrap_nondominated_frequency": 0.0,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 0.8888888888888888,
+      "point_estimate_nondominated": false,
+      "policy": "hybrid",
+      "reuse": 2
+    },
+    {
+      "amortized_cost_usd": 0.003780868055555555,
+      "bootstrap_nondominated_frequency": 0.2664,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 0.5,
+      "point_estimate_nondominated": false,
+      "policy": "offline",
+      "reuse": 4
+    },
+    {
+      "amortized_cost_usd": 0.004190869444444444,
+      "bootstrap_nondominated_frequency": 0.147,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 0.7222222222222222,
+      "point_estimate_nondominated": false,
+      "policy": "question_only",
+      "reuse": 4
+    },
+    {
+      "amortized_cost_usd": 0.0037481958333333335,
+      "bootstrap_nondominated_frequency": 1.0,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 0.9166666666666666,
+      "point_estimate_nondominated": true,
+      "policy": "online",
+      "reuse": 4
+    },
+    {
+      "amortized_cost_usd": 0.004117227777777777,
+      "bootstrap_nondominated_frequency": 0.1064,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 0.5,
+      "point_estimate_nondominated": false,
+      "policy": "hybrid",
+      "reuse": 4
+    },
+    {
+      "amortized_cost_usd": 0.0018904340277777776,
+      "bootstrap_nondominated_frequency": 1.0,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 0.5138888888888888,
+      "point_estimate_nondominated": true,
+      "policy": "offline",
+      "reuse": 8
+    },
+    {
+      "amortized_cost_usd": 0.0042785868055555554,
+      "bootstrap_nondominated_frequency": 0.2935,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 0.7777777777777778,
+      "point_estimate_nondominated": false,
+      "policy": "question_only",
+      "reuse": 8
+    },
+    {
+      "amortized_cost_usd": 0.0031921381944444442,
+      "bootstrap_nondominated_frequency": 1.0,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 0.8194444444444444,
+      "point_estimate_nondominated": true,
+      "policy": "online",
+      "reuse": 8
+    },
+    {
+      "amortized_cost_usd": 0.002602117361111111,
+      "bootstrap_nondominated_frequency": 0.703,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 0.5277777777777778,
+      "point_estimate_nondominated": true,
+      "policy": "hybrid",
+      "reuse": 8
+    },
+    {
+      "amortized_cost_usd": 0.001080248015873016,
+      "bootstrap_nondominated_frequency": 1.0,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 0.5,
+      "point_estimate_nondominated": true,
+      "policy": "offline",
+      "reuse": 14
+    },
+    {
+      "amortized_cost_usd": 0.004191685317460317,
+      "bootstrap_nondominated_frequency": 0.0712,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 0.7619047619047619,
+      "point_estimate_nondominated": false,
+      "policy": "question_only",
+      "reuse": 14
+    },
+    {
+      "amortized_cost_usd": 0.003208356746031746,
+      "bootstrap_nondominated_frequency": 1.0,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 0.8253968253968255,
+      "point_estimate_nondominated": true,
+      "policy": "online",
+      "reuse": 14
+    },
+    {
+      "amortized_cost_usd": 0.0019512436507936508,
+      "bootstrap_nondominated_frequency": 0.7005,
+      "dataset": "BIRD",
+      "exact_answer_accuracy": 0.5079365079365079,
+      "point_estimate_nondominated": true,
+      "policy": "hybrid",
+      "reuse": 14
+    },
+    {
+      "amortized_cost_usd": 0.000745125,
+      "bootstrap_nondominated_frequency": 0.9214,
+      "dataset": "SQuALL",
+      "exact_answer_accuracy": 0.5833333333333334,
+      "point_estimate_nondominated": true,
+      "policy": "offline",
+      "reuse": 1
+    },
+    {
+      "amortized_cost_usd": 0.0009665416666666667,
+      "bootstrap_nondominated_frequency": 0.0,
+      "dataset": "SQuALL",
+      "exact_answer_accuracy": 0.8333333333333334,
+      "point_estimate_nondominated": false,
+      "policy": "question_only",
+      "reuse": 1
+    },
+    {
+      "amortized_cost_usd": 0.0008933750000000001,
+      "bootstrap_nondominated_frequency": 0.9444,
+      "dataset": "SQuALL",
+      "exact_answer_accuracy": 1.0,
+      "point_estimate_nondominated": true,
+      "policy": "online",
+      "reuse": 1
+    },
+    {
+      "amortized_cost_usd": 0.0012190625,
+      "bootstrap_nondominated_frequency": 0.0,
+      "dataset": "SQuALL",
+      "exact_answer_accuracy": 0.75,
+      "point_estimate_nondominated": false,
+      "policy": "hybrid",
+      "reuse": 1
+    },
+    {
+      "amortized_cost_usd": 0.0003725625,
+      "bootstrap_nondominated_frequency": 1.0,
+      "dataset": "SQuALL",
+      "exact_answer_accuracy": 0.75,
+      "point_estimate_nondominated": true,
+      "policy": "offline",
+      "reuse": 2
+    },
+    {
+      "amortized_cost_usd": 0.00105375,
+      "bootstrap_nondominated_frequency": 0.0616,
+      "dataset": "SQuALL",
+      "exact_answer_accuracy": 0.7916666666666666,
+      "point_estimate_nondominated": false,
+      "policy": "question_only",
+      "reuse": 2
+    },
+    {
+      "amortized_cost_usd": 0.0009675729166666666,
+      "bootstrap_nondominated_frequency": 0.5831,
+      "dataset": "SQuALL",
+      "exact_answer_accuracy": 0.9166666666666666,
+      "point_estimate_nondominated": true,
+      "policy": "online",
+      "reuse": 2
+    },
+    {
+      "amortized_cost_usd": 0.0008931458333333334,
+      "bootstrap_nondominated_frequency": 0.9393,
+      "dataset": "SQuALL",
+      "exact_answer_accuracy": 0.875,
+      "point_estimate_nondominated": true,
+      "policy": "hybrid",
+      "reuse": 2
+    },
+    {
+      "amortized_cost_usd": 0.00018628125,
+      "bootstrap_nondominated_frequency": 1.0,
+      "dataset": "SQuALL",
+      "exact_answer_accuracy": 0.7083333333333334,
+      "point_estimate_nondominated": true,
+      "policy": "offline",
+      "reuse": 4
+    },
+    {
+      "amortized_cost_usd": 0.0010763645833333335,
+      "bootstrap_nondominated_frequency": 0.1286,
+      "dataset": "SQuALL",
+      "exact_answer_accuracy": 0.7708333333333334,
+      "point_estimate_nondominated": false,
+      "policy": "question_only",
+      "reuse": 4
+    },
+    {
+      "amortized_cost_usd": 0.000990453125,
+      "bootstrap_nondominated_frequency": 0.6097,
+      "dataset": "SQuALL",
+      "exact_answer_accuracy": 0.8541666666666666,
+      "point_estimate_nondominated": true,
+      "policy": "online",
+      "reuse": 4
+    },
+    {
+      "amortized_cost_usd": 0.0007566614583333333,
+      "bootstrap_nondominated_frequency": 0.9961,
+      "dataset": "SQuALL",
+      "exact_answer_accuracy": 0.8333333333333334,
+      "point_estimate_nondominated": true,
+      "policy": "hybrid",
+      "reuse": 4
+    },
+    {
+      "amortized_cost_usd": 0.00035028333333333333,
+      "bootstrap_nondominated_frequency": 1.0,
+      "dataset": "WikiSQL",
+      "exact_answer_accuracy": 0.7333333333333333,
+      "point_estimate_nondominated": true,
+      "policy": "offline",
+      "reuse": 1
+    },
+    {
+      "amortized_cost_usd": 0.0007061,
+      "bootstrap_nondominated_frequency": 0.6323,
+      "dataset": "WikiSQL",
+      "exact_answer_accuracy": 0.8666666666666667,
+      "point_estimate_nondominated": true,
+      "policy": "question_only",
+      "reuse": 1
+    },
+    {
+      "amortized_cost_usd": 0.0007083833333333333,
+      "bootstrap_nondominated_frequency": 0.0,
+      "dataset": "WikiSQL",
+      "exact_answer_accuracy": 0.7333333333333333,
+      "point_estimate_nondominated": false,
+      "policy": "online",
+      "reuse": 1
+    },
+    {
+      "amortized_cost_usd": 0.0008190333333333333,
+      "bootstrap_nondominated_frequency": 0.0361,
+      "dataset": "WikiSQL",
+      "exact_answer_accuracy": 0.8666666666666667,
+      "point_estimate_nondominated": false,
+      "policy": "hybrid",
+      "reuse": 1
+    },
+    {
+      "amortized_cost_usd": 0.00017514166666666666,
+      "bootstrap_nondominated_frequency": 1.0,
+      "dataset": "WikiSQL",
+      "exact_answer_accuracy": 0.7666666666666667,
+      "point_estimate_nondominated": true,
+      "policy": "offline",
+      "reuse": 2
+    },
+    {
+      "amortized_cost_usd": 0.0007148166666666666,
+      "bootstrap_nondominated_frequency": 0.0,
+      "dataset": "WikiSQL",
+      "exact_answer_accuracy": 0.8666666666666667,
+      "point_estimate_nondominated": false,
+      "policy": "question_only",
+      "reuse": 2
+    },
+    {
+      "amortized_cost_usd": 0.0007330333333333332,
+      "bootstrap_nondominated_frequency": 0.0194,
+      "dataset": "WikiSQL",
+      "exact_answer_accuracy": 0.8,
+      "point_estimate_nondominated": false,
+      "policy": "online",
+      "reuse": 2
+    },
+    {
+      "amortized_cost_usd": 0.0006269083333333333,
+      "bootstrap_nondominated_frequency": 0.9051,
+      "dataset": "WikiSQL",
+      "exact_answer_accuracy": 0.8666666666666667,
+      "point_estimate_nondominated": true,
+      "policy": "hybrid",
+      "reuse": 2
+    },
+    {
+      "amortized_cost_usd": 8.757083333333333e-05,
+      "bootstrap_nondominated_frequency": 1.0,
+      "dataset": "WikiSQL",
+      "exact_answer_accuracy": 0.8,
+      "point_estimate_nondominated": true,
+      "policy": "offline",
+      "reuse": 4
+    },
+    {
+      "amortized_cost_usd": 0.000726775,
+      "bootstrap_nondominated_frequency": 0.0,
+      "dataset": "WikiSQL",
+      "exact_answer_accuracy": 0.8333333333333334,
+      "point_estimate_nondominated": false,
+      "policy": "question_only",
+      "reuse": 4
+    },
+    {
+      "amortized_cost_usd": 0.0007433374999999999,
+      "bootstrap_nondominated_frequency": 0.0,
+      "dataset": "WikiSQL",
+      "exact_answer_accuracy": 0.8166666666666667,
+      "point_estimate_nondominated": false,
+      "policy": "online",
+      "reuse": 4
+    },
+    {
+      "amortized_cost_usd": 0.000542325,
+      "bootstrap_nondominated_frequency": 0.991,
+      "dataset": "WikiSQL",
+      "exact_answer_accuracy": 0.8666666666666667,
+      "point_estimate_nondominated": true,
+      "policy": "hybrid",
+      "reuse": 4
+    }
+  ],
+  "reuse_curves": [
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 39.666666666666664,
+          "ci_low": 23.0,
+          "estimate": 28.77777777777778,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.01855975,
+          "ci_low": 0.008977666666666669,
+          "estimate": 0.01512347222222222,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 72.40911212428666,
+          "ci_low": 41.99751130427467,
+          "estimate": 52.300038670319026,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 52301.333333333336,
+          "ci_low": 17589.333333333332,
+          "estimate": 37895.555555555555,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 0.6666666666666666,
+          "estimate": 0.8888888888888888,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 65.0,
+          "ci_low": 33.0,
+          "estimate": 49.0,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 0.6666666666666666,
+          "estimate": 0.8888888888888888,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "offline",
+      "reuse": 1
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 10.333333333333334,
+          "ci_low": 8.666666666666666,
+          "estimate": 9.333333333333334,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0039491833333333325,
+          "ci_low": 0.0033304833333333336,
+          "estimate": 0.003664722222222222,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 16.94848201368586,
+          "ci_low": 11.62094315229721,
+          "estimate": 13.778694434777005,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 13955.666666666666,
+          "ci_low": 8278.0,
+          "estimate": 10895.777777777777,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "estimate": 1.0,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 22.333333333333332,
+          "ci_low": 13.333333333333334,
+          "estimate": 16.333333333333332,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "estimate": 1.0,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "question_only",
+      "reuse": 1
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 9.666666666666666,
+          "ci_low": 3.0,
+          "estimate": 5.222222222222222,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0036320833333333327,
+          "ci_low": 0.001529,
+          "estimate": 0.002386472222222222,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 23.227230124738224,
+          "ci_low": 5.4801612916247295,
+          "estimate": 11.473397449121371,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 7971.666666666667,
+          "ci_low": 4534.0,
+          "estimate": 6364.777777777777,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "estimate": 1.0,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 21.0,
+          "ci_low": 4.0,
+          "estimate": 9.666666666666666,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "estimate": 1.0,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "online",
+      "reuse": 1
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 38.0,
+          "ci_low": 20.666666666666668,
+          "estimate": 27.666666666666668,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.01664285,
+          "ci_low": 0.0099645,
+          "estimate": 0.013118355555555555,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 67.91325492965795,
+          "ci_low": 41.50431272263328,
+          "estimate": 52.375893574075434,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 46036.333333333336,
+          "ci_low": 19973.333333333332,
+          "estimate": 36897.22222222222,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 0.6666666666666666,
+          "estimate": 0.8888888888888888,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 49.0,
+          "ci_low": 25.0,
+          "estimate": 38.666666666666664,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 0.6666666666666666,
+          "estimate": 0.8888888888888888,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "hybrid",
+      "reuse": 1
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 19.833333333333332,
+          "ci_low": 11.5,
+          "estimate": 14.38888888888889,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.009279875,
+          "ci_low": 0.004488833333333334,
+          "estimate": 0.00756173611111111,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 36.20455606214333,
+          "ci_low": 20.998755652137334,
+          "estimate": 26.150019335159513,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 26150.666666666668,
+          "ci_low": 8794.666666666666,
+          "estimate": 18947.777777777777,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 0.8333333333333334,
+          "estimate": 0.8888888888888888,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 65.0,
+          "ci_low": 33.0,
+          "estimate": 49.0,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 0.8333333333333334,
+          "estimate": 0.8888888888888888,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "offline",
+      "reuse": 2
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 12.666666666666666,
+          "ci_low": 9.333333333333334,
+          "estimate": 10.944444444444445,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0049574833333333335,
+          "ci_low": 0.0032324166666666664,
+          "estimate": 0.004180522222222222,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 20.065265062172937,
+          "ci_low": 14.087888041016413,
+          "estimate": 16.497545265675097,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 15283.5,
+          "ci_low": 7543.166666666667,
+          "estimate": 12327.5,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "estimate": 1.0,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 46.0,
+          "ci_low": 32.0,
+          "estimate": 40.111111111111114,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "estimate": 1.0,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "question_only",
+      "reuse": 2
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 9.833333333333334,
+          "ci_low": 6.0,
+          "estimate": 8.11111111111111,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0040736999999999995,
+          "ci_low": 0.002757541666666667,
+          "estimate": 0.003502136111111111,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 21.105724708070436,
+          "ci_low": 13.75246190285543,
+          "estimate": 17.622721162071684,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 12489.5,
+          "ci_low": 6939.833333333333,
+          "estimate": 9238.944444444445,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "estimate": 1.0,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 50.0,
+          "ci_low": 24.0,
+          "estimate": 32.666666666666664,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "estimate": 1.0,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "online",
+      "reuse": 2
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 20.0,
+          "ci_low": 10.833333333333334,
+          "estimate": 14.5,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.008964091666666667,
+          "ci_low": 0.0054624999999999995,
+          "estimate": 0.007091566666666666,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 36.168100200831155,
+          "ci_low": 21.909469215480687,
+          "estimate": 27.75624579625987,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 24336.5,
+          "ci_low": 11113.166666666666,
+          "estimate": 19805.833333333332,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 0.8333333333333334,
+          "estimate": 0.8888888888888888,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 54.0,
+          "ci_low": 30.0,
+          "estimate": 44.666666666666664,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 0.8333333333333334,
+          "estimate": 0.8888888888888888,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "hybrid",
+      "reuse": 2
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 9.916666666666666,
+          "ci_low": 5.75,
+          "estimate": 7.194444444444445,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0046399375,
+          "ci_low": 0.002244416666666667,
+          "estimate": 0.003780868055555555,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 18.102278031071666,
+          "ci_low": 10.499377826068667,
+          "estimate": 13.075009667579756,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 13075.333333333334,
+          "ci_low": 4397.333333333333,
+          "estimate": 9473.888888888889,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.6666666666666666,
+          "ci_low": 0.4166666666666667,
+          "estimate": 0.5,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 65.0,
+          "ci_low": 33.0,
+          "estimate": 49.0,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 0.8500000000000001,
+          "ci_low": 0.5158730158730159,
+          "estimate": 0.7124260815437286,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "offline",
+      "reuse": 4
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 12.583333333333334,
+          "ci_low": 9.083333333333334,
+          "estimate": 10.75,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.004827037499999999,
+          "ci_low": 0.0034196875,
+          "estimate": 0.004190869444444444,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 20.262530225421262,
+          "ci_low": 14.735607308505374,
+          "estimate": 16.76603285378466,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 15522.666666666666,
+          "ci_low": 7678.583333333333,
+          "estimate": 12204.527777777777,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.8333333333333334,
+          "ci_low": 0.5833333333333334,
+          "estimate": 0.7222222222222222,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 88.66666666666667,
+          "ci_low": 59.666666666666664,
+          "estimate": 77.55555555555556,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 0.9474658869395712,
+          "ci_low": 0.7666666666666667,
+          "estimate": 0.8861923326835607,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "question_only",
+      "reuse": 4
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 9.666666666666666,
+          "ci_low": 8.416666666666666,
+          "estimate": 8.88888888888889,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.003831091666666666,
+          "ci_low": 0.0036644958333333336,
+          "estimate": 0.0037481958333333335,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 23.200457562013373,
+          "ci_low": 16.805806173826568,
+          "estimate": 19.64328597908348,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 12238.583333333334,
+          "ci_low": 8303.416666666666,
+          "estimate": 9883.833333333334,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 0.75,
+          "estimate": 0.9166666666666666,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 95.0,
+          "ci_low": 45.0,
+          "estimate": 69.66666666666667,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 0.9444444444444444,
+          "estimate": 0.9814814814814815,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "online",
+      "reuse": 4
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 11.083333333333334,
+          "ci_low": 6.333333333333333,
+          "estimate": 8.25,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0051519416666666665,
+          "ci_low": 0.003240125,
+          "estimate": 0.004117227777777777,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 20.41212689551321,
+          "ci_low": 12.69030453141022,
+          "estimate": 15.97657651618647,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 13746.5,
+          "ci_low": 6829.666666666667,
+          "estimate": 11423.75,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.6666666666666666,
+          "ci_low": 0.4166666666666667,
+          "estimate": 0.5,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 66.0,
+          "ci_low": 36.0,
+          "estimate": 54.666666666666664,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 0.8500000000000001,
+          "ci_low": 0.5158730158730159,
+          "estimate": 0.7124260815437286,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "hybrid",
+      "reuse": 4
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 4.958333333333333,
+          "ci_low": 2.875,
+          "estimate": 3.5972222222222223,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.00231996875,
+          "ci_low": 0.0011222083333333336,
+          "estimate": 0.0018904340277777776,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 9.051139015535833,
+          "ci_low": 5.249688913034333,
+          "estimate": 6.537504833789878,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 6537.666666666667,
+          "ci_low": 2198.6666666666665,
+          "estimate": 4736.944444444444,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.7083333333333334,
+          "ci_low": 0.4166666666666667,
+          "estimate": 0.5138888888888888,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 65.0,
+          "ci_low": 33.0,
+          "estimate": 49.0,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 0.8875382901698692,
+          "ci_low": 0.494047619047619,
+          "estimate": 0.6677998782358947,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "offline",
+      "reuse": 8
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 12.375,
+          "ci_low": 8.791666666666666,
+          "estimate": 10.916666666666666,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0049084583333333315,
+          "ci_low": 0.00334365625,
+          "estimate": 0.0042785868055555554,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 20.2067552585407,
+          "ci_low": 14.32574826887867,
+          "estimate": 17.104477169346662,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 16022.666666666666,
+          "ci_low": 7538.666666666667,
+          "estimate": 12402.833333333334,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.8333333333333334,
+          "ci_low": 0.75,
+          "estimate": 0.7777777777777778,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 170.0,
+          "ci_low": 136.66666666666666,
+          "estimate": 156.33333333333334,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 0.9166666666666666,
+          "ci_low": 0.8765107212475634,
+          "estimate": 0.889977257959714,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "question_only",
+      "reuse": 8
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 9.166666666666666,
+          "ci_low": 6.625,
+          "estimate": 7.513888888888889,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.003522604166666667,
+          "ci_low": 0.0029648374999999994,
+          "estimate": 0.0031921381944444442,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 21.677408543457812,
+          "ci_low": 13.025085850855248,
+          "estimate": 16.520149842677103,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 9751.666666666666,
+          "ci_low": 7862.791666666667,
+          "estimate": 8501.055555555555,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.9166666666666666,
+          "ci_low": 0.6666666666666666,
+          "estimate": 0.8194444444444444,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 190.0,
+          "ci_low": 73.0,
+          "estimate": 121.66666666666667,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 0.9671052631578948,
+          "ci_low": 0.8055555555555556,
+          "estimate": 0.905701754385965,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "online",
+      "reuse": 8
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 6.333333333333333,
+          "ci_low": 3.7083333333333335,
+          "estimate": 4.847222222222222,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.003172325,
+          "ci_low": 0.0021507395833333335,
+          "estimate": 0.002602117361111111,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 11.86486908483736,
+          "ci_low": 7.7256985104540945,
+          "estimate": 9.69637765796708,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 8506.166666666666,
+          "ci_low": 4685.291666666667,
+          "estimate": 7127.069444444444,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.7083333333333334,
+          "ci_low": 0.4166666666666667,
+          "estimate": 0.5277777777777778,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 88.0,
+          "ci_low": 43.0,
+          "estimate": 68.33333333333333,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 0.8875382901698692,
+          "ci_low": 0.5357142857142857,
+          "estimate": 0.6816887671247837,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "hybrid",
+      "reuse": 8
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 2.8333333333333335,
+          "ci_low": 1.6428571428571428,
+          "estimate": 2.0555555555555554,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0013256964285714285,
+          "ci_low": 0.0006412619047619048,
+          "estimate": 0.001080248015873016,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 5.172079437449048,
+          "ci_low": 2.9998222360196194,
+          "estimate": 3.7357170478799304,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 3735.8095238095243,
+          "ci_low": 1256.3809523809525,
+          "estimate": 2706.825396825397,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.6428571428571429,
+          "ci_low": 0.40476190476190477,
+          "estimate": 0.5,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 65.0,
+          "ci_low": 33.0,
+          "estimate": 49.0,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 0.7664239964991845,
+          "ci_low": 0.6393758088030533,
+          "estimate": 0.6844356685156068,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "offline",
+      "reuse": 14
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 13.30952380952381,
+          "ci_low": 8.30952380952381,
+          "estimate": 10.857142857142858,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.005234770238095236,
+          "ci_low": 0.0031202083333333338,
+          "estimate": 0.004191685317460317,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 21.46140741945142,
+          "ci_low": 13.31230986797683,
+          "estimate": 16.825871240522478,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 15173.380952380954,
+          "ci_low": 7111.333333333333,
+          "estimate": 12231.174603174604,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.8095238095238095,
+          "ci_low": 0.7142857142857143,
+          "estimate": 0.7619047619047619,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 315.0,
+          "ci_low": 228.66666666666666,
+          "estimate": 279.1111111111111,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 0.9198743392613671,
+          "ci_low": 0.8490425409930054,
+          "estimate": 0.8836239224908059,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "question_only",
+      "reuse": 14
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 8.428571428571429,
+          "ci_low": 6.666666666666667,
+          "estimate": 7.698412698412698,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0036068583333333337,
+          "ci_low": 0.002834753571428571,
+          "estimate": 0.003208356746031746,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 19.196840814496333,
+          "ci_low": 13.21591052201014,
+          "estimate": 17.05858996796624,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 9483.190476190477,
+          "ci_low": 7237.666666666667,
+          "estimate": 8600.730158730159,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.9285714285714286,
+          "ci_low": 0.6904761904761905,
+          "estimate": 0.8253968253968255,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 311.0,
+          "ci_low": 133.0,
+          "estimate": 219.33333333333334,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 0.981203007518797,
+          "ci_low": 0.8522695627958785,
+          "estimate": 0.9280249840155932,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "online",
+      "reuse": 14
+    },
+    {
+      "dataset": "BIRD",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 4.380952380952381,
+          "ci_low": 2.642857142857143,
+          "estimate": 3.4365079365079367,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.00237065,
+          "ci_low": 0.0016632738095238094,
+          "estimate": 0.0019512436507936508,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 8.384859251913788,
+          "ci_low": 5.465150032708022,
+          "estimate": 6.977476937172469,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "amortized_tokens": {
+          "ci_high": 6278.571428571428,
+          "ci_low": 3720.5952380952385,
+          "estimate": 5273.888888888889,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.6428571428571429,
+          "ci_low": 0.40476190476190477,
+          "estimate": 0.5079365079365079,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "logical_probe_allocation": {
+          "ci_high": 119.0,
+          "ci_low": 58.0,
+          "estimate": 93.0,
+          "n_clusters": 3,
+          "n_rows": 9
+        },
+        "tuple_f1": {
+          "ci_high": 0.7664239964991845,
+          "ci_low": 0.6393758088030533,
+          "estimate": 0.6923721764521148,
+          "n_clusters": 3,
+          "n_rows": 9
+        }
+      },
+      "policy": "hybrid",
+      "reuse": 14
+    },
+    {
+      "dataset": "SQuALL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 6.0,
+          "ci_low": 1.5,
+          "estimate": 3.5,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0011927083333333332,
+          "ci_low": 0.00027879166666666666,
+          "estimate": 0.000745125,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 6.5153846074196435,
+          "ci_low": 1.743032017419561,
+          "estimate": 4.071664534666827,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_tokens": {
+          "ci_high": 3083.8333333333335,
+          "ci_low": 706.25,
+          "estimate": 1830.75,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 0.16666666666666666,
+          "estimate": 0.5833333333333334,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "logical_probe_allocation": {
+          "ci_high": 11.75,
+          "ci_low": 6.0,
+          "estimate": 8.75,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 0.16666666666666666,
+          "estimate": 0.5833333333333334,
+          "n_clusters": 4,
+          "n_rows": 12
+        }
+      },
+      "policy": "offline",
+      "reuse": 1
+    },
+    {
+      "dataset": "SQuALL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 5.25,
+          "ci_low": 2.0833333333333335,
+          "estimate": 3.6666666666666665,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0013064374999999997,
+          "ci_low": 0.0006590208333333334,
+          "estimate": 0.0009665416666666667,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 7.626050347743633,
+          "ci_low": 3.7946028545751083,
+          "estimate": 5.680849632490815,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_tokens": {
+          "ci_high": 2856.8333333333335,
+          "ci_low": 1025.5,
+          "estimate": 1872.3333333333333,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 0.5,
+          "estimate": 0.8333333333333334,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "logical_probe_allocation": {
+          "ci_high": 11.75,
+          "ci_low": 6.0,
+          "estimate": 8.75,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 0.5,
+          "estimate": 0.8333333333333334,
+          "n_clusters": 4,
+          "n_rows": 12
+        }
+      },
+      "policy": "question_only",
+      "reuse": 1
+    },
+    {
+      "dataset": "SQuALL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 4.666666666666667,
+          "ci_low": 1.6666666666666667,
+          "estimate": 3.1666666666666665,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0011512500000000001,
+          "ci_low": 0.0006355,
+          "estimate": 0.0008933750000000001,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 8.292833590031174,
+          "ci_low": 3.5728667089909627,
+          "estimate": 5.932850149511069,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_tokens": {
+          "ci_high": 2403.0,
+          "ci_low": 974.0,
+          "estimate": 1671.8333333333333,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "estimate": 1.0,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "logical_probe_allocation": {
+          "ci_high": 9.0,
+          "ci_low": 6.0,
+          "estimate": 7.75,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 1.0,
+          "estimate": 1.0,
+          "n_clusters": 4,
+          "n_rows": 12
+        }
+      },
+      "policy": "online",
+      "reuse": 1
+    },
+    {
+      "dataset": "SQuALL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 7.0,
+          "ci_low": 2.3333333333333335,
+          "estimate": 4.666666666666667,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.001700625,
+          "ci_low": 0.0007143541666666666,
+          "estimate": 0.0012190625,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 9.466373722806262,
+          "ci_low": 4.485215712219845,
+          "estimate": 6.996012274983514,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_tokens": {
+          "ci_high": 3900.4166666666665,
+          "ci_low": 1121.4166666666667,
+          "estimate": 2473.5,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 0.5,
+          "estimate": 0.75,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "logical_probe_allocation": {
+          "ci_high": 11.0,
+          "ci_low": 6.0,
+          "estimate": 8.5,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 0.5,
+          "estimate": 0.75,
+          "n_clusters": 4,
+          "n_rows": 12
+        }
+      },
+      "policy": "hybrid",
+      "reuse": 1
+    },
+    {
+      "dataset": "SQuALL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 3.0,
+          "ci_low": 0.75,
+          "estimate": 1.75,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0005963541666666666,
+          "ci_low": 0.00013939583333333333,
+          "estimate": 0.0003725625,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 3.2576923037098218,
+          "ci_low": 0.8715160087097805,
+          "estimate": 2.0358322673334137,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_tokens": {
+          "ci_high": 1541.9166666666667,
+          "ci_low": 353.125,
+          "estimate": 915.375,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.9166666666666666,
+          "ci_low": 0.5833333333333334,
+          "estimate": 0.75,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "logical_probe_allocation": {
+          "ci_high": 11.75,
+          "ci_low": 6.0,
+          "estimate": 8.75,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "tuple_f1": {
+          "ci_high": 0.9166666666666666,
+          "ci_low": 0.5833333333333334,
+          "estimate": 0.75,
+          "n_clusters": 4,
+          "n_rows": 12
+        }
+      },
+      "policy": "offline",
+      "reuse": 2
+    },
+    {
+      "dataset": "SQuALL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 6.25,
+          "ci_low": 2.0,
+          "estimate": 4.166666666666667,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.001466,
+          "ci_low": 0.000677625,
+          "estimate": 0.00105375,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 8.284413738421184,
+          "ci_low": 3.7535082293749533,
+          "estimate": 6.1003688772070745,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_tokens": {
+          "ci_high": 3252.7083333333335,
+          "ci_low": 1051.2083333333333,
+          "estimate": 2095.75,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 0.5,
+          "estimate": 0.7916666666666666,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "logical_probe_allocation": {
+          "ci_high": 22.75,
+          "ci_low": 12.0,
+          "estimate": 17.25,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 0.5,
+          "estimate": 0.7916666666666666,
+          "n_clusters": 4,
+          "n_rows": 12
+        }
+      },
+      "policy": "question_only",
+      "reuse": 2
+    },
+    {
+      "dataset": "SQuALL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 5.625,
+          "ci_low": 1.7916666666666667,
+          "estimate": 3.6666666666666665,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0013354999999999999,
+          "ci_low": 0.0006460104166666667,
+          "estimate": 0.0009675729166666666,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 9.052374671735985,
+          "ci_low": 3.9128972881480877,
+          "estimate": 6.487876300278003,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_tokens": {
+          "ci_high": 2940.4166666666665,
+          "ci_low": 977.8333333333334,
+          "estimate": 1893.6666666666667,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 0.75,
+          "estimate": 0.9166666666666666,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "logical_probe_allocation": {
+          "ci_high": 20.5,
+          "ci_low": 12.0,
+          "estimate": 16.5,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 0.75,
+          "estimate": 0.9166666666666666,
+          "n_clusters": 4,
+          "n_rows": 12
+        }
+      },
+      "policy": "online",
+      "reuse": 2
+    },
+    {
+      "dataset": "SQuALL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 4.916666666666667,
+          "ci_low": 1.9166666666666667,
+          "estimate": 3.3333333333333335,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0012099583333333333,
+          "ci_low": 0.0006251875,
+          "estimate": 0.0008931458333333334,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 7.116730475829779,
+          "ci_low": 3.6795764759081067,
+          "estimate": 5.398153475868942,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_tokens": {
+          "ci_high": 2627.8333333333335,
+          "ci_low": 924.5833333333334,
+          "estimate": 1697.75,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 0.75,
+          "estimate": 0.875,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "logical_probe_allocation": {
+          "ci_high": 14.5,
+          "ci_low": 8.25,
+          "estimate": 11.25,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 0.75,
+          "estimate": 0.875,
+          "n_clusters": 4,
+          "n_rows": 12
+        }
+      },
+      "policy": "hybrid",
+      "reuse": 2
+    },
+    {
+      "dataset": "SQuALL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 1.5,
+          "ci_low": 0.375,
+          "estimate": 0.875,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0002981770833333333,
+          "ci_low": 6.969791666666667e-05,
+          "estimate": 0.00018628125,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 1.6288461518549109,
+          "ci_low": 0.43575800435489026,
+          "estimate": 1.0179161336667069,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_tokens": {
+          "ci_high": 770.9583333333334,
+          "ci_low": 176.5625,
+          "estimate": 457.6875,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.8125,
+          "ci_low": 0.5625,
+          "estimate": 0.7083333333333334,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "logical_probe_allocation": {
+          "ci_high": 11.75,
+          "ci_low": 6.0,
+          "estimate": 8.75,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "tuple_f1": {
+          "ci_high": 0.8125,
+          "ci_low": 0.5625,
+          "estimate": 0.7083333333333334,
+          "n_clusters": 4,
+          "n_rows": 12
+        }
+      },
+      "policy": "offline",
+      "reuse": 4
+    },
+    {
+      "dataset": "SQuALL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 6.208333333333333,
+          "ci_low": 2.0625,
+          "estimate": 4.229166666666667,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0014675677083333333,
+          "ci_low": 0.000668796875,
+          "estimate": 0.0010763645833333335,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 8.248222404705302,
+          "ci_low": 3.6348324688775997,
+          "estimate": 6.149385127040659,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_tokens": {
+          "ci_high": 3255.4791666666665,
+          "ci_low": 1081.5208333333333,
+          "estimate": 2148.5833333333335,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.9375,
+          "ci_low": 0.5833333333333334,
+          "estimate": 0.7708333333333334,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "logical_probe_allocation": {
+          "ci_high": 46.25,
+          "ci_low": 24.0,
+          "estimate": 34.75,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "tuple_f1": {
+          "ci_high": 0.9375,
+          "ci_low": 0.5833333333333334,
+          "estimate": 0.7708333333333334,
+          "n_clusters": 4,
+          "n_rows": 12
+        }
+      },
+      "policy": "question_only",
+      "reuse": 4
+    },
+    {
+      "dataset": "SQuALL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 5.479166666666667,
+          "ci_low": 1.8541666666666667,
+          "estimate": 3.8333333333333335,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0013008802083333334,
+          "ci_low": 0.0006324270833333334,
+          "estimate": 0.000990453125,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 8.44927265885417,
+          "ci_low": 3.816844911433994,
+          "estimate": 6.5292537561648105,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_tokens": {
+          "ci_high": 2820.7916666666665,
+          "ci_low": 979.75,
+          "estimate": 1930.5,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.9583333333333334,
+          "ci_low": 0.75,
+          "estimate": 0.8541666666666666,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "logical_probe_allocation": {
+          "ci_high": 40.25,
+          "ci_low": 24.0,
+          "estimate": 32.25,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "tuple_f1": {
+          "ci_high": 0.9583333333333334,
+          "ci_low": 0.75,
+          "estimate": 0.8541666666666666,
+          "n_clusters": 4,
+          "n_rows": 12
+        }
+      },
+      "policy": "online",
+      "reuse": 4
+    },
+    {
+      "dataset": "SQuALL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 3.6041666666666665,
+          "ci_low": 1.7916666666666667,
+          "estimate": 2.7708333333333335,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0009199791666666666,
+          "ci_low": 0.0005788385416666666,
+          "estimate": 0.0007566614583333333,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 5.828453987882919,
+          "ci_low": 3.4697521943714187,
+          "estimate": 4.693998706646501,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "amortized_tokens": {
+          "ci_high": 1879.6041666666667,
+          "ci_low": 845.7916666666666,
+          "estimate": 1343.4375,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.9583333333333334,
+          "ci_low": 0.7083333333333334,
+          "estimate": 0.8333333333333334,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "logical_probe_allocation": {
+          "ci_high": 20.75,
+          "ci_low": 12.5,
+          "estimate": 16.5,
+          "n_clusters": 4,
+          "n_rows": 12
+        },
+        "tuple_f1": {
+          "ci_high": 0.9583333333333334,
+          "ci_low": 0.7083333333333334,
+          "estimate": 0.8333333333333334,
+          "n_clusters": 4,
+          "n_rows": 12
+        }
+      },
+      "policy": "hybrid",
+      "reuse": 4
+    },
+    {
+      "dataset": "WikiSQL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 3.2,
+          "ci_low": 1.5333333333333334,
+          "estimate": 2.3333333333333335,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0004891666666666667,
+          "ci_low": 0.0002114,
+          "estimate": 0.00035028333333333333,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 3.200119366273672,
+          "ci_low": 1.418784022067363,
+          "estimate": 2.2995015164701424,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_tokens": {
+          "ci_high": 1408.5849999999962,
+          "ci_low": 629.4666666666667,
+          "estimate": 1020.3333333333334,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 0.3333333333333333,
+          "estimate": 0.7333333333333333,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "logical_probe_allocation": {
+          "ci_high": 6.8,
+          "ci_low": 5.2,
+          "estimate": 6.0,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 0.3333333333333333,
+          "estimate": 0.7333333333333333,
+          "n_clusters": 5,
+          "n_rows": 15
+        }
+      },
+      "policy": "offline",
+      "reuse": 1
+    },
+    {
+      "dataset": "WikiSQL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 4.733333333333333,
+          "ci_low": 2.3333333333333335,
+          "estimate": 3.7333333333333334,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0008546166666666666,
+          "ci_low": 0.0004905333333333333,
+          "estimate": 0.0007061,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 5.3299231808128145,
+          "ci_low": 2.9719095279404426,
+          "estimate": 4.385960483541324,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_tokens": {
+          "ci_high": 2010.8,
+          "ci_low": 1030.6666666666667,
+          "estimate": 1601.7333333333333,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 0.7333333333333333,
+          "estimate": 0.8666666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "logical_probe_allocation": {
+          "ci_high": 6.8,
+          "ci_low": 5.2,
+          "estimate": 6.0,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 0.7333333333333333,
+          "estimate": 0.8666666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        }
+      },
+      "policy": "question_only",
+      "reuse": 1
+    },
+    {
+      "dataset": "WikiSQL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 4.666666666666667,
+          "ci_low": 2.3316666666666683,
+          "estimate": 3.6666666666666665,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0008420999999999999,
+          "ci_low": 0.00048786666666666664,
+          "estimate": 0.0007083833333333333,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 8.432812250236747,
+          "ci_low": 3.6876066945318597,
+          "estimate": 6.264863622345729,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_tokens": {
+          "ci_high": 2028.5333333333333,
+          "ci_low": 1029.3333333333333,
+          "estimate": 1624.8666666666666,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 0.3333333333333333,
+          "estimate": 0.7333333333333333,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "logical_probe_allocation": {
+          "ci_high": 6.8,
+          "ci_low": 5.2,
+          "estimate": 6.0,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 0.3333333333333333,
+          "estimate": 0.7333333333333333,
+          "n_clusters": 5,
+          "n_rows": 15
+        }
+      },
+      "policy": "online",
+      "reuse": 1
+    },
+    {
+      "dataset": "WikiSQL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 6.066666666666666,
+          "ci_low": 2.466666666666667,
+          "estimate": 4.266666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0010719833333333333,
+          "ci_low": 0.0005173666666666666,
+          "estimate": 0.0008190333333333333,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 6.951584097440355,
+          "ci_low": 3.5372804447989137,
+          "estimate": 5.566037355959027,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_tokens": {
+          "ci_high": 2621.4666666666667,
+          "ci_low": 1064.4,
+          "estimate": 1852.8,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 1.0,
+          "ci_low": 0.7333333333333333,
+          "estimate": 0.8666666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "logical_probe_allocation": {
+          "ci_high": 6.8,
+          "ci_low": 5.2,
+          "estimate": 6.0,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "tuple_f1": {
+          "ci_high": 1.0,
+          "ci_low": 0.7333333333333333,
+          "estimate": 0.8666666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        }
+      },
+      "policy": "hybrid",
+      "reuse": 1
+    },
+    {
+      "dataset": "WikiSQL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 1.6666666666666667,
+          "ci_low": 0.7666666666666667,
+          "estimate": 1.1666666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.00024458333333333336,
+          "ci_low": 0.00010559666666666676,
+          "estimate": 0.00017514166666666666,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 1.600059683136836,
+          "ci_low": 0.7093920110336815,
+          "estimate": 1.1497507582350712,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_tokens": {
+          "ci_high": 730.0666666666667,
+          "ci_low": 314.73333333333335,
+          "estimate": 510.1666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.9333333333333333,
+          "ci_low": 0.6,
+          "estimate": 0.7666666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "logical_probe_allocation": {
+          "ci_high": 6.8,
+          "ci_low": 5.2,
+          "estimate": 6.0,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "tuple_f1": {
+          "ci_high": 0.9333333333333333,
+          "ci_low": 0.6,
+          "estimate": 0.7666666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        }
+      },
+      "policy": "offline",
+      "reuse": 2
+    },
+    {
+      "dataset": "WikiSQL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 4.733333333333333,
+          "ci_low": 2.8,
+          "estimate": 3.7666666666666666,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0008769583333333333,
+          "ci_low": 0.0005683583333333332,
+          "estimate": 0.0007148166666666666,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 5.353502201173494,
+          "ci_low": 3.404020347263819,
+          "estimate": 4.351098008299596,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_tokens": {
+          "ci_high": 2060.366666666667,
+          "ci_low": 1242.7666666666667,
+          "estimate": 1649.4333333333334,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.9666666666666667,
+          "ci_low": 0.7666666666666667,
+          "estimate": 0.8666666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "logical_probe_allocation": {
+          "ci_high": 12.8,
+          "ci_low": 10.4,
+          "estimate": 11.6,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "tuple_f1": {
+          "ci_high": 0.9666666666666667,
+          "ci_low": 0.7666666666666667,
+          "estimate": 0.8666666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        }
+      },
+      "policy": "question_only",
+      "reuse": 2
+    },
+    {
+      "dataset": "WikiSQL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 4.633333333333334,
+          "ci_low": 3.0,
+          "estimate": 3.8333333333333335,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0008697749999999999,
+          "ci_low": 0.0005944833333333333,
+          "estimate": 0.0007330333333333332,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 6.991598998509774,
+          "ci_low": 4.619847754101889,
+          "estimate": 5.904229531884387,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_tokens": {
+          "ci_high": 2106.0333333333333,
+          "ci_low": 1341.8333333333333,
+          "estimate": 1723.9333333333334,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.9666666666666667,
+          "ci_low": 0.6333333333333333,
+          "estimate": 0.8,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "logical_probe_allocation": {
+          "ci_high": 13.6,
+          "ci_low": 10.4,
+          "estimate": 12.0,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "tuple_f1": {
+          "ci_high": 0.9666666666666667,
+          "ci_low": 0.6333333333333333,
+          "estimate": 0.8,
+          "n_clusters": 5,
+          "n_rows": 15
+        }
+      },
+      "policy": "online",
+      "reuse": 2
+    },
+    {
+      "dataset": "WikiSQL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 4.066666666666666,
+          "ci_low": 2.3666666666666667,
+          "estimate": 3.1666666666666665,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0007618166666666667,
+          "ci_low": 0.0005014916666666666,
+          "estimate": 0.0006269083333333333,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 5.089463597686575,
+          "ci_low": 3.5755217529134824,
+          "estimate": 4.370041548882727,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_tokens": {
+          "ci_high": 1762.3666666666666,
+          "ci_low": 1013.6316666666672,
+          "estimate": 1344.9333333333334,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.9666666666666667,
+          "ci_low": 0.7666666666666667,
+          "estimate": 0.8666666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "logical_probe_allocation": {
+          "ci_high": 8.8,
+          "ci_low": 7.2,
+          "estimate": 8.0,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "tuple_f1": {
+          "ci_high": 0.9666666666666667,
+          "ci_low": 0.7666666666666667,
+          "estimate": 0.8666666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        }
+      },
+      "policy": "hybrid",
+      "reuse": 2
+    },
+    {
+      "dataset": "WikiSQL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 0.8,
+          "ci_low": 0.38333333333333336,
+          "estimate": 0.5833333333333334,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.00012377083333333332,
+          "ci_low": 5.285e-05,
+          "estimate": 8.757083333333333e-05,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 0.800029841568418,
+          "ci_low": 0.3546960055168408,
+          "estimate": 0.5748753791175356,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_tokens": {
+          "ci_high": 365.03333333333336,
+          "ci_low": 157.36666666666667,
+          "estimate": 255.08333333333334,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.9166666666666666,
+          "ci_low": 0.6833333333333333,
+          "estimate": 0.8,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "logical_probe_allocation": {
+          "ci_high": 6.8,
+          "ci_low": 5.2,
+          "estimate": 6.0,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "tuple_f1": {
+          "ci_high": 0.9166666666666666,
+          "ci_low": 0.6833333333333333,
+          "estimate": 0.8,
+          "n_clusters": 5,
+          "n_rows": 15
+        }
+      },
+      "policy": "offline",
+      "reuse": 4
+    },
+    {
+      "dataset": "WikiSQL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 5.1,
+          "ci_low": 2.6666666666666665,
+          "estimate": 3.8833333333333333,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0009058999999999998,
+          "ci_low": 0.00054765,
+          "estimate": 0.000726775,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 5.603953979713454,
+          "ci_low": 3.248638960479487,
+          "estimate": 4.426296470096471,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_tokens": {
+          "ci_high": 2176.0,
+          "ci_low": 1152.9666666666667,
+          "estimate": 1664.4833333333333,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.95,
+          "ci_low": 0.7166666666666667,
+          "estimate": 0.8333333333333334,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "logical_probe_allocation": {
+          "ci_high": 26.4,
+          "ci_low": 20.8,
+          "estimate": 23.6,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "tuple_f1": {
+          "ci_high": 0.95,
+          "ci_low": 0.7166666666666667,
+          "estimate": 0.8333333333333334,
+          "n_clusters": 5,
+          "n_rows": 15
+        }
+      },
+      "policy": "question_only",
+      "reuse": 4
+    },
+    {
+      "dataset": "WikiSQL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 5.033333333333333,
+          "ci_low": 2.8,
+          "estimate": 3.9166666666666665,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0009179583333333332,
+          "ci_low": 0.0005687166666666667,
+          "estimate": 0.0007433374999999999,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 7.854044488133028,
+          "ci_low": 4.485788400601208,
+          "estimate": 6.238256828400578,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_tokens": {
+          "ci_high": 2244.0666666666666,
+          "ci_low": 1212.2666666666667,
+          "estimate": 1728.1666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.95,
+          "ci_low": 0.6833333333333333,
+          "estimate": 0.8166666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "logical_probe_allocation": {
+          "ci_high": 27.2,
+          "ci_low": 20.8,
+          "estimate": 24.0,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "tuple_f1": {
+          "ci_high": 0.95,
+          "ci_low": 0.6833333333333333,
+          "estimate": 0.8166666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        }
+      },
+      "policy": "online",
+      "reuse": 4
+    },
+    {
+      "dataset": "WikiSQL",
+      "metrics": {
+        "amortized_calls": {
+          "ci_high": 3.3666666666666667,
+          "ci_low": 2.1666666666666665,
+          "estimate": 2.716666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_cost_usd": {
+          "ci_high": 0.0006265375,
+          "ci_low": 0.0004622,
+          "estimate": 0.000542325,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_latency_seconds": {
+          "ci_high": 4.728792584261585,
+          "ci_low": 3.269790038188997,
+          "estimate": 3.947653936208614,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "amortized_tokens": {
+          "ci_high": 1378.1166666666666,
+          "ci_low": 911.7,
+          "estimate": 1111.4833333333333,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "exact_answer_accuracy": {
+          "ci_high": 0.9666666666666667,
+          "ci_low": 0.7666666666666667,
+          "estimate": 0.8666666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "logical_probe_allocation": {
+          "ci_high": 12.8,
+          "ci_low": 11.2,
+          "estimate": 12.0,
+          "n_clusters": 5,
+          "n_rows": 15
+        },
+        "tuple_f1": {
+          "ci_high": 0.9666666666666667,
+          "ci_low": 0.7666666666666667,
+          "estimate": 0.8666666666666667,
+          "n_clusters": 5,
+          "n_rows": 15
+        }
+      },
+      "policy": "hybrid",
+      "reuse": 4
+    }
+  ],
+  "schema_version": 1,
+  "secondary_rq": "RQ4",
+  "status": "complete"
+}

@@ -1,0 +1,158 @@
+% Original appendix excerpts for reference. Uses manuscript macros.
+
+% A.7
+\subsection{Resulting Benchmark and Error Populations}
+
+The construction pool contains 1,800 mixed \chg{question--seed} instances\chg{.} Before the final evaluation, we exclude any question whose table or database was used during \chg{benchmark development.}
+
+This removes 228 instances and leaves 1,572 mixed and 9,888 matched single-error instances. The mixed suite contains 585 distinct question identifiers across 249 physical-source clusters; 1,554 instances contain a
+corruption and 18 are clean controls (Table~\ref{tab:density_stats}).
+
+\begin{table*}[!tp]
+\centering
+\scriptsize
+\begin{tabular}{lrrrr}
+\toprule
+Source & Construction & Evaluation & Corrupted evaluation & Clean controls \\
+\midrule
+MMQA    & 450 & 423 & 409 & 14 \\
+WikiSQL & 450 & 393 & 393 & 0 \\
+SQuALL  & 450 & 384 & 380 & 4 \\
+BIRD    & 450 & 372 & 372 & 0 \\
+\midrule
+Total   & 1,800 & 1,572 & 1,554 & 18 \\
+\bottomrule
+\end{tabular}
+\caption{Mixed-suite populations across all three seeds. Each count is a question-seed instance.}
+\label{tab:density_stats}
+\end{table*}
+
+% C.4
+\subsection{Single-error results}
+\label{app:rq1_single_details}
+
+\chg{Of the 9,888 single-error question--seed instances, 6,134 contain at least one injected error. We exclude the 3,754 clean controls and retain corrupted instances even when the answer is unchanged. All five policies use GPT-5.4-mini detectors and oracle repair. Each policy selects checks without knowing which error type was injected. Hybrid defers repair until both branches finish detection (App.~\ref{app:hybrid_policy}).}
+
+\begin{table*}[!tp]
+\centering\footnotesize
+\setlength{\tabcolsep}{2pt}
+\resizebox{\textwidth}{!}{\begin{tabular}{@{}lcccccc@{}}
+\toprule
+Error type & No repair & Offline & Question-only & Online & \chg{Batch} & Hybrid \\
+\midrule
+Missing & 0.866 \chg{[0.838, 0.890]} & \chg{0.885 [0.859, 0.907]} & \chg{0.942 [0.925, 0.958]} & \chg{0.953 [0.938, 0.967]} & \chg{0.956 [0.940, 0.971]} & \chg{0.885 [0.858, 0.907]} \\
+Typographical & 0.881 \chg{[0.853, 0.909]} & \chg{0.919 [0.897, 0.940]} & \chg{0.960 [0.945, 0.973]} & \chg{0.952 [0.937, 0.967]} & \chg{0.952 [0.938, 0.967]} & \chg{0.921 [0.900, 0.942]} \\
+Format/syntax & 0.980 [0.969, 0.989] & \chg{0.981 [0.970, 0.990]} & \chg{0.984 [0.973, 0.992]} & \chg{0.983 [0.973, 0.991]} & \chg{0.983 [0.973, 0.991]} & \chg{0.981 [0.970, 0.990]} \\
+Misfielded & 0.856 [0.826, 0.881] & \chg{0.880 [0.850, 0.903]} & \chg{0.932 [0.906, 0.953]} & \chg{0.945 [0.929, 0.962]} & \chg{0.949 [0.932, 0.965]} & \chg{0.880 [0.850, 0.903]} \\
+Synonym & 0.654 \chg{[0.577, 0.724]} & \chg{0.689 [0.623, 0.747]} & \chg{0.828 [0.779, 0.872]} & \chg{0.780 [0.725, 0.832]} & \chg{0.775 [0.717, 0.828]} & \chg{0.805 [0.749, 0.854]} \\
+Abbreviation & 0.698 \chg{[0.628, 0.762]} & \chg{0.759 [0.696, 0.814]} & \chg{0.829 [0.766, 0.882]} & \chg{0.813 [0.748, 0.869]} & \chg{0.813 [0.749, 0.869]} & \chg{0.839 [0.778, 0.889]} \\
+Embedded & 0.894 \chg{[0.873, 0.916]} & \chg{0.916 [0.896, 0.936]} & \chg{0.937 [0.919, 0.955]} & \chg{0.943 [0.927, 0.959]} & \chg{0.944 [0.928, 0.960]} & \chg{0.946 [0.930, 0.961]} \\
+\midrule
+\chg{All types} & \chg{0.846 [0.831, 0.859]} & \chg{0.872 [0.858, 0.884]} & \chg{0.926 [0.912, 0.938]} & \chg{0.923 [0.912, 0.934]} & \chg{0.924 [0.913, 0.936]} & \chg{0.897 [0.884, 0.907]} \\
+\bottomrule
+\end{tabular}}
+\caption{Single-error answer F1 at the default budget. Values are unweighted means over applicable datasets, with 95\% source-cluster bootstrap intervals.}
+\label{tab:rq1_single_answer_f1}
+\end{table*}
+
+\chg{Batch achieves higher answer F1 than Question-only on missing values (0.956 vs.\ 0.942), while Question-only performs better on synonyms (0.828 vs.\ 0.775) (Table~\ref{tab:rq1_single_answer_f1}).}
+
+% D.2
+\chg{We also cap tokens without limiting the number of actions (Table~\ref{tab:matched_caps}). We select 20 questions per dataset across sources and retain all available seeds, giving 224 question--seed instances from 66 sources. The cap includes schema linking and detection.}
+
+\begin{table*}[!t]
+\centering
+\begingroup\editcolor\small
+\setlength{\tabcolsep}{3.2pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrr rrr rrr@{}}
+\toprule
+& \multicolumn{3}{c}{4,000 tokens} & \multicolumn{3}{c}{8,000 tokens} & \multicolumn{3}{c}{16,000 tokens}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}\cmidrule(l){8-10}
+Policy & Checks & Tokens & Acc. & Checks & Tokens & Acc. & Checks & Tokens & Acc. \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{GPT-5.4-mini detectors}}\\
+Offline & 1.96 & 3 & 47.6 & 17.84 & 2,550 & 60.7 & 30.22 & 5,942 & 67.9 \\
+Question-only & 0.00 & 10 & 46.4 & 10.81 & 2,446 & 66.4 & 15.53 & 4,279 & 72.3 \\
+Online & 0.00 & 10 & 46.4 & 10.65 & 2,334 & 67.0 & 13.62 & 3,662 & 78.3 \\
+\midrule
+\multicolumn{10}{@{}l}{\emph{GPT-5-mini detectors}}\\
+Offline & 1.96 & 3 & 47.6 & 17.56 & 2,573 & 59.4 & 29.93 & 6,034 & 66.2 \\
+Question-only & 0.00 & 10 & 46.4 & 10.89 & 2,469 & 66.9 & 15.50 & 4,314 & 72.8 \\
+Batch & 0.00 & 10 & 46.4 & 10.65 & 2,380 & 69.9 & 13.72 & 3,720 & 81.2 \\
+Hybrid & 0.07 & 10 & 46.4 & 7.91 & 1,398 & 51.3 & 20.13 & 4,711 & 64.2 \\
+\bottomrule
+\end{tabular*}
+\endgroup
+\caption{\chg{Mean completed detection actions, tokens used and answer accuracy (\%) under token budgets with reference plans and oracle repair. Both panels use the same 224 instances. Online repairs after each action and Batch repairs after detection.}}
+\label{tab:matched_caps}
+\end{table*}
+
+
+\chg{Before each model call, we reserve one token per input byte, 1,024 tokens for message overhead and 2,048 for the response. We charge only the tokens used. If the next call does not fit, we stop and discard findings from the unfinished check. Completed checks count as actions even when deterministic rules resolve them without a model call.}
+
+\chg{At 4,000 tokens, this conservative estimate blocks schema linking on 219 of 224 instances. Neither Question-only nor Online completes a check. Offline requires no linking. At 16,000 tokens, Online completes fewer actions than either baseline but achieves the highest answer accuracy with GPT-5.4-mini detectors.}
+
+\chg{The GPT-5-mini comparison includes Hybrid (App.~\ref{app:hybrid_policy}). After linking, Hybrid allocates 75\% of the remaining tokens to Offline and the rest to Online. Offline repairs first, then Online interleaves detection and repair.}
+
+% D.6
+\subsection{Hybrid budget allocation}\label{app:hybrid_allocation}
+
+We next examine how Hybrid should divide its detection budget between its two branches. \chg{We use GPT-5-mini detectors for this comparison.} A syntactic share of 0 assigns the entire budget to the Online branch \chg{for semantic and embedded-value errors}, while a share of 1 assigns the entire budget to the syntactic Offline branch.
+
+The highest observed accuracy \chg{in Table~\ref{tab:e4_hybrid_alpha}} occurs at a syntactic share of 0.75 when errors are syntactic-heavy, compared with 0.5 when semantic errors are more common.
+
+\begin{table*}[!tp]
+\centering
+\footnotesize
+
+\begin{tabular}{r rr rr}
+\toprule
+& \multicolumn{2}{c}{Syntactic-heavy} & \multicolumn{2}{c}{Semantic-enriched} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}
+Syntactic share & Answer acc. & USD / 1k & Answer acc. & USD / 1k \\
+\midrule
+0 & 0.683 & 0.664 & 0.582 & 0.651 \\
+0.25 & 0.704 & 0.978 & 0.600 & 0.966 \\
+0.5 & 0.722 & 1.298 & 0.610 & 1.295 \\
+0.75 & 0.732 & 1.521 & 0.577 & 1.511 \\
+1 & 0.730 & 1.704 & 0.526 & 1.688 \\
+\bottomrule
+\end{tabular}
+\caption{Hybrid answer accuracy and cost for different syntactic budget shares.}
+\label{tab:e4_hybrid_alpha}
+\end{table*}
+
+Hybrid's best budget split depends on the types of errors in the data and should be estimated from a small local sample.
+
+% F.2
+\subsection{Deployment decision framework}
+\label{app:deployment}
+\label{sec:rq4}
+
+Given normalized budget $B/C$, expected questions per source $A$, and a target exact accuracy $\tau$, a local audit  estimates the accuracy and amortized cost of each policy and selects the least expensive policy that meets $\tau$. If no policy meets the target, we do not make a recommendation. If no target is provided, we return the measured accuracy-cost Pareto set.
+
+We next test whether this procedure generalizes to new databases. We freeze the \chg{selection rule} after auditing 180 \chg{question--seed} instances and evaluate it, without refitting, on 720 instances from held-out WikiSQL and SQuALL physical sources corrupted using our {\benchmarkname} framework. \chg{Each dataset contributes 30 audit and 120 test sources, with one question and three seeds per source. We weight both datasets equally, select one policy for both and divide Offline's cost by $A$ to model reuse.}
+
+Combining $B/C\in\{0.5,1,2\}$, $A\in\{1,4,16\}$, and 21 values of $\tau$ \chg{from 0 to 1 in steps of 0.05} gives 189 deployment decisions. The selector makes 141 recommendations and withholds 48 when no policy reaches the requested target. \chg{In these 48 settings, all three policies also fall short on the held-out data.}
+
+\begin{table}[!htbp]
+\centering\begingroup\editcolor\small
+\setlength{\tabcolsep}{3pt}
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+\toprule
+Policy choice & Targets met & USD/1k \\
+\midrule
+Always Offline & 99/141 & 1.76 \\
+Always Question-only & 120/141 & 3.30 \\
+Always Online & 126/141 & 2.72 \\
+\midrule
+Audit rule & 116/141 & 1.62 \\
+\bottomrule
+\end{tabular*}\endgroup
+\caption{\chg{Targets met and mean cost per 1,000 questions, weighting the 141 settings with a recommendation equally.}}
+\label{tab:deployment}
+\end{table}
+
+\chg{On held-out sources, the rule selects the least \mbox{expensive} policy meeting the target in 116 of 141 settings (Table~\ref{tab:deployment}). It costs 40.6\% less on average than always using Online. In 10 settings, it selects Offline and misses a target that Online meets. No policy meets the target in the remaining 15 settings.}
+
+The target is met in all WikiSQL cases and \chg{56.0\% (79/141)} of SQuALL cases. \chg{Meeting an average accuracy target therefore does not guarantee meeting it on each dataset.}

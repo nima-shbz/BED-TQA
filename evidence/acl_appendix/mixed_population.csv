@@ -1,0 +1,6 @@
+dataset,construction,evaluation,corrupted,clean_controls,excluded
+MMQA,450,423,409,14,27
+WikiSQL,450,393,393,0,57
+SQuALL,450,384,380,4,66
+BIRD,450,372,372,0,78
+Total,1800,1572,1554,18,228

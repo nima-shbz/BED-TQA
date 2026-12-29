@@ -1,0 +1,9 @@
+error_mix,marker,overlap,fixed_pct,once_pct,updated_pct,change_pp,once_detection_tokens,updated_detection_tokens
+missing,NULL,None,42.9,96.9,96.9,0.0,2682,2633
+missing,NULL,Full,42.9,44.8,78.0,+33.2,2714,2718
+missing,Text marker,None,41.5,41.1,41.1,0.0,2648,2649
+missing,Text marker,Full,40.4,41.4,40.4,-1.0,2749,2707
+mixed,NULL,None,48.3,87.3,91.6,+4.3,3478,3489
+mixed,NULL,Full,48.3,49.3,79.0,+29.7,3602,3621
+mixed,Text marker,None,45.9,47.0,47.0,0.0,3519,3504
+mixed,Text marker,Full,45.4,46.4,45.4,-1.0,3593,3555

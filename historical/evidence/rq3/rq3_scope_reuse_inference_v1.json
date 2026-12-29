@@ -1,0 +1,189 @@
+{
+  "derived_workload_count": 37287,
+  "exact_footprint_matched_overlap_pairs": 42,
+  "footprint_thresholds": {
+    "BIRD:1": {
+      "q1": 0.06060606060606061,
+      "q2": 0.10204081632653061
+    },
+    "BIRD:14": {
+      "q1": 0.059340659340659345,
+      "q2": 0.07142857142857142
+    },
+    "BIRD:2": {
+      "q1": 0.061224489795918366,
+      "q2": 0.09230769230769231
+    },
+    "BIRD:4": {
+      "q1": 0.06153846153846154,
+      "q2": 0.09693877551020408
+    },
+    "BIRD:8": {
+      "q1": 0.06439393939393939,
+      "q2": 0.0946969696969697
+    },
+    "SQuALL:1": {
+      "q1": 0.23076923076923078,
+      "q2": 0.3333333333333333
+    },
+    "SQuALL:2": {
+      "q1": 0.25,
+      "q2": 0.375
+    },
+    "SQuALL:4": {
+      "q1": 0.28125,
+      "q2": 0.3611111111111111
+    },
+    "WikiSQL:1": {
+      "q1": 0.2857142857142857,
+      "q2": 0.4
+    },
+    "WikiSQL:2": {
+      "q1": 0.2857142857142857,
+      "q2": 0.4
+    },
+    "WikiSQL:4": {
+      "q1": 0.2857142857142857,
+      "q2": 0.4
+    }
+  },
+  "interaction_with_each_doubling_of_reuse": {
+    "footprint_accuracy": {
+      "ci_high": 0.053708508282567125,
+      "ci_low": -0.03126979484790424,
+      "coefficient": "footprint_x_log2_reuse",
+      "estimate": 0.013665381106981596,
+      "interpretation": "observational weighted association; physical-source cluster bootstrap",
+      "n_derived_workloads": 37053,
+      "n_physical_sources": 12,
+      "outcome": "accuracy_gap"
+    },
+    "footprint_cost": {
+      "ci_high": -0.1293825057452631,
+      "ci_low": -1.0387338961792296,
+      "coefficient": "footprint_x_log2_reuse",
+      "estimate": -0.723763880287844,
+      "interpretation": "observational weighted association; physical-source cluster bootstrap",
+      "n_derived_workloads": 37053,
+      "n_physical_sources": 12,
+      "outcome": "cost_gap_per_1000_usd"
+    }
+  },
+  "interpretation": {
+    "footprint_reuse": "Derived workload analysis of completed per-question trials; uncertainty clusters by physical source.",
+    "mechanical_limit": "The evaluated Online implementation does not cache across question contexts; overlap cannot be claimed as a caching benefit.",
+    "overlap": "Observational association, not a randomized scope-overlap intervention."
+  },
+  "logged_online_cache_hits": 651,
+  "manuscript_operating_points": {
+    "bird_A8_largest_footprint": {
+      "accuracy_gap_ci_high": 0.4583333333333333,
+      "accuracy_gap_ci_low": 0.375,
+      "accuracy_gap_estimate": 0.4166666666666667,
+      "cost_gap_per_1000_usd_ci_high": 2.358058333333333,
+      "cost_gap_per_1000_usd_ci_low": 1.6518791666666666,
+      "cost_gap_per_1000_usd_estimate": 2.0744340277777775,
+      "dataset": "BIRD",
+      "mean_query_footprint_ci_high": 0.1377551020408163,
+      "mean_query_footprint_ci_low": 0.0826923076923077,
+      "mean_query_footprint_estimate": 0.1088360052645767,
+      "n_physical_sources": 3,
+      "n_source_seed_cells": 9,
+      "online_jointly_better_ci_high": 0.0,
+      "online_jointly_better_ci_low": 0.0,
+      "online_jointly_better_estimate": 0.0,
+      "profile": "large",
+      "reuse": 8,
+      "union_footprint_ci_high": 0.48979591836734687,
+      "union_footprint_ci_low": 0.36363636363636365,
+      "union_footprint_estimate": 0.4331953760525189
+    },
+    "bird_A8_smallest_footprint": {
+      "accuracy_gap_ci_high": 0.4166666666666667,
+      "accuracy_gap_ci_low": 0.08333333333333333,
+      "accuracy_gap_estimate": 0.19444444444444445,
+      "cost_gap_per_1000_usd_ci_high": 1.9562291666666662,
+      "cost_gap_per_1000_usd_ci_low": -0.5877229166666668,
+      "cost_gap_per_1000_usd_estimate": 0.5283611111111111,
+      "dataset": "BIRD",
+      "mean_query_footprint_ci_high": 0.08418367346938775,
+      "mean_query_footprint_ci_low": 0.0303030303030303,
+      "mean_query_footprint_estimate": 0.050341721770293196,
+      "n_physical_sources": 3,
+      "n_source_seed_cells": 9,
+      "online_jointly_better_ci_high": 0.6666666666666666,
+      "online_jointly_better_ci_low": 0.0,
+      "online_jointly_better_estimate": 0.2222222222222222,
+      "profile": "small",
+      "reuse": 8,
+      "union_footprint_ci_high": 0.3469387755102041,
+      "union_footprint_ci_low": 0.18181818181818182,
+      "union_footprint_estimate": 0.24804719090433375
+    },
+    "exact_footprint_matched_overlap_A2_macro": {
+      "concentrated_minus_dispersed_accuracy_gap_ci_high": 0.22916666666666666,
+      "concentrated_minus_dispersed_accuracy_gap_ci_low": -0.125,
+      "concentrated_minus_dispersed_accuracy_gap_estimate": 0.0625,
+      "concentrated_minus_dispersed_cost_gap_per_1000_usd_ci_high": 0.04946432291666662,
+      "concentrated_minus_dispersed_cost_gap_per_1000_usd_ci_low": -0.006695338541666605,
+      "concentrated_minus_dispersed_cost_gap_per_1000_usd_estimate": 0.02120729166666671,
+      "dataset": "Macro",
+      "n_physical_sources": 8,
+      "n_source_seed_pairs": 24,
+      "overlap_spread_ci_high": 0.8958333333333334,
+      "overlap_spread_ci_low": 0.5208333333333334,
+      "overlap_spread_estimate": 0.7083333333333334,
+      "reuse": 2
+    }
+  },
+  "physical_source_clusters": 12,
+  "primary_associations_at_A_2": {
+    "footprint_per_0_1_accuracy_gap": {
+      "ci_high": 0.1125691990094751,
+      "ci_low": -0.13456333716616833,
+      "coefficient": "footprint_per_0.1",
+      "estimate": -0.02582219449071665,
+      "interpretation": "observational weighted association; physical-source cluster bootstrap",
+      "n_derived_workloads": 37053,
+      "n_physical_sources": 12,
+      "outcome": "accuracy_gap"
+    },
+    "footprint_per_0_1_cost_gap_usd_per_1000": {
+      "ci_high": 1.8276055644602733,
+      "ci_low": -0.03926992218513544,
+      "coefficient": "footprint_per_0.1",
+      "estimate": 0.531346368232776,
+      "interpretation": "observational weighted association; physical-source cluster bootstrap",
+      "n_derived_workloads": 37053,
+      "n_physical_sources": 12,
+      "outcome": "cost_gap_per_1000_usd"
+    },
+    "overlap_per_0_1_accuracy_gap": {
+      "ci_high": 0.0071853419283842025,
+      "ci_low": -0.03828604611575444,
+      "coefficient": "overlap_per_0.1",
+      "estimate": -0.015181468011318946,
+      "interpretation": "observational weighted association; physical-source cluster bootstrap",
+      "n_derived_workloads": 37053,
+      "n_physical_sources": 12,
+      "outcome": "accuracy_gap"
+    },
+    "overlap_per_0_1_cost_gap_usd_per_1000": {
+      "ci_high": 0.14449483868716248,
+      "ci_low": -0.011455788004998675,
+      "coefficient": "overlap_per_0.1",
+      "estimate": 0.04037949614794981,
+      "interpretation": "observational weighted association; physical-source cluster bootstrap",
+      "n_derived_workloads": 37053,
+      "n_physical_sources": 12,
+      "outcome": "cost_gap_per_1000_usd"
+    }
+  },
+  "provider_calls_made": 0,
+  "raw_results_modified": false,
+  "schema_version": 1,
+  "source_seed_cells": 36,
+  "status": "complete_and_validated",
+  "unresolved_reference_plan_scope_rows": 3,
+  "within_corrected_workload_cache_hits": 0
+}

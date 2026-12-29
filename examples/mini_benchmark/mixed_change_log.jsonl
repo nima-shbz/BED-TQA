@@ -1,0 +1,1 @@
+{"suite_id":"synthetic-mixed-seed1701","operation_id":"op-typo-1","entry_id":"synthetic-example-1","table":"customers","column":"city","row":1,"error_type":"typographical_corruption","clean_value":"Seattle","corrupted_value":"Seatle","scope":"answer_supporting","dependency_role":"output","generator_id":"documented_synthetic_example_v1"}

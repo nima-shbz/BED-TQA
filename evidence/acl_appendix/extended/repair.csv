@@ -1,0 +1,13 @@
+policy,plan,BIRD_pct,MMQA_pct,SQuALL_pct,WikiSQL_pct
+Offline,reference,53.3,56.7,53.3,50.0
+Offline,generated,23.3,26.7,43.3,46.7
+Question-only,reference,53.3,53.3,53.3,66.7
+Question-only,generated,20.0,26.7,40.0,63.3
+Online,reference,46.7,53.3,53.3,60.0
+Online,generated,20.0,30.0,50.0,60.0
+Random,reference,48.7,58.7,53.3,66.7
+Random,generated,19.3,32.0,47.3,59.3
+Learned (detector only),reference,50.0,60.0,50.0,73.3
+Learned (detector only),generated,20.0,30.0,50.0,66.7
+Learned (all features),reference,53.3,60.0,53.3,66.7
+Learned (all features),generated,16.7,30.0,50.0,66.7

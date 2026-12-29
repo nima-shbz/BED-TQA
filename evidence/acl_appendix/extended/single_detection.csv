@@ -1,0 +1,81 @@
+scope,type,instances,policy,precision,recall,f1
+table,Missing,1178,Offline,0.456,0.278,0.304
+table,Missing,1178,Question-only,0.473,0.205,0.258
+table,Missing,1178,Online,0.449,0.162,0.211
+table,Missing,1178,Batch,0.484,0.200,0.255
+table,Missing,1178,Hybrid,0.436,0.260,0.286
+table,Typographical,1098,Offline,0.463,0.314,0.345
+table,Typographical,1098,Question-only,0.419,0.255,0.290
+table,Typographical,1098,Online,0.265,0.131,0.155
+table,Typographical,1098,Batch,0.352,0.191,0.226
+table,Typographical,1098,Hybrid,0.447,0.298,0.329
+table,Format/syntax,1119,Offline,0.174,0.054,0.074
+table,Format/syntax,1119,Question-only,0.348,0.130,0.172
+table,Format/syntax,1119,Online,0.386,0.151,0.197
+table,Format/syntax,1119,Batch,0.427,0.180,0.232
+table,Format/syntax,1119,Hybrid,0.168,0.048,0.068
+table,Misfielded,806,Offline,0.354,0.197,0.230
+table,Misfielded,806,Question-only,0.360,0.152,0.191
+table,Misfielded,806,Online,0.228,0.069,0.094
+table,Misfielded,806,Batch,0.325,0.117,0.154
+table,Misfielded,806,Hybrid,0.347,0.194,0.223
+table,Synonym,571,Offline,0.101,0.060,0.062
+table,Synonym,571,Question-only,0.348,0.324,0.310
+table,Synonym,571,Online,0.225,0.201,0.195
+table,Synonym,571,Batch,0.259,0.230,0.224
+table,Synonym,571,Hybrid,0.270,0.235,0.230
+table,Abbreviation,555,Offline,0.128,0.064,0.073
+table,Abbreviation,555,Question-only,0.381,0.235,0.262
+table,Abbreviation,555,Online,0.202,0.153,0.162
+table,Abbreviation,555,Batch,0.292,0.196,0.211
+table,Abbreviation,555,Hybrid,0.325,0.214,0.232
+table,Embedded,807,Offline,0.128,0.061,0.074
+table,Embedded,807,Question-only,0.186,0.076,0.097
+table,Embedded,807,Online,0.138,0.055,0.070
+table,Embedded,807,Batch,0.185,0.076,0.097
+table,Embedded,807,Hybrid,0.186,0.078,0.099
+table,All types,6134,Offline,0.305,0.168,0.191
+table,All types,6134,Question-only,0.393,0.191,0.228
+table,All types,6134,Online,0.318,0.133,0.163
+table,All types,6134,Batch,0.378,0.172,0.210
+table,All types,6134,Hybrid,0.339,0.193,0.217
+answer_supporting,Missing,1178,Offline,0.224,0.158,0.168
+answer_supporting,Missing,1178,Question-only,0.394,0.320,0.333
+answer_supporting,Missing,1178,Online,0.449,0.395,0.399
+answer_supporting,Missing,1178,Batch,0.459,0.430,0.422
+answer_supporting,Missing,1178,Hybrid,0.208,0.146,0.155
+answer_supporting,Typographical,1098,Offline,0.172,0.158,0.159
+answer_supporting,Typographical,1098,Question-only,0.313,0.298,0.294
+answer_supporting,Typographical,1098,Online,0.265,0.235,0.238
+answer_supporting,Typographical,1098,Batch,0.286,0.277,0.273
+answer_supporting,Typographical,1098,Hybrid,0.170,0.157,0.157
+answer_supporting,Format/syntax,1119,Offline,0.055,0.029,0.036
+answer_supporting,Format/syntax,1119,Question-only,0.231,0.183,0.198
+answer_supporting,Format/syntax,1119,Online,0.386,0.354,0.364
+answer_supporting,Format/syntax,1119,Batch,0.397,0.372,0.380
+answer_supporting,Format/syntax,1119,Hybrid,0.052,0.027,0.034
+answer_supporting,Misfielded,806,Offline,0.133,0.113,0.111
+answer_supporting,Misfielded,806,Question-only,0.286,0.251,0.243
+answer_supporting,Misfielded,806,Online,0.229,0.205,0.193
+answer_supporting,Misfielded,806,Batch,0.285,0.280,0.260
+answer_supporting,Misfielded,806,Hybrid,0.128,0.111,0.109
+answer_supporting,Synonym,571,Offline,0.049,0.053,0.051
+answer_supporting,Synonym,571,Question-only,0.354,0.358,0.349
+answer_supporting,Synonym,571,Online,0.225,0.227,0.220
+answer_supporting,Synonym,571,Batch,0.254,0.257,0.249
+answer_supporting,Synonym,571,Hybrid,0.265,0.268,0.259
+answer_supporting,Abbreviation,555,Offline,0.078,0.073,0.074
+answer_supporting,Abbreviation,555,Question-only,0.284,0.277,0.278
+answer_supporting,Abbreviation,555,Online,0.202,0.196,0.197
+answer_supporting,Abbreviation,555,Batch,0.236,0.229,0.230
+answer_supporting,Abbreviation,555,Hybrid,0.263,0.256,0.257
+answer_supporting,Embedded,807,Offline,0.030,0.026,0.027
+answer_supporting,Embedded,807,Question-only,0.118,0.097,0.102
+answer_supporting,Embedded,807,Online,0.138,0.109,0.116
+answer_supporting,Embedded,807,Batch,0.169,0.139,0.147
+answer_supporting,Embedded,807,Hybrid,0.172,0.142,0.150
+answer_supporting,All types,6134,Offline,0.127,0.096,0.101
+answer_supporting,All types,6134,Question-only,0.312,0.268,0.274
+answer_supporting,All types,6134,Online,0.318,0.281,0.284
+answer_supporting,All types,6134,Batch,0.343,0.321,0.319
+answer_supporting,All types,6134,Hybrid,0.177,0.144,0.149
