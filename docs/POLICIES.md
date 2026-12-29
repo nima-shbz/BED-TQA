@@ -5,8 +5,8 @@
 A probe is one detector applied to one target column of one physical database.
 All policies use the same seven-detector bank and the same total probe budget.
 Inapplicable detector-column pairs do not consume budget. Columns longer than
-200 rows are processed in independent chunks but remain one logical probe;
-token and monetary cost sum over all resulting model calls.
+200 rows are processed in independent chunks but remain one logical probe.
+Token and monetary cost sum over all resulting model calls.
 
 The study default budget equals the number of columns in the physical database
 associated with a question. Oracle repair restores each genuinely corrupted
@@ -38,10 +38,6 @@ To change the order, pass `priority_fn` to `OnlinePolicy.run`. It receives the p
 
 Use `dynamic.run_stream` with a fresh `StatefulBank` for each independent stream. Supply clean tables, ordered queries, atomic corruption operations and one schema-link result per query. The three schedules are `spread`, `early` and `late`. Incremental Offline refreshes tables affected by updates. Online with reuse carries repairs forward and checks for identical source, table contents, column, detector and settings. Semantic checks additionally require the same context. A valid cache hit consumes one action and incurs no fresh detector tokens.
 
-## Earlier variants
-
-Hybrid is retained for earlier comparisons. The default experiment runner compares Offline, Question-only and Online.
-
 ## Context boundary
 
 Context is policy-specific, not a fixed property of a detector. Missing,
@@ -51,5 +47,37 @@ prompts run in data-only mode unless the policy supplies a question mention or
 linked plan literal as comparison evidence. Such an anchor is evidence, not an
 automatic canonical value.
 
-The implementation is centered in `policies.py`, `policy_types.py`,
-`detector_bank.py`, `detector_agents.py`, and `plan_scope.py`.
+## Use a local detector
+
+The [spelling example](../examples/quickstart.py) implements the two methods that a detector bank needs.
+
+- `applicability(entry, table, column, detector)` returns an eligibility flag and a reason.
+- `run_probe(entry, candidate)` returns a `ProbeRecord` containing the status and the cells flagged by the check.
+
+Pass the bank to `OnlinePolicy` and supply a repair callback. The callback receives the working copy and the flagged cell coordinates. It edits those cells in place. Inspect the final data through `result.state` and the checks through `result.records`. See [the policy types](../src/tqa_experiments/policy_types.py) for the record fields.
+
+## Model settings
+
+| Component | Study setting |
+| --- | --- |
+| Primary detection | `gpt-5.4-mini-2026-03-17`, seed 42, reasoning disabled, temperature omitted, up to 2,048 completion tokens |
+| Embeddings where required | `text-embedding-3-small` |
+| Schema linking and plan generation | Recorded GPT-5-mini outputs reused across the comparisons |
+| LLM-based repair | `gpt-5.4-mini-2026-03-17`, seed 42, low reasoning, up to 4,096 output tokens, confidence threshold 0.9 and one retry for invalid or missing decisions |
+| Additional detector comparison | `gemini-3.8-flash` with the same reference plans and frozen links |
+| Ranker training and offline replay | Recorded GPT-5-mini actions with one dataset held out at a time |
+
+The [study configuration](../experiments/config/study.json) records the experimental settings. See [prompts](prompts.md) and [detector implementations](../src/tqa_experiments/detector_agents.py) for the messages and response parsers. The question linker receives the schema and question. The planner also receives selected values.
+
+## Run a new evaluation
+
+Start with the [data guide](benchmark.md) and an editable copy of [config.json](../examples/config.json). The example uses lexical linking. A new run with LLM linking uses the configured chat model and can produce different links from those recorded in the study.
+
+```bash
+bed-tqa --help
+bed-tqa --config run.local.json --limit 1 --validate-only
+```
+
+**Hosted inference sends data to the configured provider and can incur charges.** For a live evaluation install `.[providers]`, set credentials in your environment and review the allowed models, prices, call limit and reserved-cost limit in `provider_guard`. Verify prices before use. Explicitly supply `--allow-paid-api` and an `--output` JSON Lines path instead of `--validate-only`. Keep local configurations and outputs out of version control.
+
+The [runner](../src/tqa_experiments/experiment_runner.py) evaluates Offline, Question-only and Online independently. It uses the supplied plan and oracle repair. The recorded planning and LLM-based repair experiments are separate analyses.

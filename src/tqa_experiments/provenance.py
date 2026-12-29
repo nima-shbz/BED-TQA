@@ -2,8 +2,7 @@
 
 Given an entry (GT ``SQL`` + clean ``tables``), compute the **answer-relevant base-cell scope**:
 which base cells (table, col, row) are gating (decide membership), aggregate inputs, or answer
-outputs. See ``docs/answer_scope_provenance_spec.md`` for the per-operator rules and acceptance
-tests.
+outputs. See ``tests/test_provenance.py`` for operator-level examples.
 
 The operator interpreter handles scans, selection, joins, projection, aggregation, set operations,
 subqueries, top-k, and distinct. Its interpreted answer is always checked against the experiment's

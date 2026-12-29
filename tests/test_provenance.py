@@ -1,6 +1,6 @@
 """Operator acceptance tests for provenance answer-supporting scope.
 
-Each test mirrors a case in docs/answer_scope_provenance_spec.md. Assertions check the tagged
+Assertions check the tagged
 scope (gating subroles + answer cells). A generic counterfactual check verifies sufficiency /
 minimality by perturbing cells and re-executing the query in SQLite.
 """

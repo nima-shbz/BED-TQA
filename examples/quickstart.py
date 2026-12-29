@@ -1,95 +1,67 @@
-#!/usr/bin/env python3
-"""No-network demonstration of corruption, restoration, and policy allocation."""
+"""Run one local detection action and observe its effect on a SQL answer."""
 
-from __future__ import annotations
-
-import json
-import random
-from dataclasses import dataclass, field
+from difflib import get_close_matches
 from pathlib import Path
 
+from tqa_experiments import OnlinePolicy
+from tqa_experiments.benchmark import FrozenBenchmark
 from tqa_experiments.cells import CellRef
-from tqa_experiments.corruptions import apply_cell_corruption
-from tqa_experiments.oracle import restore_ground_truth, validate_change_records
-from tqa_experiments.policies import OfflinePolicy, OnlinePolicy, QuestionOnlyPolicy
-from tqa_experiments.policy_types import ProbeCandidate, ProbeRecord, ProbeStatus
+from tqa_experiments.entries import cell_value, iter_tables, set_cell_value
+from tqa_experiments.execution import execute_reference
+from tqa_experiments.policy_types import DetectionFinding, ProbeRecord, ProbeStatus
 from tqa_experiments.taxonomy import ErrorType
 
-ROOT = Path(__file__).resolve().parent
+DATA = Path(__file__).resolve().parent / "mini_benchmark"
+CITIES = ("Boston", "Chicago", "Denver", "Seattle")
+TYPO = ErrorType.TYPOGRAPHICAL_CORRUPTION
 
 
-@dataclass
-class RecordingBank:
-    """Policy-compatible detector bank that records probes without provider calls."""
+class CityDetector:
+    """A small local example of the detector bank interface."""
 
-    seen: list[ProbeCandidate] = field(default_factory=list)
+    def applicability(self, entry, table, column, detector):
+        return column == "city" and detector == TYPO, "city spelling"
 
-    def applicability(self, entry, table, column, detector):  # noqa: ANN001
-        del entry, table, column, detector
-        return True, "quickstart"
-
-    def run_probe(self, entry, candidate):  # noqa: ANN001
-        del entry
-        self.seen.append(candidate)
-        return ProbeRecord(candidate, ProbeStatus.EXECUTED)
-
-
-def load_entry() -> dict:
-    return json.loads((ROOT / "sample_entry.json").read_text(encoding="utf-8"))
+    def run_probe(self, entry, candidate):
+        key = candidate.key
+        table = dict(iter_tables(entry))[key.table]
+        findings = []
+        for row in range(len(table["table_content"])):
+            cell = CellRef(key.table, key.column, row)
+            value = cell_value(entry, cell)
+            if value not in CITIES and get_close_matches(value, CITIES, cutoff=0.8):
+                findings.append(DetectionFinding(cell, TYPO, 1.0, TYPO))
+        return ProbeRecord(candidate, ProbeStatus.EXECUTED, findings=tuple(findings))
 
 
-def selected_columns(run) -> list[str]:  # noqa: ANN001
-    return sorted(
-        {
-            record.candidate.key.column
-            for record in run.records
-            if record.status is ProbeStatus.EXECUTED
-        }
+def fix_spelling(state, cells):
+    """Use the nearest known spelling only for flagged cells."""
+    for cell in cells:
+        value = cell_value(state, cell)
+        replacement = get_close_matches(value, CITIES, n=1, cutoff=0.8)[0]
+        set_cell_value(state, cell, replacement)
+
+
+def main():
+    benchmark = FrozenBenchmark(DATA)
+    case = benchmark.load(benchmark.suite_ids("mixed")[0])
+    entry = case.dirty_entry
+    print(entry["Question"])
+    print("Before repair:", execute_reference(entry)[0][0])
+    result = OnlinePolicy(CityDetector()).run(
+        entry,
+        physical_source=case.physical_source,
+        question=entry["Question"],
+        repair=fix_spelling,
+        budget=1,
     )
-
-
-def main() -> None:
-    clean = load_entry()
-    dirty, change = apply_cell_corruption(
-        clean,
-        CellRef("customers", "city", 1),
-        ErrorType.TYPOGRAPHICAL_CORRUPTION,
-        rng=random.Random(1701),
-    )
-    validate_change_records(clean, dirty, [change])
-    restored, restored_cells = restore_ground_truth(dirty, clean, [change])
-    assert restored == clean
-    assert restored_cells == frozenset({change.cell})
-
-    columns = sum(len(table["table_columns"]) for table in clean["tables"]["tables"])
-    question = clean["Question"]
-    common = {
-        "entry_id": clean["id_"],
-        "physical_source": "synthetic-db",
-        "budget": columns,
-    }
-    policies = {
-        "offline": OfflinePolicy(RecordingBank()),
-        "question_only": QuestionOnlyPolicy(RecordingBank()),
-        "online": OnlinePolicy(RecordingBank()),
-    }
-
-    print(f"clean value: {change.clean_value!r}")
-    print(f"corrupted value: {change.corrupted_value!r}")
-    print(f"oracle restoration verified: {restored == clean}")
-    print(f"shared probe budget: {columns}\n")
-
-    for name, policy in policies.items():
-        if name == "offline":
-            run = policy.run(dirty, **common)
-        else:
-            run = policy.run(
-                dirty,
-                question=question,
-                **({"repair": lambda state, flags: None} if name == "online" else {}),
-                **common,
-            )
-        print(f"{name:13s} executed={run.executed_probes} columns={selected_columns(run)}")
+    for record in result.records:
+        for finding in record.findings:
+            cell = finding.cell
+            print(f"Flagged {cell.table}.{cell.column} at row index {cell.row}")
+    answer = execute_reference(result.state)
+    print("After repair:", answer[0][0])
+    assert answer == execute_reference(case.clean_entry)
 
 
 if __name__ == "__main__":

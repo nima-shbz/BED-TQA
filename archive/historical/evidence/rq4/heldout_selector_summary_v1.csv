@@ -1,4 +1,0 @@
-population,rules,selected_rules,abstained_rules,abstention_rate,pareto_set_hit_rate_selected,quality_constraint_satisfaction_rate_selected,quality_constraint_misses,mean_quality_shortfall_selected,mean_shortfall_among_misses,maximum_quality_shortfall,test_oracle_choice_match_rate_selected,mean_cost_regret_when_selected_policy_qualifies_usd_per_query,correct_infeasibility_rate_among_abstentions,conservative_abstentions_with_test_qualifier
-Dataset-macro surface,189,141,48,0.25396825396825395,1.0,0.8865248226950354,16,0.0025610717100078796,0.02256944444444444,0.06666666666666665,0.8865248226950354,0.0,1.0,0
-SQuALL,189,141,48,0.25396825396825395,1.0,0.6312056737588653,52,0.027935382190701335,0.07574786324786323,0.22500000000000003,0.6312056737588653,0.0,1.0,0
-WikiSQL,189,141,48,0.25396825396825395,1.0,1.0,0,0.0,,0.0,0.6524822695035462,5.619505947104018e-05,0.875,6

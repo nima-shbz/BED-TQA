@@ -12,6 +12,9 @@ dependencies = [
   "sqlglot==30.1.0",
 ]
 
+[project.scripts]
+bed-tqa = "tqa_experiments.experiment_runner:main"
+
 [project.optional-dependencies]
 detectors = [
   "phonenumbers>=8.13",

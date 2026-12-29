@@ -1,8 +1,0 @@
-family,dataset,instances,data_only_pct,masked_question_pct,redacted_plan_pct,explicit_literals_pct
-Syntactic,BIRD,1143,92.39,92.74,92.39,92.30
-Syntactic,MMQA,567,91.36,91.36,91.01,91.01
-Syntactic,SQuALL,640,95.00,95.00,95.00,95.16
-Syntactic,WikiSQL,175,95.43,95.43,95.43,95.43
-Semantic,MMQA,273,72.53,72.16,72.89,77.66
-Semantic,SQuALL,231,64.50,66.67,64.07,71.43
-Semantic,WikiSQL,387,64.60,64.34,65.37,68.73

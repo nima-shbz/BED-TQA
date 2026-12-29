@@ -132,13 +132,27 @@ def run_condition(
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser()
-    parser.add_argument("--config", required=True)
-    parser.add_argument("--output")
-    parser.add_argument("--suite-id", action="append", default=[])
-    parser.add_argument("--limit", type=int)
-    parser.add_argument("--allow-paid-api", action="store_true")
-    parser.add_argument("--validate-only", action="store_true")
+    parser = argparse.ArgumentParser(
+        description="Validate a BED-TQA benchmark or evaluate policies on a frozen suite.",
+        epilog="Try bed-tqa --config examples/config.json --validate-only from the project root.",
+    )
+    parser.add_argument("--config", required=True, help="path to a JSON run configuration")
+    parser.add_argument("--output", help="write policy results here (required for inference)")
+    parser.add_argument(
+        "--suite-id", action="append", default=[], help="select a case by ID, repeat to select more"
+    )
+    parser.add_argument("--limit", type=int, help="load only the first N selected cases")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument(
+        "--allow-paid-api",
+        action="store_true",
+        help="allow hosted inference with the configured spending limits",
+    )
+    mode.add_argument(
+        "--validate-only",
+        action="store_true",
+        help="validate selected cases locally without provider calls",
+    )
     args = parser.parse_args()
     config = _load_json(args.config)
     benchmark = FrozenBenchmark(config["benchmark_root"])
@@ -169,7 +183,7 @@ def main() -> None:
     if not isinstance(guard_config, dict):
         raise SystemExit(
             "Paid execution requires a provider_guard block with explicit model, call, "
-            "and reserved-cost ceilings. See configs/experiments/example_local.json."
+            "and reserved-cost ceilings. See examples/config.json."
         )
     guard = ProviderCallGuard(
         allowed_chat_model=str(guard_config["allowed_chat_model"]),

@@ -1,6 +1,0 @@
-dataset,default_pct,within_detector_pct,within_all_pct,random_pct,plan_detector_pct,plan_all_pct
-BIRD,72.58,74.19,74.19,73.86,80.65,80.38
-MMQA,58.87,60.05,60.76,63.28,69.74,75.65
-SQuALL,75.52,76.56,76.56,74.96,76.04,77.86
-WikiSQL,61.83,67.18,69.97,68.53,79.13,80.41
-Mean,67.20,69.49,70.37,70.16,76.39,78.57

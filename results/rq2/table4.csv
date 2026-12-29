@@ -1,7 +1,0 @@
-selection_scope,ranking_method,accuracy_percent,mean_tokens
-Within-operator,SQL heuristic (default),67.2,3242
-Within-operator,Learned (detector only),69.5,3434
-Within-operator,Learned (all features),70.4,3388
-Plan-wide,Random,70.2,3325
-Plan-wide,Learned (detector only),76.4,3859
-Plan-wide,Learned (all features),78.6,3805

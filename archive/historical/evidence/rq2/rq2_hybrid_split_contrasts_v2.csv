@@ -1,9 +1,0 @@
-dataset,composition_level,contrast,metric,estimate,ci_low,ci_high,n_conditions,n_clusters,n_datasets
-MMQA,semantic_enriched,alpha_1_minus_alpha_0.75,exact_answer_accuracy,-0.03309692671394799,-0.06382978723404255,-0.002364066193853428,423,141,
-MMQA,semantic_enriched,alpha_1_minus_alpha_0.75,realized_cost_usd,0.0002229225768321513,0.00017491177600472815,0.0002730931589834515,423,141,
-SQuALL,semantic_enriched,alpha_1_minus_alpha_0.75,exact_answer_accuracy,-0.03937007874015748,-0.07795841912605811,0.0,381,39,
-SQuALL,semantic_enriched,alpha_1_minus_alpha_0.75,realized_cost_usd,0.0002617414698162729,0.00016539241228070173,0.0003751078716065865,381,39,
-WikiSQL,semantic_enriched,alpha_1_minus_alpha_0.75,exact_answer_accuracy,-0.08072916666666667,-0.125,-0.041024590163934435,384,58,
-WikiSQL,semantic_enriched,alpha_1_minus_alpha_0.75,realized_cost_usd,4.803841145833333e-05,1.2557033355795143e-05,8.441980506073716e-05,384,58,
-Macro,semantic_enriched,alpha_1_minus_alpha_0.75,exact_answer_accuracy,-0.05106539070692404,-0.0732046361061797,-0.03091826114523851,1188,238,3
-Macro,semantic_enriched,alpha_1_minus_alpha_0.75,realized_cost_usd,0.00017756748603558583,0.0001386969010641756,0.00022050684119051018,1188,238,3

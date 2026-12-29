@@ -1,35 +1,88 @@
 # BED-TQA
 
-**Budgeted Data Error Detection for Table Question Answering**
+**Budgeted error detection for table question answering**
 
-A detection action checks one column for one error type. Given a limited number of actions, which checks help recover the correct answer?
+A misspelled city can change the answer to a SQL query. If you only have time to check a few columns, which errors should you look for first?
 
-## Start here
+BED-TQA lets you inject known errors into tables, compare how detection policies spend a fixed budget, and measure whether repairs recover the correct answer. Each corruption has a cell-level record, so you can trace an answer back to the values that changed.
 
-Open [the results guide](results/README.md) to inspect the figures, tables and underlying records. In the downloaded package, open `START_HERE.html` for a clickable overview.
+[Quickstart](#quickstart) · [Benchmark format](docs/benchmark.md) · [Detection policies](docs/policies.md) · [Experiments](experiments/README.md) · [Prompts](docs/prompts.md)
 
-To check the reported results, run one command from the project root. It works offline with Python 3.9 or later and requires no installation, external data or model access.
+## Quickstart
 
-```sh
-python3 review.py
+Use Python 3.11 or newer. From the repository root, install the package in a virtual environment and run the local example.
+
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+python -m pip install -e .
+python examples/quickstart.py
 ```
 
-| Question | What to inspect | Evidence |
-| --- | --- | --- |
-| [RQ1 · Answer accuracy](results/README.md#rq1) | Compare policies and test the effects of repair timing, generated plans and repair quality. | [Figure 2](results/figures/mixed_and_single.pdf) · [Figure 5](results/figures/repair_by_type.pdf) |
-| [RQ2 · Policy sensitivity](results/README.md#rq2) | Vary the budget, query context, database size and action order. | [Figure 3](results/figures/sensitivity.pdf) · [Table 4](results/rq2/table4.csv) |
-| [RQ3 · Cost efficiency](results/README.md#rq3) | Compare costs as more questions share a database or its contents change. | [Figure 4](results/figures/reuse.pdf) · [Updates](results/rq3/dynamic/summary.csv) |
+```text
+Which city has customer id 2?
+Before repair: Seatle
+Flagged customers.city at row index 1
+After repair: Seattle
+```
 
-## Main comparison
+The [example](examples/quickstart.py) gives Online one detection action. A small spelling detector checks city names against a local vocabulary. The repair function changes only the flagged cell, then the example reruns the query and checks the answer against the clean table. **All examples and recorded analyses run without API keys.**
 
-The study uses 1,572 mixed-error question–seed instances with reference plans and oracle repair. Each policy can perform up to as many actions as there are database columns. The four datasets receive equal weight.
+## Work with a benchmark
 
-| Policy | Information used | Answer accuracy | Mean tokens per question |
+A benchmark stores clean tables once. A suite pairs each question with a corruption seed and a list of changes. The loader applies those changes and returns both versions of the data.
+
+```python
+from pathlib import Path
+from tqa_experiments.benchmark import FrozenBenchmark
+from tqa_experiments.execution import execute_reference
+
+benchmark = FrozenBenchmark(Path("examples/mini_benchmark"))
+case = benchmark.load(benchmark.suite_ids("mixed")[0])
+
+print(case.dirty_entry["SQL"])
+print(execute_reference(case.dirty_entry))  # [['Seatle']]
+print(execute_reference(case.clean_entry))  # [['Seattle']]
+```
+
+| Task | Run from the project root |
+| --- | --- |
+| Create and reverse all seven error types | `python examples/build_toy_benchmark.py` |
+| Inspect which checks each policy selects | `python examples/compare_policies.py` |
+| Validate the example benchmark | `bed-tqa --config examples/config.json --validate-only` |
+
+To use your own tables, start with the [input schema and change log](docs/benchmark.md) and adapt the [example configuration](examples/config.json). The [policy guide](docs/policies.md) explains how to supply a detector, change the order of checks and run hosted inference.
+
+## Compare policies
+
+One **detection action** applies one error-specific detector to one column. The default budget equals the number of columns in the database. A policy can spend several actions on the same column.
+
+| Policy | How it selects checks | Answer accuracy | Mean tokens |
 | --- | --- | ---: | ---: |
-| Offline | Database alone | 51.8% | 5,647 |
-| Question-only | Question and schema links | 68.4% | 3,805 |
-| Online | Question, schema links and plan, with repairs during execution | 67.2% | 3,242 |
+| Offline | Uses the data alone to rank columns across the database | 51.8% | 5,647 |
+| Question-only | Checks columns linked to the question | 68.4% | 3,805 |
+| Online | Uses the query plan and updates the rows eligible for repair after each check | 67.2% | 3,242 |
 
-[Reproduce the experiments](docs/REPRODUCIBILITY.md) · [Explore the implementation](docs/REPOSITORY_GUIDE.md) · [Inspect prompts](prompts/README.md) · [Check data access and limitations](docs/DATASETS.md)
+These results average the four datasets equally across 1,572 question–seed instances with mixed errors and reference plans. Oracle repair restores flagged cells that were actually corrupted. Question-only had the highest answer accuracy in this comparison. Online used the fewest tokens.
 
-Earlier experiments are grouped in [the archive](archive/README.md). The checks above use only the current study.
+[Browse results by dataset and plan](experiments/results.csv) or recompute the comparisons from saved measurements with the Python standard library. This command also works before installation.
+
+```bash
+python3 experiments/reproduce.py
+```
+
+See the [experiment guide](experiments/README.md) to redraw the figures, recompute confidence intervals or train action rankers. The original tables and hosted model responses are excluded. The [dataset notes](docs/benchmark.md#datasets) describe source versions and reconstruction limits.
+
+## Development
+
+```bash
+python -m pip install -e '.[dev,detectors,analysis]'
+python -m pytest -q
+python experiments/reproduce.py --all
+```
+
+The [source package](src/tqa_experiments) implements benchmark construction, detection, repair and evaluation. The [tests](tests) cover the policy interfaces, budget accounting and SQL execution. For interactive examples, install `.[notebooks]` and open [benchmark construction](examples/notebooks/01_benchmark_construction.ipynb) or [policy comparison](examples/notebooks/02_policy_comparison.ipynb) in JupyterLab.
+
+## License
+
+No public license has been selected for the original code. This notice grants no license. Each upstream dataset has its own terms.

@@ -3,10 +3,10 @@
 
 from __future__ import annotations
 
-import json
 from dataclasses import dataclass, field
 from pathlib import Path
 
+from tqa_experiments.benchmark import FrozenBenchmark
 from tqa_experiments.policies import OfflinePolicy, OnlinePolicy, QuestionOnlyPolicy
 from tqa_experiments.policy_types import (
     PolicyRun,
@@ -35,7 +35,8 @@ class RecordingBank:
 
 
 def load_entry() -> dict:
-    return json.loads((HERE / "sample_entry.json").read_text(encoding="utf-8"))
+    benchmark = FrozenBenchmark(HERE / "mini_benchmark")
+    return benchmark.load(benchmark.suite_ids("mixed")[0]).dirty_entry
 
 
 def run_policy_demo(entry: dict | None = None) -> dict[str, PolicyRun]:

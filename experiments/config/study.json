@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "artifact_name": "BED-TQA",
+  "policies": [
+    "offline",
+    "question_only",
+    "online"
+  ],
+  "taxonomy": [
+    "missing_value",
+    "typographical_corruption",
+    "format_syntax_inconsistency",
+    "misfielded_value",
+    "synonymous_representation",
+    "abbreviated_representation",
+    "embedded_value"
+  ],
+  "datasets": [
+    "BIRD",
+    "MMQA",
+    "SQuALL",
+    "WikiSQL"
+  ],
+  "construction_seeds": [
+    1701,
+    2701,
+    3701
+  ],
+  "mixed_population": {
+    "conditions": 1572,
+    "dirty_conditions": 1554,
+    "clean_controls": 18,
+    "per_seed": {
+      "BIRD": 124,
+      "MMQA": 141,
+      "SQuALL": 128,
+      "WikiSQL": 131
+    }
+  },
+  "single_error_population": {
+    "dirty_conditions": 6134,
+    "clean_controls": 3754
+  },
+  "primary_model": "gpt-5.4-mini-2026-03-17",
+  "embedding_model": "text-embedding-3-small",
+  "generation": {
+    "seed": 42,
+    "reasoning_effort": "none",
+    "max_completion_tokens": 2048
+  },
+  "primary_budget": "number of columns in the physical database",
+  "repair": "cell-level oracle restoration for main experiments",
+  "primary_metric": "exact answer match",
+  "supporting_metrics": [
+    "tuple_f1",
+    "typed_detection_precision",
+    "typed_detection_recall",
+    "typed_detection_f1",
+    "realized_calls",
+    "realized_tokens",
+    "realized_cost_usd",
+    "probe_waste",
+    "finding_waste",
+    "processing_waste"
+  ],
+  "aggregation": "unweighted mean of per-dataset estimates",
+  "uncertainty": "paired within condition and clustered by physical source",
+  "evidence_map": "experiments/README.md",
+  "linking_and_planning_model": "gpt-5-mini",
+  "repair_model": "gpt-5.4-mini-2026-03-17",
+  "main_schedule": "interleaved"
+}
