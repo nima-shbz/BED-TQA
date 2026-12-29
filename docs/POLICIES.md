@@ -40,7 +40,7 @@ Use `dynamic.run_stream` with a fresh `StatefulBank` for each independent stream
 
 ## Earlier variants
 
-Hybrid is retained for [archived comparisons](../evidence/acl_appendix/extended/README.md). The default experiment runner compares Offline, Question-only and Online.
+Hybrid is retained for earlier comparisons. The default experiment runner compares Offline, Question-only and Online.
 
 ## Context boundary
 

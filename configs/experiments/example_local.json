@@ -29,6 +29,6 @@
     "embedding_input_usd_per_million": 0.02,
     "maximum_provider_calls": 100,
     "maximum_reserved_cost_usd": 1.0,
-    "checkpoint_path": "artifacts/provider_guard_checkpoint.json"
+    "checkpoint_path": "outputs/provider_guard_checkpoint.json"
   }
 }

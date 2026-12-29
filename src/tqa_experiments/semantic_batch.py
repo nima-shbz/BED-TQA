@@ -7,7 +7,6 @@ import hashlib
 import json
 import math
 import mimetypes
-import os
 import secrets
 import time
 import urllib.error
@@ -330,13 +329,6 @@ def write_jsonl(path: Path, rows: Iterable[Mapping[str, Any]]) -> str:
     return hashlib.sha256(content.encode()).hexdigest()
 
 
-def _api_key() -> str:
-    key = os.environ.get("OPENAI_API_KEY")
-    if not key:
-        raise RuntimeError("OPENAI_API_KEY is unavailable")
-    return key
-
-
 def _request_json(
     method: str,
     endpoint: str,
@@ -349,12 +341,17 @@ def _request_json(
     if body is not None and data is not None:
         raise ValueError("provide body or data, not both")
     encoded = json.dumps(body).encode() if body is not None else data
+    # Provider authentication is resolved only for an explicit live batch call.
+    from openai import OpenAI
+
+    with OpenAI(base_url=API_ROOT) as client:
+        headers = dict(client.auth_headers)
     request = urllib.request.Request(
         f"{API_ROOT}{endpoint}",
         data=encoded,
         method=method,
         headers={
-            "Authorization": f"Bearer {_api_key()}",
+            **headers,
             "Content-Type": content_type,
             "User-Agent": "tqa-budgeted-experiments/0.1",
         },
@@ -363,8 +360,7 @@ def _request_json(
         with urllib.request.urlopen(request, timeout=timeout_seconds) as response:
             return json.loads(response.read())
     except urllib.error.HTTPError as error:
-        message = error.read().decode(errors="replace")[:4000]
-        raise RuntimeError(f"OpenAI API returned HTTP {error.code}: {message}") from error
+        raise RuntimeError(f"Provider returned HTTP {error.code}") from None
 
 
 def upload_batch_file(path: Path) -> dict[str, Any]:

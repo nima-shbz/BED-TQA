@@ -9,7 +9,7 @@ from collections import defaultdict
 from pathlib import Path
 from statistics import fmean
 
-ROOT = Path(__file__).resolve().parents[1] / "evidence"
+ROOT = Path(__file__).resolve().parents[1] / "results"
 
 
 def read(name):
@@ -23,11 +23,14 @@ def read(name):
 
 
 def current(name):
-    return read("acl/" + name + ".csv")
+    paths = list(ROOT.glob("*/" + name + ".csv"))
+    if len(paths) != 1:
+        raise ValueError(f"Expected one summary for {name}")
+    return read(paths[0].relative_to(ROOT).as_posix())
 
 
 def cases(name):
-    return read("cases/" + name + ".csv.gz")
+    return read("records/" + name + ".csv.gz")
 
 
 def group(rows, *keys):
@@ -115,7 +118,7 @@ def single_error():
         if r["level"] == "all":
             match(macro(data[labels[r["policy"]],], "accuracy"), r["accuracy"], r["policy"])
             match(macro(data["No repair",], "accuracy"), r["unrepaired"], "unrepaired")
-    for r in read("single_error/means.csv"):
+    for r in read("rq1/single_error/means.csv"):
         if (
             r["study"] == "full"
             and r["group"] == "All"
@@ -189,7 +192,7 @@ def sensitivity():
                 match(mean(rows, k), r[k], study + " " + k)
     context = {
         r["group"]: r
-        for r in read("context/means.csv")
+        for r in read("rq2/context/means.csv")
         if r["run"] == "new" and r["metric"] == "acc"
     }
     for r in current("chart"):
@@ -266,7 +269,7 @@ def appendix(keys):
         ]:
             match(sum(int(x[k]) for x in part), r[name], name)
     groups = group(cases("context"), "family")
-    for r in read("context/means.csv"):
+    for r in read("rq2/context/means.csv"):
         if r["run"] == "new" and (r["group"],) in groups:
             part = groups[r["group"],]
             match(len(part), r["n"], "context support")
@@ -275,11 +278,63 @@ def appendix(keys):
     print("Fixed-output oracle, model comparisons, detector stages and context outcomes verified")
 
 
+def check_table4(estimates):
+    random = next(
+        r
+        for r in current("random_summary")
+        if r["dataset"] == "Macro" and r["plan"] == "ref" and r["policy"] == "random"
+    )
+    rows = list(current("table4"))
+    order = ["active", "type", "learned", "random", "pick_type", "pick_learned"]
+    match(len(rows), len(order), "Table 4 length")
+    for arm, row in zip(order, rows):
+        if arm == "random":
+            acc = float(random["accuracy_pct"])
+            tokens = float(random["mean_tokens"])
+        else:
+            acc = 100 * float(estimates[arm]["accuracy"])
+            tokens = float(estimates[arm]["tokens"])
+        match(round(acc, 1), row["accuracy_percent"], arm + " Table 4 accuracy")
+        match(round(tokens), row["mean_tokens"], arm + " Table 4 tokens")
+    return rows
+
+
+def dynamic():
+    """Average questions within each stream, then streams within each dataset."""
+    rows = list(read("rq3/dynamic/questions.csv"))
+    match(len(rows), 1404, "workload rows")
+    match(len({x["source"] for x in rows}), 12, "dynamic sources")
+    match(len({x["stream"] for x in rows}), 36, "dynamic streams")
+    for r in rows:
+        match(int(r["uncached"]) + int(r["hits"]), r["actions"], "completed actions")
+        match(int(r["det"]) + int(r["link"]), r["tokens"], "dynamic token sum")
+    by = group(rows, "dataset", "schedule", "policy", "stream")
+    values = {}
+    for (dataset, schedule, policy, stream), block in by.items():
+        for k in ("accuracy", "tokens", "actions", "usd_1k", "hits"):
+            values.setdefault((dataset, schedule, policy, k), []).append(mean(block, k))
+    match(len(by), 216, "source and seed combinations by schedule and policy")
+    costs = {}
+    for r in read("rq3/dynamic/summary.csv"):
+        p, s = r["policy"], r["schedule"]
+        datasets = ["BIRD", "SQuALL", "WikiSQL"] if r["dataset"] == "all" else [r["dataset"]]
+        schedules = ["early", "late"] if s == "paired" else [s]
+        for k in ("accuracy", "tokens", "actions", "usd_1k", "hits"):
+            v = fmean(fmean(values[d, j, p, k]) for d in datasets for j in schedules)
+            match(v, r[k], f"{s} {p} {k}")
+            if r["dataset"] == "all" and s == "spread" and k == "usd_1k":
+                costs[p] = v
+    print("Dynamic updates verified across 36 streams and 1,404 outcomes")
+    return costs
+
+
 if __name__ == "__main__":
     estimates, keys = mixed()
     action_order(estimates, keys)
+    check_table4(estimates)
     appendix(keys)
     single_error()
     repair()
     sensitivity()
     reuse()
+    dynamic()

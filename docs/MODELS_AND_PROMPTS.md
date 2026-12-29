@@ -9,8 +9,8 @@
 | Additional detector comparison | `gemini-3.8-flash` with the same reference plans and frozen links |
 | Ranker training and offline replay | Recorded GPT-5-mini actions with one dataset held out at a time |
 
-The [prompt archive](../prompts/acl/README.md) includes the templates, [planner messages](../prompts/acl/sql_planner.md) and [repair instructions](../prompts/acl/llm_repair_system.md). The question linker receives the schema and question. The planner also receives selected values. The main comparison uses reference plans and oracle repair. See [policy inputs](POLICIES.md).
+The [prompt archive](../prompts/README.md) includes the templates, [planner messages](../prompts/sql_planner.md) and [repair instructions](../prompts/llm_repair_system.md). The question linker receives the schema and question. The planner also receives selected values. The main comparison uses reference plans and oracle repair. See [policy inputs](POLICIES.md).
 
 The recorded detector configuration appears in [the study design](../configs/paper/study_design.json). The detector implementations and parsers live in `src/tqa_experiments/detector_agents.py`. The example runner defaults to lexical linking. If configured for live LLM linking, it uses its allowed chat model. That choice does not reconstruct the stored links.
 
-The supplement excludes credentials, provider transcripts, model request caches and original table contents. The [reproduction guide](../REPRODUCIBILITY.md) describes the offline checks.
+The supplement excludes credentials, provider transcripts, model request caches and original table contents. The [reproduction guide](REPRODUCIBILITY.md) describes the offline checks.

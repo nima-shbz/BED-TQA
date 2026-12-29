@@ -1,41 +1,8 @@
-# Repository guide
+# Implementation guide
 
-This repository contains two connected systems: benchmark construction and
-budgeted detection. The synthetic fixtures exercise their public boundaries;
-the same modules operate on normalized MMQA, WikiSQL, SQuALL, and BIRD entries
-when those datasets are supplied locally.
+Start with [the toy examples](../examples/README.md). The [source adapters](../src/tqa_experiments/source_adapters.py) normalize table inputs, the [benchmark builder](../src/tqa_experiments/benchmark_materialization.py) injects controlled errors, and the [runner](../src/tqa_experiments/experiment_runner.py) compares the three policies.
 
-## End-to-end data flow
-
-```text
-upstream TQA records
-        |
-        v
-source adapters and normalized entries
-        |
-        v
-query provenance + column profiles
-        |
-        v
-eligible corruption candidates
-        |
-        +---- semantic generation -> independent validation -> frozen ledger
-        |
-        v
-seeded, collision-free allocation
-        |
-        v
-clean catalog + corruption operations + cell-level change logs
-        |
-        v
-materialized mixed and single-error conditions
-        |
-        v
-Offline / Question-only / Online
-        |
-        v
-answer quality, typed detection, usage, cost, and waste metrics
-```
+[Benchmark construction](BENCHMARK_CONSTRUCTION.md) · [Detector and repair policies](POLICIES.md) · [Models and prompts](MODELS_AND_PROMPTS.md) · [File formats](ARTIFACT_FORMATS.md)
 
 ## Implementation map
 
@@ -88,21 +55,6 @@ answer quality, typed detection, usage, cost, and waste metrics
 - `policy_evaluation.py` computes cell detection, typed detection, answer
   support, answer quality, usage, cost, and waste statistics.
 
-## What runs without external data
-
-```bash
-python examples/build_toy_benchmark.py
-python examples/compare_policies.py
-python scripts/validate_benchmark.py examples/mini_benchmark
-python -m tqa_experiments.experiment_runner \
-  --config configs/experiments/example_local.json \
-  --validate-only
-```
-
-The first command exercises all seven corruption operators. The second audits
-the three policies' allocations. The last two commands load and validate a
-complete frozen benchmark fixture through the same loader used by experiments.
-
 ## Running on a materialized benchmark
 
 A benchmark directory must contain:
@@ -131,15 +83,5 @@ output path, and the explicit `--allow-paid-api` flag. Execution is rejected
 unless the config also supplies exact allowed model names, price assumptions,
 a provider-call ceiling, and a maximum reserved-cost ceiling.
 
-## Reproducing the full study
 
-The repository does not redistribute upstream datasets, materialized derived
-tables, validated semantic ledgers, or paid provider traces. Reconstructing the
-study benchmark therefore requires local copies of the four source datasets and
-the semantic annotation ledger. `DATASETS.md` describes the expected sources,
-while `docs/BENCHMARK_CONSTRUCTION.md` records the frozen construction rules.
-Hosted semantic generation and detector responses can vary across runs.
-
-The reported aggregate evidence is included under `evidence/`. It can be
-checked and turned back into the principal paper assets entirely offline; see
-`CLAIM_EVIDENCE_MAP.md` and `REPRODUCIBILITY.md`.
+For a new study, see [dataset acquisition](DATASETS.md) and the [release scope](RELEASE_SCOPE.md). To verify the saved measurements, see [reproduction instructions](REPRODUCIBILITY.md).

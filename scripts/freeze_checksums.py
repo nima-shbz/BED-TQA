@@ -12,6 +12,8 @@ OUTPUT = ROOT / "SHA256SUMS"
 EXCLUDED_PARTS = {
     ".git",
     ".pytest_cache",
+    ".ipynb_checkpoints",
+    ".mypy_cache",
     ".ruff_cache",
     "__pycache__",
     ".venv",
@@ -29,6 +31,8 @@ def release_files():
             if (Path(base) / name).is_symlink():
                 raise ValueError(f"Symlink in release: {name}")
         for name in files:
+            if name in (".DS_Store", "Thumbs.db") or name.startswith("._"):
+                continue
             path = Path(base) / name
             if path != OUTPUT:
                 yield path

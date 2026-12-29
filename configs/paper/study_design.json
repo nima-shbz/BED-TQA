@@ -65,7 +65,7 @@
   ],
   "aggregation": "unweighted mean of per-dataset estimates",
   "uncertainty": "paired within condition and clustered by physical source",
-  "evidence_map": "CLAIM_EVIDENCE_MAP.md",
+  "evidence_map": "results/README.md",
   "linking_and_planning_model": "gpt-5-mini",
   "repair_model": "gpt-5.4-mini-2026-03-17",
   "main_schedule": "interleaved"

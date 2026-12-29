@@ -23,8 +23,10 @@ def main():
     )
     args = parser.parse_args()
     with tempfile.TemporaryDirectory() as folder:
-        src = Path(folder) / "acl"
-        shutil.copytree(ROOT / "evidence/acl", src)
+        src = Path(folder) / "plots"
+        shutil.copytree(ROOT / "scripts/plots", src)
+        for item in ("shared/chart.csv", "rq1/repair_by_type.csv", "rq2/row_count_summary.csv"):
+            shutil.copyfile(ROOT / "results" / item, src / Path(item).name)
         for script in ("draw.py", "repair_by_type.py"):
             subprocess.run(
                 [sys.executable, script],
@@ -37,7 +39,7 @@ def main():
             data = pdf.read_bytes()
             if not data.startswith(b"%PDF"):
                 raise ValueError(name)
-            released = ROOT / "artifacts/figures" / (name + ".pdf")
+            released = ROOT / "results/figures" / (name + ".pdf")
             if args.check:
                 if released.read_bytes() != data:
                     raise ValueError(f"{name} differs. Check plotting versions and fonts.")

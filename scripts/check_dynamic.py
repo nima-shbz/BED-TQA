@@ -9,7 +9,7 @@ from pathlib import Path
 
 import numpy as np
 
-root = Path(__file__).resolve().parents[1] / "evidence"
+root = Path(__file__).resolve().parents[1] / "results" / "rq3"
 source = root / "dynamic"
 ds = ["BIRD", "SQuALL", "WikiSQL"]
 policies = ["offline", "online"]
@@ -184,7 +184,7 @@ def produce(by, ids):
         compare("online_minus_offline_" + s, (s, "online"), (s, "offline"))
     write("paired.csv", diffs)
     # Static workload uses the same question order, with all operations applied before Q1.
-    old = csvrows(root / "acl/reuse.csv")
+    old = csvrows(root / "reuse.csv")
     xover = []
     for d in ds:
         for s in ["static", "early", "late", "paired", "spread"]:

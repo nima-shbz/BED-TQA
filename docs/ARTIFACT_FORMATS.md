@@ -59,4 +59,4 @@ traces.
 
 ## Recorded results
 
-The [evidence directory](../evidence/README.md) describes the policy labels, aggregation, blank metrics and dataset-specific samples. Use the anonymous case identifier within each experiment to pair policies. Identifier formats and sampling units vary between experiments. Source IDs identify resampling clusters. The [ranker matrix](../action_selection/training/README.md) uses its own integer case and action IDs.
+The [evidence directory](../results/README.md) describes the policy labels, aggregation, blank metrics and dataset-specific samples. Use the anonymous case identifier within each experiment to pair policies. Identifier formats and sampling units vary between experiments. Source IDs identify resampling clusters. The [ranker matrix](../scripts/action_selection/training/README.md) uses its own integer case and action IDs.
