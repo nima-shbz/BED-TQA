@@ -6,7 +6,7 @@ A misspelled city can change the answer to a SQL query. If you only have time to
 
 BED-TQA lets you inject known errors into tables, compare how detection policies spend a fixed budget, and measure whether repairs recover the correct answer. Each corruption has a cell-level record, so you can trace an answer back to the values that changed.
 
-[Quickstart](#quickstart) · [Benchmark format](docs/benchmark.md) · [Rebuild MMQA](#rebuild-mmqa) · [Detection policies](docs/policies.md) · [Experiments](experiments/README.md) · [Prompts](docs/prompts.md)
+[Quickstart](#quickstart) · [Benchmark format](docs/benchmark.md) · [Rebuild clean inputs](#rebuild-clean-inputs) · [Detection policies](docs/policies.md) · [Experiments](experiments/README.md) · [Prompts](docs/prompts.md)
 
 ## Quickstart
 
@@ -53,18 +53,29 @@ print(execute_reference(case.clean_entry))  # [['Seattle']]
 
 To use your own tables, start with the [input schema and change log](docs/benchmark.md) and adapt the [example configuration](examples/config.json). The [policy guide](docs/policies.md) explains how to supply a detector, change the order of checks and run hosted inference.
 
-## Rebuild MMQA
+## Rebuild clean inputs
 
-After installation, run these commands from the repository root to reconstruct and verify the **clean MMQA inputs**. The first command downloads two [public source files](https://drive.google.com/drive/folders/1XQ9djKSK4yjxLWAmHMzsyPAKMqdCIpXo) (about 958 MB total). The second repeats the checks offline. Neither requires an API key.
+To recompute published results from saved measurements, skip the downloads and [compare policies](#compare-policies). To inspect the clean tables and run the reference SQL, install the package and choose a dataset below.
+
+For either dataset, `--download` fetches and checks the source files, rebuilds the inputs under `data/` and verifies the answers. Use `--verify-only` to repeat the checks offline. Neither command requires an API key. The original corruption logs are excluded, so these commands reconstruct only the clean data.
+
+### Rebuild BIRD
+
+```bash
+python experiments/reconstruct_bird.py --download
+python experiments/reconstruct_bird.py --verify-only
+```
+
+The [BIRD development archive](https://bird-bench.github.io/) (346 MB) reproduces the original 400-question file byte for byte. Of the 234 questions used for benchmark construction, 181 appear in the main evaluation. The selection varies by seed, with 124 questions per seed and 372 cases in total. The [BIRD guide](docs/benchmark.md#bird-reconstruction) explains how to use a local ZIP and match each case to its recorded results.
+
+### Rebuild MMQA
 
 ```bash
 python experiments/reconstruct_mmqa.py --download
 python experiments/reconstruct_mmqa.py --verify-only
 ```
 
-The script checks the source files, restores the original order of all 465 questions and runs each reference query in SQLite. It writes the normalized inputs and 150 clean benchmark entries under `data/`. Of those 150 questions, 141 appear in the main evaluation across three seeds (423 cases).
-
-The repository excludes the original tables and frozen corruption logs. See [MMQA reconstruction](docs/benchmark.md#mmqa-reconstruction) for local-file instructions, output paths and usage terms. To recompute published metrics from saved measurements, skip the download and use the commands below.
+The script selects 465 questions from the two [MMQA source files](https://drive.google.com/drive/folders/1XQ9djKSK4yjxLWAmHMzsyPAKMqdCIpXo) (958 MB total) and restores their study order. Of the 150 construction questions, the same 141 appear in all three evaluation seeds (423 cases). See the [MMQA guide](docs/benchmark.md#mmqa-reconstruction) for local-file instructions, output paths and usage terms.
 
 ## Compare policies
 

@@ -6,6 +6,7 @@ import json
 import re
 import sqlite3
 from collections.abc import Iterator, Mapping, Sequence
+from contextlib import closing
 from pathlib import Path
 from typing import Any
 
@@ -52,6 +53,57 @@ def mmqa_input(record: Mapping[str, Any]) -> dict[str, Any]:
 
 def _quote_identifier(identifier: str) -> str:
     return '"' + identifier.replace('"', '""') + '"'
+
+
+def bird_tables(database: Path, indices: set[int]) -> dict[int, tuple[str, dict[str, Any]]]:
+    """Read each requested BIRD table once using the study's SQLite scan order."""
+    uri = database.resolve().as_uri() + "?mode=ro&immutable=1"
+    tables = {}
+    with closing(sqlite3.connect(uri, uri=True)) as connection:
+        connection.text_factory = lambda b: b.decode("utf-8", "replace")
+        # Indices refer to the original schema order, not alphabetical or SQL join order.
+        names = [
+            r[0]
+            for r in connection.execute(
+                "SELECT name FROM sqlite_master WHERE type='table' AND name NOT LIKE 'sqlite_%'"
+            )
+        ]
+        for index in sorted(indices):
+            if not 0 <= index < len(names):
+                raise SourceCompatibilityError(f"Unknown BIRD table index {index}")
+            name = names[index]
+            cursor = connection.execute(f"SELECT * FROM {_quote_identifier(name)} LIMIT 100")
+            tables[index] = (
+                name,
+                {
+                    "table_columns": [col[0] for col in cursor.description],
+                    "table_content": [list(row) for row in cursor],
+                },
+            )
+    return tables
+
+
+def bird_input(
+    record: Mapping[str, Any], selected: Sequence[tuple[str, dict[str, Any]]]
+) -> dict[str, Any]:
+    """Recreate the ordered fields of the study's clean BIRD input."""
+    names = [name for name, _ in selected]
+    tables = [table for _, table in selected]
+    cells = sum(len(t["table_columns"]) * len(t["table_content"]) for t in tables)
+    if not cells or len(set(names)) != len(names):
+        raise SourceCompatibilityError("Empty or duplicate BIRD table selection")
+    if cells > 4000:
+        raise SourceTooLargeError(f"BIRD question {record['question_id']} exceeds 4,000 cells")
+    return {
+        "id_": f"bird_{record['question_id']}_{record['db_id']}",
+        "Question": record["question"],
+        "SQL": record["SQL"],
+        "table_names": names,
+        "foreign_keys": [],
+        "primary_keys": [],
+        "used_keys": [],
+        "tables": {"table_names": names, "tables": tables},
+    }
 
 
 def _sql_literal(value: Any) -> str:

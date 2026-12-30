@@ -16,7 +16,13 @@ data/
 Synthesized_two_table.json
 Synthesized_three_table.json
 mmqa_len_lt100.json
-benchmarks/mmqa/clean_entries.jsonl
+**/benchmarks/mmqa/clean_entries.jsonl
+dev.zip
+bird_dev.zip
+dev_20240627/
+dev_databases.zip
+**/sources/normalized/bird.json
+**/benchmarks/bird/
 outputs/
 requests/
 credentials*.json

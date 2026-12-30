@@ -136,8 +136,8 @@ provenance, hashes, and exclusions are recorded in [the dataset configuration](.
 
 Obtain the source data under each dataset's terms. This repository includes
 code and selection metadata and excludes upstream tables and materialized data.
-For MMQA, see [MMQA reconstruction](#mmqa-reconstruction). The following
-commits identify the WikiSQL and SQuALL releases.
+See [BIRD reconstruction](#bird-reconstruction) and [MMQA reconstruction](#mmqa-reconstruction)
+for the two clean input workflows. The following commits identify the WikiSQL and SQuALL releases.
 
 - WikiSQL: `https://github.com/salesforce/WikiSQL.git` at commit
   `cffb423077756d04c1bac5bcd45167c86903fbcb`. The file `data.tar.bz2` has SHA-256
@@ -146,11 +146,34 @@ commits identify the WikiSQL and SQuALL releases.
   `ee6dda91eacafd5ee800eb3fdc5d3a6575dc47e7`. The file `data/squall.json` has SHA-256
   `ceb244393916dc035a2f71a784c634d6a5fd4595b63e05d3b2fa58883af4f5cd`.
 
-The BIRD normalized snapshot contains 400 entries (SHA-256
-`a06198d87eb3477aca1ad02dcbc5cbf454952f40ee4f927ea49e11e902f1fece`).
-The exact BIRD release and conversion steps were not preserved.
-
 Structural corruption is seeded. The study also used a frozen ledger of independently validated semantic candidates. That ledger, private working files for semantic calibration and the materialized source tables are excluded. The [generation and validation prompts](prompts.md) document the procedure. Fresh model calls can produce different substitutions.
+
+### BIRD reconstruction
+
+We use the `dev_20240627` development release of [BIRD (Li et al., NeurIPS 2023)](https://bird-bench.github.io/). The authors publish the data under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/). BED-TQA selects questions and tables, limits their size and recomputes answers on the resulting tables.
+
+After installation, run from the repository root.
+
+```bash
+python experiments/reconstruct_bird.py --download
+python experiments/reconstruct_bird.py --verify-only
+```
+
+The first command caches the [official archive](https://bird-bench.oss-cn-beijing.aliyuncs.com/dev.zip) under `data/sources/upstream/bird/dev.zip`. It verifies the archive's size and SHA-256 against [datasets.json](../experiments/config/datasets.json) before opening it. Allow about 1 GB of temporary space in addition to the download. The script extracts one SQLite database at a time and discards it after reading the selected tables.
+
+If you already have the original ZIP, use `python experiments/reconstruct_bird.py --archive /path/to/dev.zip` instead of the download command. You can also pass `--source-dir PATH` for a directory containing `dev.zip`. Use `--root PATH` on each command to replace the default `data/` directory. The script leaves conflicting files unchanged.
+
+| Local output | Contents |
+| --- | --- |
+| `data/sources/normalized/bird.json` | Original 400-question snapshot, including reference SQL, tables and answers |
+| `data/benchmarks/bird/clean_entries.jsonl` | All 234 distinct construction questions, sorted by entry ID |
+| `data/benchmarks/bird/evaluation_cases.csv` | The 372 main evaluation cases with question ID, seed and the case ID used in [recorded measurements](../experiments/README.md) |
+
+The [selection manifest](../experiments/config/bird.csv) records the original question order. Each row gives the zero-based index into `dev.json`, the selected table indices in SQLite schema order and the construction and evaluation seeds. An empty seed list means the question was excluded from that stage. Each seed uses 150 construction questions and 124 evaluation questions. Across seeds, 181 distinct questions appear in the main evaluation.
+
+For each question, the [adapter](../src/tqa_experiments/source_adapters.py) reads up to 100 rows from the start of each selected table in SQLite scan order. The selected tables together contain at most 4,000 cells. The reference query runs on these tables, so its answer can differ from the answer on the full database. The historical `_row_count` field counts rows in the query result.
+
+The [reconstruction script](../experiments/reconstruct_bird.py) checks all 400 answers and the SHA-256 of the entire normalized file. Offline verification reruns the queries and checks both derived files without reading the archive. Recreating the exact corruptions would also require the private change logs. To verify the published results directly, run `python experiments/reproduce.py`.
 
 ### MMQA reconstruction
 

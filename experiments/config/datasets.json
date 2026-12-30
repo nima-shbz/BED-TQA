@@ -36,12 +36,27 @@
     {
       "name": "BIRD",
       "official_url": "https://bird-bench.github.io/",
-      "normalized_partition": "historical normalized snapshot",
+      "citation": "Jinyang Li et al., Can LLM Already Serve as A Database Interface? A BIg Bench for Large-Scale Database Grounded Text-to-SQLs, NeurIPS 2023",
+      "release": "dev_20240627",
+      "archive": {
+        "name": "dev.zip",
+        "url": "https://bird-bench.oss-cn-beijing.aliyuncs.com/dev.zip",
+        "bytes": 346207293,
+        "sha256": "cdd6d19faeb45a23970b98d3ef6c40a87987c95459c2cf12076897a60cf5a630"
+      },
+      "selection_manifest": "bird.csv",
+      "selection_sha256": "8e03853772701d77dbda866b86dc6ee89b0ce4184a7732b54999584f1c73e414",
+      "normalized_partition": "Selected development questions in original order with at most 100 rows per table and 4000 cells per question",
       "normalized_entries": 400,
       "normalized_bytes": 8477740,
       "normalized_sha256": "a06198d87eb3477aca1ad02dcbc5cbf454952f40ee4f927ea49e11e902f1fece",
-      "license": "CC-BY-SA-4.0 at the time of artifact preparation",
-      "provenance_status": "historical normalized snapshot; upstream release identifier and normalization recipe were not preserved",
+      "construction_entries": 234,
+      "construction_per_seed": 150,
+      "evaluation_entries": 181,
+      "evaluation_per_seed": 124,
+      "license": "CC-BY-SA-4.0",
+      "license_url": "https://creativecommons.org/licenses/by-sa/4.0/",
+      "provenance_status": "The public development archive and rebuilt bird.json match the original study files byte for byte.",
       "redistributed": false
     },
     {
