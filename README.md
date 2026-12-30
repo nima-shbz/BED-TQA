@@ -6,7 +6,7 @@ A misspelled city can change the answer to a SQL query. If you only have time to
 
 BED-TQA lets you inject known errors into tables, compare how detection policies spend a fixed budget, and measure whether repairs recover the correct answer. Each corruption has a cell-level record, so you can trace an answer back to the values that changed.
 
-[Quickstart](#quickstart) · [Benchmark format](docs/benchmark.md) · [Rebuild the benchmark](#rebuild-the-evaluation-benchmark) · [Detection policies](docs/policies.md) · [Experiments](experiments/README.md) · [Prompts](docs/prompts.md)
+[Quickstart](#quickstart) · [Benchmark format](docs/benchmark.md) · [Rebuild the benchmark](#rebuild-the-evaluation-benchmark) · [Detection policies](docs/POLICIES.md) · [Experiments](experiments/README.md) · [Prompts](docs/prompts.md)
 
 ## Quickstart
 
@@ -51,7 +51,7 @@ print(execute_reference(case.clean_entry))  # [['Seattle']]
 | Inspect which checks each policy selects | `python examples/compare_policies.py` |
 | Validate the example benchmark | `bed-tqa --config examples/config.json --validate-only` |
 
-To use your own tables, start with the [input schema and change log](docs/benchmark.md) and adapt the [example configuration](examples/config.json). The [policy guide](docs/policies.md) explains how to supply a detector, change the order of checks and run hosted inference.
+To use your own tables, start with the [input schema and change log](docs/benchmark.md) and adapt the [example configuration](examples/config.json). The [policy guide](docs/POLICIES.md) explains how to supply a detector, change the order of checks and run hosted inference.
 
 ## Rebuild the evaluation benchmark
 

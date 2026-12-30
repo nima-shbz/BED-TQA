@@ -46,7 +46,7 @@ python3 -m zipfile -e experiments/measurements.zip outputs/data
 
 Pair rows by case ID within each experiment. Case IDs are local to a study. Source IDs identify groups resampled together. The token-cap and query-scope results are available only as aggregates in `tables/caps_summary.csv` and the `scope` panel in `tables/chart.csv`.
 
-The [study design](config/study.json) documents the samples and settings. The [policy configuration](config/policies.json) and [budget rules](config/policy_contract.json) describe the actions available to each policy. To run new evaluations, see [the policy guide](../docs/policies.md).
+The [study design](config/study.json) documents the samples and settings. The [policy configuration](config/policies.json) and [budget rules](config/policy_contract.json) describe the actions available to each policy. To run new evaluations, see [the policy guide](../docs/POLICIES.md).
 
 ## Main comparison
 
