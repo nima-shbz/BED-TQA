@@ -8,7 +8,9 @@ python3 experiments/reproduce.py
 
 [results.csv](results.csv) contains the main comparison by dataset and plan. All rows use the default action budget and oracle repair. Accuracy is a percentage. Tokens are the mean per question–seed instance.
 
-To inspect the clean tables and execute the reference queries, follow the [BIRD](../docs/benchmark.md#bird-reconstruction) or [MMQA](../docs/benchmark.md#mmqa-reconstruction) guide. The [BIRD manifest](config/bird.csv) lists the seeds selected for each question. The [MMQA manifest](config/mmqa_short.csv) lists the same evaluation questions for all three seeds.
+To rebuild the clean and corrupted evaluation tables, run `python experiments/reconstruct_corruptions.py --download` after installation. The [reconstruction guide](../docs/benchmark.md#reconstruct-the-evaluation-suites) explains verification, prerequisites and how to join `cases.csv` to the measurements.
+
+For clean inputs alone, follow the [BIRD](../docs/benchmark.md#bird-reconstruction) or [MMQA](../docs/benchmark.md#mmqa-reconstruction) guide. The [BIRD manifest](config/bird.csv) lists the seeds selected for each question. The [MMQA manifest](config/mmqa_short.csv) lists the same evaluation questions for all three seeds.
 
 For BIRD, join `data/benchmarks/bird/evaluation_cases.csv` to `records/mixed.csv` in the archive on `case` and `seed`. Each of the 372 question–seed pairs has multiple rows in the measurements, one for each policy and setting.
 

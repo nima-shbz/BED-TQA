@@ -127,6 +127,79 @@ bed-tqa --config run.local.json --validate-only
 
 The [benchmark loader](../src/tqa_experiments/benchmark.py) validates each change against the clean data. The [source adapters](../src/tqa_experiments/source_adapters.py) handle normalization. For generation, see [candidate enumeration](../src/tqa_experiments/candidates.py), [allocation](../src/tqa_experiments/allocation.py) and [materialization](../src/tqa_experiments/benchmark_materialization.py).
 
+## Reconstruct the evaluation suites
+
+Run these commands from the repository root after installing the package with `python -m pip install -e .`. For the full build, install Node.js as well. Only SQuALL uses it, to complete the reference queries with the upstream evaluator. No npm packages, model credentials or private logs are needed.
+
+```bash
+python experiments/reconstruct_corruptions.py --download
+python experiments/reconstruct_corruptions.py --verify-only
+```
+
+Both suites use the same 585 questions and three study seeds. The selected questions vary across seeds. Each single-error case applies just one error type from its mixed case, preserving both cells of a swap. The same changes therefore appear in both logs.
+
+| Dataset | Mixed cases | Single-error cases | Corrupted single-error cases | Changed cells per log |
+| --- | ---: | ---: | ---: | ---: |
+| BIRD | 372 | 1,488 | 1,379 | 59,599 |
+| MMQA | 423 | 2,961 | 1,640 | 4,331 |
+| SQuALL | 384 | 2,688 | 1,836 | 13,337 |
+| WikiSQL | 393 | 2,751 | 1,279 | 2,208 |
+| **Total** | **1,572** | **9,888** | **6,134** | **79,475** |
+
+Use `--root PATH` to change the default data directory. The full output is `data/benchmarks/evaluation/`. You can also choose one of `BIRD`, `MMQA`, `SQuALL` or `WikiSQL` with `--dataset`. Each selection has its own output directory. For example, this smaller workflow needs only Python and the base package.
+
+```bash
+python experiments/reconstruct_corruptions.py --dataset WikiSQL --download
+python experiments/reconstruct_corruptions.py --dataset WikiSQL --verify-only
+```
+
+### Inspect a corrupted case
+
+Run the following after the WikiSQL example, or change the path to `data/benchmarks/evaluation` after the full build.
+
+```python
+import csv
+from pathlib import Path
+from tqa_experiments.benchmark import FrozenBenchmark
+
+root = Path("data/benchmarks/evaluation-wikisql")
+benchmark = FrozenBenchmark(root)
+with (root / "cases.csv").open(encoding="utf-8") as f:
+    row = next(r for r in csv.DictReader(f)
+               if r["type"] == "mixed" and int(r["changed_cells"]) > 0)
+case = benchmark.load(row["suite_id"])
+print(row["case"], case.clean_entry["Question"])
+for change in case.changes[:3]:
+    print(change.cell, change.error_type, change.clean_value, change.corrupted_value)
+```
+
+The loader constructs `case.dirty_entry` when requested. The [six benchmark files](#frozen-benchmark-directory) store the clean inputs, manifests and cell changes. The additional `cases.csv` links `suite_id` to the `case` column of `records/mixed.csv` or `records/single_error.csv` in [measurements.zip](../experiments/measurements.zip). All 1,572 mixed cases have measurements, including 18 controls. For single errors, only rows with a positive `changed_cells` count have measurements.
+
+### What is reconstructed
+
+The [compressed allocation](../experiments/config/corruptions.json.gz) records the evaluation questions, seed-specific cell locations, roles, transformation choices and validation hashes. It excludes upstream cell values, prompts and model responses. Each operation starts with the error type, table index, row index, column index and role. Swaps add the second column and its role. Synonyms and abbreviations add a rule family and index. All indices start at zero.
+
+Structural errors and embedded values use the original seeded generators. Semantic replacements use [local transformations](../src/tqa_experiments/semantic_replay.py) and a [fixed vocabulary](../experiments/config/semantic_rules.json). The original model sometimes chose different alternatives for the same input, so the manifest records the choice for each cell. Some expressions were written after inspecting the frozen replacements. This reproduces the evaluation inputs without rerunning candidate generation or validation. See [vocabulary sources](../experiments/reconstruction/README.md) and the original [prompts](prompts.md).
+
+The build checks each clean input and a SHA-256 digest of every case's ordered changes, including coordinates, operations, error types, roles, clean values and corrupted values. Semantic records use local rule identifiers in place of private candidate IDs. The full build restores MMQA’s `used_keys` metadata from column indices.
+
+**MMQA answers.** The evaluation and reconstruction both execute the reference query on the clean tables. Of the 141 evaluation questions, 16 have a historical cached answer that differs from execution. Fourteen differ in ordering or types. Two return different rows. The query for `two_table_1559` selects one winner from a tie and `two_table_2507` returns four rows where the cached answer contains two. All 141 rebuilt answers match execution on the original clean inputs.
+
+`--verify-only` rebuilds the expected files from the saved clean inputs and checks all seven outputs byte for byte. It also runs the queries and checks no-repair accuracy against `records/fixed.csv` and `records/single_error.csv`, including answer F1 for the corrupted single-error cases. It needs neither source archives nor Node.js. A mismatch leaves existing outputs unchanged. Use a fresh `--root` if you want a separate copy. The commands cover the main evaluation suites. Additional experiments such as the row-count and update studies have their own inputs.
+
+### Source files and offline use
+
+The downloader checks the sizes and hashes in [datasets.json](../experiments/config/datasets.json). To use files you already have, place them as shown below and omit `--download`. Previously reconstructed BIRD and MMQA clean files are also accepted. The SQuALL build uses the evaluator bundled with the pinned archive. Only use trusted copies of the configuration and archives.
+
+| Dataset | Default local path under `data/` |
+| --- | --- |
+| BIRD | `sources/upstream/bird/dev.zip` |
+| MMQA | `sources/upstream/mmqa/Synthesized_two_table.json` and `Synthesized_three_table.json` in the same directory |
+| SQuALL | `sources/upstream/squall/squall.zip` |
+| WikiSQL | `sources/upstream/wikisql/data.tar.bz2` |
+
+Keep downloaded inputs and reconstructed files local. The logs include original cell values. Consult the [dataset terms](#datasets) before sharing any derived data.
+
 ## Datasets
 
 The study constructs benchmark instances from MMQA short, WikiSQL, SQuALL,
@@ -215,4 +288,4 @@ The historical file hash in `datasets.json` describes the original snapshot. The
 python experiments/reconstruct_mmqa.py --verify-only
 ```
 
-Use `--root PATH` on each command to replace the default `data/` directory. Existing files with mismatched contents are left unchanged. The clean entries alone cannot reproduce the exact corrupted tables without the original change logs. The [recorded measurements](../experiments/README.md) support recomputing the reported comparisons without downloading any tables.
+Use `--root PATH` on each command to replace the default `data/` directory. Existing files with mismatched contents are left unchanged. To replay the study errors on these clean entries, follow [Reconstruct the evaluation suites](#reconstruct-the-evaluation-suites). The [recorded measurements](../experiments/README.md) support recomputing the reported comparisons without downloading any tables.

@@ -143,13 +143,8 @@ def semantic_variant_from_pair(row: Mapping[str, Any], cell: CellRef) -> Semanti
     )
 
 
-def deterministic_embedded_variant(
-    entry: dict[str, Any], candidate: AllocationCandidate, *, seed: int
-) -> SemanticVariant:
-    """Create a reversible, no-model embedded-value transformation."""
-
-    cell = candidate.cells[0]
-    clean = str(cell_value(entry, cell))
+def embedded_value(clean: str, *, seed: int, candidate_id: str) -> str:
+    """Choose a reproducible wrapper using the original candidate identifier."""
     templates = (
         "recorded value: {value}",
         "reported as {value}",
@@ -158,14 +153,24 @@ def deterministic_embedded_variant(
     )
     template = min(
         templates,
-        key=lambda value: stable_priority(seed, f"{candidate.candidate_id}:{value}"),
+        key=lambda value: stable_priority(seed, f"{candidate_id}:{value}"),
     )
+    return template.format(value=clean)
+
+
+def deterministic_embedded_variant(
+    entry: dict[str, Any], candidate: AllocationCandidate, *, seed: int
+) -> SemanticVariant:
+    """Create a reversible, no-model embedded-value transformation."""
+
+    cell = candidate.cells[0]
+    clean = str(cell_value(entry, cell))
     return SemanticVariant(
         entry_id=candidate.entry_id,
         cell=cell,
         error_type=ErrorType.EMBEDDED_VALUE,
         clean_value=clean,
-        candidate_value=template.format(value=clean),
+        candidate_value=embedded_value(clean, seed=seed, candidate_id=candidate.candidate_id),
         generator_id="deterministic_embedded_wrapper_v1",
         semantic_validated=True,
         validation_evidence=(

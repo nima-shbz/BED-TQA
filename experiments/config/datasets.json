@@ -64,6 +64,12 @@
       "repository_url": "https://github.com/salesforce/WikiSQL.git",
       "commit": "cffb423077756d04c1bac5bcd45167c86903fbcb",
       "license": "BSD-3-Clause",
+      "archive": {
+        "name": "data.tar.bz2",
+        "url": "https://raw.githubusercontent.com/salesforce/WikiSQL/cffb423077756d04c1bac5bcd45167c86903fbcb/data.tar.bz2",
+        "bytes": 26164664,
+        "sha256": "755c728ab188e364575705c8641f3fafd86fb089cb8b08e8c03f01832aae0881"
+      },
       "archive_path": "data.tar.bz2",
       "archive_bytes": 26164664,
       "archive_sha256": "755c728ab188e364575705c8641f3fafd86fb089cb8b08e8c03f01832aae0881",
@@ -74,6 +80,12 @@
       "repository_url": "https://github.com/tzshi/squall.git",
       "commit": "ee6dda91eacafd5ee800eb3fdc5d3a6575dc47e7",
       "license": {"code": "MIT", "data": "CC-BY-SA-4.0"},
+      "archive": {
+        "name": "squall.zip",
+        "url": "https://codeload.github.com/tzshi/squall/zip/ee6dda91eacafd5ee800eb3fdc5d3a6575dc47e7",
+        "bytes": 16910221,
+        "sha256": "567c92c8c1af4de4bb7eb12f35205f6be9e6b0b94586a848558547d51e842fe5"
+      },
       "data_path": "data/squall.json",
       "data_bytes": 48997016,
       "data_sha256": "ceb244393916dc035a2f71a784c634d6a5fd4595b63e05d3b2fa58883af4f5cd",

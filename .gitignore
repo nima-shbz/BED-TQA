@@ -41,3 +41,9 @@ vertexai-*.json
 *.local.yaml
 *.local.yml
 artifacts/provider_guard_checkpoint.json
+
+# Rebuilt source archives and evaluation data under a custom --root
+**/sources/upstream/squall/squall.zip
+**/sources/upstream/wikisql/data.tar.bz2
+**/benchmarks/evaluation/
+**/benchmarks/evaluation-*/

@@ -6,7 +6,7 @@ A misspelled city can change the answer to a SQL query. If you only have time to
 
 BED-TQA lets you inject known errors into tables, compare how detection policies spend a fixed budget, and measure whether repairs recover the correct answer. Each corruption has a cell-level record, so you can trace an answer back to the values that changed.
 
-[Quickstart](#quickstart) · [Benchmark format](docs/benchmark.md) · [Rebuild clean inputs](#rebuild-clean-inputs) · [Detection policies](docs/policies.md) · [Experiments](experiments/README.md) · [Prompts](docs/prompts.md)
+[Quickstart](#quickstart) · [Benchmark format](docs/benchmark.md) · [Rebuild the benchmark](#rebuild-the-evaluation-benchmark) · [Detection policies](docs/policies.md) · [Experiments](experiments/README.md) · [Prompts](docs/prompts.md)
 
 ## Quickstart
 
@@ -53,11 +53,24 @@ print(execute_reference(case.clean_entry))  # [['Seattle']]
 
 To use your own tables, start with the [input schema and change log](docs/benchmark.md) and adapt the [example configuration](examples/config.json). The [policy guide](docs/policies.md) explains how to supply a detector, change the order of checks and run hosted inference.
 
+## Rebuild the evaluation benchmark
+
+To check the reported numbers without downloading any tables, [recompute the saved measurements](#compare-policies). To inspect the injected errors and run queries on the corrupted tables, install the package as above. SQuALL also needs [Node.js](https://nodejs.org/) on your PATH for its SQL evaluator.
+
+```bash
+python experiments/reconstruct_corruptions.py --download
+python experiments/reconstruct_corruptions.py --verify-only
+```
+
+The first command downloads missing [source files](docs/benchmark.md#datasets) for BIRD, MMQA, SQuALL and WikiSQL (about 1.35 GB total). It rebuilds **1,572 mixed-error cases** and **9,888 single-error cases** under `data/benchmarks/evaluation/`. The second command checks the saved files offline and reruns the reference queries to verify the recorded no-repair results. Neither command calls a model or needs an API key.
+
+The two suites share **79,475 changed cells**. The single-error suite isolates each error type and includes 3,754 unchanged controls. The study reports results on the 6,134 corrupted single-error cases. Use `cases.csv` to look up any recorded case and load its tables with `FrozenBenchmark`.
+
+For a smaller first run, use `python experiments/reconstruct_corruptions.py --dataset WikiSQL --download` (26 MB). See the [reconstruction guide](docs/benchmark.md#reconstruct-the-evaluation-suites) for a working example, the matching verification command and details of the frozen semantic choices.
+
 ## Rebuild clean inputs
 
-To recompute published results from saved measurements, skip the downloads and [compare policies](#compare-policies). To inspect the clean tables and run the reference SQL, install the package and choose a dataset below.
-
-For either dataset, `--download` fetches and checks the source files, rebuilds the inputs under `data/` and verifies the answers. Use `--verify-only` to repeat the checks offline. Neither command requires an API key. The original corruption logs are excluded, so these commands reconstruct only the clean data.
+For just the clean BIRD or MMQA inputs, use the commands below. The full reconstruction automatically reuses these files when available.
 
 ### Rebuild BIRD
 
