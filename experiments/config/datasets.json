@@ -6,11 +6,31 @@
       "name": "MMQA-short",
       "citation": "Jian Wu et al., MMQA: Evaluating LLMs with Multi-Table Multi-Hop Complex Questions, ICLR 2025",
       "paper_url": "https://proceedings.iclr.cc/paper_files/paper/2025/hash/794a425a2e47e05d29d30f79b79a692d-Abstract-Conference.html",
-      "normalized_partition": "entries whose materialized tables have fewer than 100 rows",
+      "normalized_partition": "Ordered MMQA short-table selection, each table under 100 rows",
       "normalized_entries": 465,
       "normalized_bytes": 2663637,
       "normalized_sha256": "cd9045912c088dda7519f87db0f1dae6c0d134f60f0cb4fa7b58d350e7ee7f53",
-      "provenance_status": "historical normalized snapshot; upstream release identifier and normalization recipe were not preserved",
+      "provenance_status": "normalized_bytes and normalized_sha256 describe the historical snapshot. Verify reconstructed inputs and executed answers using the per-entry hashes in the selection manifest.",
+      "source_url": "https://drive.google.com/drive/folders/1XQ9djKSK4yjxLWAmHMzsyPAKMqdCIpXo",
+      "license": "No explicit MMQA redistribution license verified. Obtain data from the source under its terms.",
+      "selection_manifest": "mmqa_short.csv",
+      "selection_sha256": "97475817aedda1070b61c22b6ed7cd9363bd3db19223eef1bd5d3e97f3a8b35f",
+      "construction_entries": 150,
+      "evaluation_entries": 141,
+      "files": {
+        "two": {
+          "name": "Synthesized_two_table.json",
+          "url": "https://drive.usercontent.google.com/download?id=1PWq95gk_8Fs46XiSFl9d7JckWBDvpcEc&export=download&confirm=t",
+          "bytes": 879309343,
+          "sha256": "dbc24b22f7e491fbed9a62c72530d60c18243c0132e5097cede5393d600875ab"
+        },
+        "three": {
+          "name": "Synthesized_three_table.json",
+          "url": "https://drive.usercontent.google.com/download?id=1MkArlHyNSZ5rnHBl0117T6BJ6tIl5C_d&export=download&confirm=t",
+          "bytes": 78996297,
+          "sha256": "4052303ef0721efd699f5c99e642d9db5e8082fb0d0d8b0955bfdb8566d0401b"
+        }
+      },
       "redistributed": false
     },
     {

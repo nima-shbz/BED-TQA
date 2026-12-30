@@ -23,6 +23,33 @@ class SourceTooLargeError(SourceCompatibilityError):
     """Raised before materialization when an entry exceeds an explicit row guard."""
 
 
+def mmqa_input(record: Mapping[str, Any]) -> dict[str, Any]:
+    """Normalize MMQA short-table inputs before verifying and executing their SQL."""
+
+    names = record["table_names"]
+    prefix = {2: "two", 3: "three"}.get(len(names), str(len(names)))
+    identifier = f"{prefix}_table_{record['id_']}"
+    tables = []
+    for name, table in zip(names, record["tables"], strict=True):
+        rows = table["table_content"]
+        if len(rows) >= 100:
+            raise SourceTooLargeError(f"{identifier}: {name} has {len(rows)} rows")
+        # The study's numeric-only tables use a common numeric type across columns.
+        if {type(v) for row in rows for v in row} == {int, float}:
+            rows = [[float(v) for v in row] for row in rows]
+        tables.append({**table, "table_content": rows})
+    return {
+        "id_": identifier,
+        "Question": record["Question"],
+        "SQL": record["SQL"],
+        "table_names": names,
+        "primary_keys": record["primary_keys"],
+        "foreign_keys": record["foreign_keys"],
+        "_row_count": max(len(t["table_content"]) for t in tables),
+        "tables": {"table_names": names, "tables": tables},
+    }
+
+
 def _quote_identifier(identifier: str) -> str:
     return '"' + identifier.replace('"', '""') + '"'
 

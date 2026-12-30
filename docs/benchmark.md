@@ -134,11 +134,10 @@ and BIRD. BIRD contributes only the four structural error types. Spider,
 MMQA long, and KaggleDBQA are not part of the final benchmark. Machine-readable
 provenance, hashes, and exclusions are recorded in [the dataset configuration](../experiments/config/datasets.json).
 
-This repository does not redistribute upstream data or derived materialized
-tables. Obtain each dataset from its official maintainers and comply with its
-current license or terms of use before running the adapters.
-
-Pinned sources are available for two datasets.
+Obtain the source data under each dataset's terms. This repository includes
+code and selection metadata and excludes upstream tables and materialized data.
+For MMQA, see [MMQA reconstruction](#mmqa-reconstruction). The following
+commits identify the WikiSQL and SQuALL releases.
 
 - WikiSQL: `https://github.com/salesforce/WikiSQL.git` at commit
   `cffb423077756d04c1bac5bcd45167c86903fbcb`. The file `data.tar.bz2` has SHA-256
@@ -147,15 +146,50 @@ Pinned sources are available for two datasets.
   `ee6dda91eacafd5ee800eb3fdc5d3a6575dc47e7`. The file `data/squall.json` has SHA-256
   `ceb244393916dc035a2f71a784c634d6a5fd4595b63e05d3b2fa58883af4f5cd`.
 
-MMQA refers specifically to Jian Wu et al.'s ICLR 2025 multi-table,
-multi-hop benchmark, not the earlier multimodal dataset with the same acronym.
-The study used a 465-entry normalized short-table snapshot (SHA-256
-`cd9045912c088dda7519f87db0f1dae6c0d134f60f0cb4fa7b58d350e7ee7f53`).
 The BIRD normalized snapshot contains 400 entries (SHA-256
 `a06198d87eb3477aca1ad02dcbc5cbf454952f40ee4f927ea49e11e902f1fece`).
-The exact upstream release identifiers and full normalization recipes for
-these two inherited snapshots were not preserved. A byte-identical rebuild of
-those normalized inputs is therefore not claimed.
-
+The exact BIRD release and conversion steps were not preserved.
 
 Structural corruption is seeded. The study also used a frozen ledger of independently validated semantic candidates. That ledger, private working files for semantic calibration and the materialized source tables are excluded. The [generation and validation prompts](prompts.md) document the procedure. Fresh model calls can produce different substitutions.
+
+### MMQA reconstruction
+
+We use the multi-table benchmark from [Wu et al. (ICLR 2025)](https://proceedings.iclr.cc/paper_files/paper/2025/hash/794a425a2e47e05d29d30f79b79a692d-Abstract-Conference.html). The [public source folder](https://drive.google.com/drive/folders/1XQ9djKSK4yjxLWAmHMzsyPAKMqdCIpXo) contains the tables, reference SQL and key annotations. We could not verify an explicit license for redistributing MMQA. Check the source terms before use and keep the downloaded and reconstructed files local.
+
+After installing the package, run from the repository root.
+
+```bash
+python experiments/reconstruct_mmqa.py --download
+```
+
+The script caches missing files under `data/sources/upstream/mmqa/`. It verifies file sizes and SHA-256 hashes against [datasets.json](../experiments/config/datasets.json) before reading any records. If Drive limits automatic downloads, save both original files in the same directory and pass its path instead.
+
+```bash
+python experiments/reconstruct_mmqa.py --source-dir /path/to/mmqa
+```
+
+| Source file | Questions selected |
+| --- | ---: |
+| `Synthesized_two_table.json` | 365 |
+| `Synthesized_three_table.json` | 100 |
+
+The second file includes questions with four or five tables. The [selection manifest](../experiments/config/mmqa_short.csv) lists the exact 465 records in study order. Each row gives the source file, original ID, byte offset and length, cohort and validation hashes. The byte ranges let the script read selected records without loading both arrays into memory.
+
+| Local output | Contents |
+| --- | --- |
+| `data/sources/normalized/mmqa_len_lt100.json` | All 465 inputs, in manifest order, with clean answers |
+| `data/benchmarks/mmqa/clean_entries.jsonl` | The 150 questions used for benchmark construction, sorted by entry ID |
+
+The manifest labels 141 questions as `evaluation`, nine additional questions as `construction` and the remaining 315 as `pool`. The 141 evaluation questions yield 423 mixed-error cases across the three [study seeds](../experiments/config/study.json). To find a case in `records/mixed.csv`, take the first 15 hexadecimal characters of the SHA-256 digest of the UTF-8 string `mixed:MMQA:{seed}:{entry_id}`.
+
+### What the MMQA checks cover
+
+The [adapter](../src/tqa_experiments/source_adapters.py) preserves table and column order, row order, questions, SQL and keys. For numeric tables that mix integers and floats, it converts integers to floats to match the study's input types. The script checks each normalized input against its manifest hash before running the SQL and checks the result against the expected clean answer hash. The hashes use UTF-8 JSON with sorted keys, unescaped Unicode and Python's default JSON separators.
+
+The historical file hash in `datasets.json` describes the original snapshot. The reconstruction omits the unused `used_keys` metadata and computes answers by executing SQL, as in the evaluation. Use the per-entry checks to verify the rebuilt files offline.
+
+```bash
+python experiments/reconstruct_mmqa.py --verify-only
+```
+
+Use `--root PATH` on each command to replace the default `data/` directory. Existing files with mismatched contents are left unchanged. The clean entries alone cannot reproduce the exact corrupted tables without the original change logs. The [recorded measurements](../experiments/README.md) support recomputing the reported comparisons without downloading any tables.

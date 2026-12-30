@@ -6,7 +6,7 @@ A misspelled city can change the answer to a SQL query. If you only have time to
 
 BED-TQA lets you inject known errors into tables, compare how detection policies spend a fixed budget, and measure whether repairs recover the correct answer. Each corruption has a cell-level record, so you can trace an answer back to the values that changed.
 
-[Quickstart](#quickstart) · [Benchmark format](docs/benchmark.md) · [Detection policies](docs/policies.md) · [Experiments](experiments/README.md) · [Prompts](docs/prompts.md)
+[Quickstart](#quickstart) · [Benchmark format](docs/benchmark.md) · [Rebuild MMQA](#rebuild-mmqa) · [Detection policies](docs/policies.md) · [Experiments](experiments/README.md) · [Prompts](docs/prompts.md)
 
 ## Quickstart
 
@@ -52,6 +52,19 @@ print(execute_reference(case.clean_entry))  # [['Seattle']]
 | Validate the example benchmark | `bed-tqa --config examples/config.json --validate-only` |
 
 To use your own tables, start with the [input schema and change log](docs/benchmark.md) and adapt the [example configuration](examples/config.json). The [policy guide](docs/policies.md) explains how to supply a detector, change the order of checks and run hosted inference.
+
+## Rebuild MMQA
+
+After installation, run these commands from the repository root to reconstruct and verify the **clean MMQA inputs**. The first command downloads two [public source files](https://drive.google.com/drive/folders/1XQ9djKSK4yjxLWAmHMzsyPAKMqdCIpXo) (about 958 MB total). The second repeats the checks offline. Neither requires an API key.
+
+```bash
+python experiments/reconstruct_mmqa.py --download
+python experiments/reconstruct_mmqa.py --verify-only
+```
+
+The script checks the source files, restores the original order of all 465 questions and runs each reference query in SQLite. It writes the normalized inputs and 150 clean benchmark entries under `data/`. Of those 150 questions, 141 appear in the main evaluation across three seeds (423 cases).
+
+The repository excludes the original tables and frozen corruption logs. See [MMQA reconstruction](docs/benchmark.md#mmqa-reconstruction) for local-file instructions, output paths and usage terms. To recompute published metrics from saved measurements, skip the download and use the commands below.
 
 ## Compare policies
 

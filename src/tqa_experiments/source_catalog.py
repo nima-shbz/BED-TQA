@@ -29,7 +29,7 @@ def configured_source_entries(
     dataset: str,
     maximum_rows: int,
     *,
-    mmqa_partitions: Iterable[str] = ("mmqa_len_lt100", "mmqa_len_ge100"),
+    mmqa_partitions: Iterable[str] = ("mmqa_len_lt100",),
 ) -> Iterable[dict[str, Any] | Exception]:
     """Yield common-format entries or auditable adapter exclusions."""
 

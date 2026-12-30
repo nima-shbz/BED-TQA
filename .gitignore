@@ -13,6 +13,10 @@ __pycache__/
 build/
 dist/
 data/
+Synthesized_two_table.json
+Synthesized_three_table.json
+mmqa_len_lt100.json
+benchmarks/mmqa/clean_entries.jsonl
 outputs/
 requests/
 credentials*.json

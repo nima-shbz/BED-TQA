@@ -8,6 +8,8 @@ python3 experiments/reproduce.py
 
 [results.csv](results.csv) contains the main comparison by dataset and plan. All rows use the default action budget and oracle repair. Accuracy is a percentage. Tokens are the mean per question–seed instance.
 
+To inspect the clean tables and execute the reference queries for MMQA, follow the [MMQA reconstruction guide](../docs/benchmark.md#mmqa-reconstruction). The [selection manifest](config/mmqa_short.csv) identifies which questions contributed to the main comparison.
+
 ## Additional analyses
 
 Install the analysis dependencies with `python -m pip install -e '.[analysis]'`. Use `python experiments/reproduce.py --all` for the complete offline workflow or select individual analyses.
